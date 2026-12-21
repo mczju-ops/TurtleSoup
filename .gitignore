@@ -1,0 +1,20 @@
+# Build output
+target/
+build/
+out/
+.gradle/
+*.class
+
+# Local Minecraft test servers and runtime files
+run/
+logs/
+*.log
+
+# IDE and local workspace settings
+.idea/
+*.iml
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
