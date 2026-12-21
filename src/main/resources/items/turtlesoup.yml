@@ -1,0 +1,66 @@
+# MCZJUItemCreator 1.1.0 item definitions for TurtleSoup quick items.
+# Parsed at runtime through ItemCreatorApi.parseYamlToItems; never copied into
+# the global ItemCreator item registry. The 5th-slot milk template is deliberately
+# only material: it must remain indistinguishable from a vanilla milk bucket.
+'turtlesoup:question':
+  material: GREEN_DYE
+  customName: "<green>提问</green>"
+  lore:
+    - "<gray>右键（方块、实体或空气）：打开题树</gray>"
+    - "<gray>提交前不公开、不计数。</gray>"
+  pdc:
+    - key: turtlesoup:kind
+      type: STRING
+      value: "question"
+'turtlesoup:guess':
+  material: COMPASS
+  customName: "<aqua>搜索并猜测</aqua>"
+  lore:
+    - "<gray>搜索生存可遇见的物品并确认猜测</gray>"
+    - "<gray>搜索、翻页与确认界面都不计数。</gray>"
+  pdc:
+    - key: turtlesoup:kind
+      type: STRING
+      value: "guess"
+'turtlesoup:record':
+  material: BOOK
+  customName: "<yellow>公开问答记录</yellow>"
+  lore:
+    - "<gray>右键打开本局从开局起的全部公开问答</gray>"
+    - "<gray>离线与已离开玩家的条目也会保留。</gray>"
+  pdc:
+    - key: turtlesoup:kind
+      type: STRING
+      value: "record"
+'turtlesoup:rule':
+  material: WRITTEN_BOOK
+  customName: "<light_purple>游戏规则</light_purple>"
+  lore:
+    - "<gray>管理员上传的本局规则书；右键阅读。</gray>"
+  pdc:
+    - key: turtlesoup:kind
+      type: STRING
+      value: "rule"
+'turtlesoup:refill':
+  material: GLASS_BOTTLE
+  customName: "<white>换大盏</white>"
+  lore:
+    - "<gray>右键：把 5 号槽替换为原版牛奶桶</gray>"
+    - "<gray>自身不消耗；喝完后仍可再次使用。</gray>"
+  pdc:
+    - key: turtlesoup:kind
+      type: STRING
+      value: "refill"
+'turtlesoup:milk':
+  material: MILK_BUCKET
+'turtlesoup:leave':
+  material: CLOCK
+  itemModel: BARRIER
+  customName: "<red>离开对局</red>"
+  lore:
+    - "<gray>右键打开二级确认；确认即认输离开。</gray>"
+    - "<gray>断线不会使用此入口，也不会记负。</gray>"
+  pdc:
+    - key: turtlesoup:kind
+      type: STRING
+      value: "leave"

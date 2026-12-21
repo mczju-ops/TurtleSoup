@@ -4,6 +4,8 @@ build/
 out/
 .gradle/
 *.class
+__pycache__/
+*.pyc
 
 # Local Minecraft test servers and runtime files
 run/

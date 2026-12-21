@@ -1,0 +1,84 @@
+# 26.2 知识快照生成
+
+生成器不改写运行时的官方数据，也不联网补答案；生成出的快照及其摘要随插件打包，运行时只读。
+
+## 输入
+
+1. **官方 26.2 数据生成器输出**（`build/mojang-generated`）：从 Mojang 正式 26.2 服务端 jar
+   （SHA-256 `CDACDFB25898DE5E4B4B0E5DDCC2722F77067E46605709C2D886C000EBB63EC5`）运行：
+
+   ```powershell
+   java -DbundlerMainClass=net.minecraft.data.Main -jar mojang_26.2.jar --all --output build/mojang-generated
+   ```
+
+   生成器需要约 5 秒，产出 `reports/`（blocks、registries、默认物品组件）和 `data/`（标签、
+   配方、战利品表、交易、世界生成 JSON）。
+
+2. **官方 26.2 服务端内层 jar**：`META-INF/versions/26.2/server-26.2.jar`（解包后放到
+   `build/knowledge-input/server-26.2.jar`）。用于读取 1212 个结构 NBT 模板、英文语言文件和
+   运行时类。
+
+3. **官方语言资源**：英文从服务端 jar 的 `assets/minecraft/lang/en_us.json` 读取；简体中文
+   来自 Mojang 26.2 正式资源索引中的 `minecraft/lang/zh_cn.json`
+   （26.2 的 SHA-1 为 `de1ae476a280886cd270351333c1f05e4ee9c5a5`）。保存为
+   `build/knowledge-input/official/en_us.json` 与 `zh_cn.json`。
+
+4. **运行时类探针**：`VanillaProbe.java` 用 26.2 官方服务端类读取数据生成器 JSON 不暴露的事实
+   （创造模式物品栏成员、`FuelValues` 燃烧时间、`FireBlock.canBurn`、`WeatheringCopper`／
+   `HoneycombItem`／`AxeItem` 关系、`FallingBlock`、方块遮挡标志、工具挖掘速度／正确掉落及物品
+   行为覆盖）。这不会启动服务器、世界或接受 EULA。
+
+   ```powershell
+   $jdk = 'E:\MCpaper\_jdk25\bin'
+   $cp = ((Get-ChildItem build/knowledge-input/bundler-libraries -Recurse -Filter *.jar | % FullName) +
+          (Resolve-Path build/knowledge-input/server-26.2.jar).Path) -join ';'
+   & "$jdk\javac.exe" -cp $cp -d build/vanilla-probe-classes tools/knowledge/VanillaProbe.java
+   & "$jdk\java.exe" -cp "build/vanilla-probe-classes;$cp" VanillaProbe unused build/knowledge-input/vanilla-runtime.json
+   ```
+
+   `bundler-libraries` 与 `bundler-versions` 是一次解包产生的离线参考目录（位于被 `.gitignore`
+   忽略的 `build/`），不来自仓库内容。
+
+## 生成与门禁
+
+```powershell
+python tools/knowledge/generate_snapshot.py `
+  --generated build/mojang-generated `
+  --server-jar build/knowledge-input/server-26.2.jar `
+  --runtime-json build/knowledge-input/vanilla-runtime.json `
+  --zh-cn build/knowledge-input/official/zh_cn.json `
+  --en-us build/knowledge-input/official/en_us.json
+```
+
+生成器输出：
+
+- `src/main/resources/knowledge/minecraft-26.2.snapshot.json`（约 13 MB，压缩后随 jar 分发）
+- 相邻的 `.sha256`（运行时按原始字节校验）
+- `build/knowledge-input/snapshot-report.json`（覆盖率统计与来源哈希）
+
+发布门禁在生成器和 `KnowledgeSnapshot` 运行时读取器中都执行：格式／版本、三难度池非空、
+布尔叶全量覆盖、仅方块谓词对非方块不可用、部分属性显式不可用、题树悬空引用、反向配方
+ID、哈希与 26.2 之后版本泄漏。未知数据或冲突会让命令失败，不会静默删题。
+
+## 显式审核层
+
+所有无法直接从官方数据读取的判定都在生成器顶部以具名规则表冻结，并在生成时校验：
+
+- `SURVIVAL_RULES`：数据生成器没有 JSON 的少量生存取得路径（如书成书、龙息、羊毛剪取等）。
+- `MANUAL_STRUCTURE_BLOCKS`／`STRUCTURE_LOOT_RULES`：原版 Java 里硬编码、无模板池可追踪的
+  结构（要塞、海底神殿、沙漠神殿等）方块与箱子表；模板结构走 NBT／template pool 追踪。
+- `CONTAINER_BLOCKS`、`POWERABLE_BLOCKS`：容器与可被红石激活／供能方块的显式集合（26.2
+  新增的铜箱、搁板等已纳入）。
+- 植物主题类别由真实 26.2 标签、方块类名与显式排除清单共同冻结；不是模型推断。
+- 难度是逐物品冻结的显式元数据（`difficulty()`），三池非空；不是事实值。
+
+首次加入版本优先取 mcdex 历史目录的精确首次出现版本（1.7.2 之后）；1.14+ 与官方 mcmeta
+逐版本物品注册表交叉核对；对 1.7.2 已存在的更早物品，使用 1.0 版本族作为历史下限（当前
+脚本没有把 1.0–1.6 的逐版本清单数字化，这是后续来源审计项）。mcdex 的原始目录仅缓存在
+`build/knowledge-input/history/`，不提交到仓库。
+
+## 更新快照时
+
+1. 对齐官方版本／数据版本与全部来源哈希；不要混用 26.3 或 26.4 的注册表。
+2. 重跑探针与生成器，检查 `snapshot-report.json` 与 `mvn test`。
+3. 更新 `docs/verification.md` 中覆盖与回归结果；不要直接手改快照 JSON。

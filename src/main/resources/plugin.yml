@@ -1,0 +1,15 @@
+name: TurtleSoup
+version: '0.1.0-SNAPSHOT'
+main: io.mczju.turtlesoup.TurtleSoupPlugin
+api-version: '26.2'
+authors: [MCZJU]
+description: 1-20 人自由抢答的 Minecraft 物品海龟汤小游戏
+depend: [MCZJUGameCore, MCZJUItemCreator]
+commands:
+  turtlesoup:
+    description: 打开难度投票或执行 TurtleSoup 管理命令
+    usage: /turtlesoup <vote|admin ...>
+permissions:
+  turtlesoup.admin:
+    description: 管理 TurtleSoup 的规则书与别名
+    default: op
