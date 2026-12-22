@@ -221,6 +221,22 @@ Paper 26.2 副本与 MCC 20260929-519；新 jar 需同时覆盖 `build/paper-liv
   `barrier` 组件并 warning；Material／PDC／数量等仍由 `validateTemplates` 校验。
 - `mvn test` 40 项通过；本地测试服部署后重启检查（无玩法冒烟）。
 
+### 第十轮（2026-12-22，26.2 通用名导致的锻造模板重名）
+
+- 原因：26.2 官方语言把 19 个锻造模板都命名为「锻造模板」（另 8 个旗帜图案、22 个音乐唱片也
+  各自同名）。猜测按物品 ID 严格相等（`secretItemId.equals(guessedItemId)`）；搜索/猜测 UI
+  只显示同名而图标和 ID 不同，选到另一个模板就会判错。`subject.smithing_template` 分类成员
+  实际一直是 19 个，`category.subject.smithing_template` 对这 19 个全为 true。
+- 生成器 `translated_name` 保留通用词并追加官方 `.new`/`.desc` 变体名（中文如
+  「下界合金升级锻造模板」「镶铆盔甲纹饰锻造模板」「苦力怕盾徽旗帜图案」
+  「音乐唱片（C418 - 13）」；英文对应加空格/括号；中文 disc desc 缺失用英文 desc）。共 49
+  个物品改名，其余字段未变；生成器增加中英文显示名全局唯一门禁。
+- 新快照：contentHash `bee0d458fe93a790adfa719afa5c1ff03b7aa313a61737a4d447fac9ec3bcd33`，
+  `.json` SHA-256 `9c86a353450ccf0c52eebdb2a080fea2a3ada3e7ee51f65341fa3e704ce937a0`；
+  1434 物品，中文/英文显示名各 1434 个唯一值；19 个锻造模板分类成员不变。
+- 新增 `KnowledgeSnapshotTest.genericVanillaNamesAreDisambiguatedForTemplatesPatternsAndDiscs`；
+  `mvn test` 41 项通过。测试确认上述名称与唯一性；猜测仍按 ID，不改成按显示名模糊匹配。
+
 ## Paper 26.2 实机快速验收
 
 环境：一次性副本 `build/paper-live`，Paper 26.2（本机缓存的 build 133；POM／API 为

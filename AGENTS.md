@@ -30,6 +30,8 @@ TurtleSoup 是一个以 Minecraft 物品为谜底、1–20 人自由抢答的 Pa
 
 **同轮补充：** 对旧解析器可能同样忽略的 `leave` 模板 `itemModel`，若 Missing 则对 ItemCreator 返回的时钟模板补 `barrier` itemModel 组件并 warning；其余验证不变。
 
+**2026-12-22 第十轮（模板/唱片/旗帜图案重名修正）：** 26.2 官方语言把 19 个锻造模板都叫「锻造模板」、8 个旗帜图案都叫「旗帜图案」、22 个音乐唱片都叫「音乐唱片」，造成猜物品 UI 中同名、易点和误判。生成器 `translated_name` 现保留通用词并可检索，同时用官方 `.new`／`.desc` 生成唯一名称：锻造模板＝`.new` + 「锻造模板」（如「下界合金升级锻造模板」「镶铆盔甲纹饰锻造模板」；英文加空格），旗帜图案用 `.new`，音乐唱片＝「音乐唱片（…desc…）」（中文 desc 缺失时回退英文 desc）。共 49 个物品改名；生成器新增中英文显示名全局唯一门禁；`KnowledgeSnapshotTest` 新增重名回归测试（41 tests）。新快照 contentHash `bee0d458……`、文件 SHA-256 `9c86a353…`，物品数 1434/唯一中文名 1434/唯一英文名 1434 不变。猜测仍按物品 ID 严格相等，不是按显示名匹配；此前选到同名但不同模板的 ID 会判错，现在每个模板有唯一名。
+
 阶段门禁：
 
 1. 用户已认可方向、给出多轮补充，并已明确批准策划案 v0.3。
@@ -97,5 +99,5 @@ TurtleSoup 是一个以 Minecraft 物品为谜底、1–20 人自由抢答的 Pa
 - **2026-12-22 用户进一步明确：以后部署就行，不用冒烟。** 改动完成后直接构建并部署，不再启动 `build/paper-live` 或 MCC 做冒烟；单元测试与编译仍按正常流程运行，汇报时不得把未实测内容写成已实测。
 - 主服目录 `E:\MCpaper`（Paper 26.2-133、Java 25、端口 25565，RCON 关闭）。把 `target/TurtleSoup-1.0.jar` 复制到 `E:\MCpaper\plugins\TurtleSoup-1.0.jar`；覆盖前先把 `plugins/` 根目录的旧 TurtleSoup jar（包括历史 `TurtleSoup-0.1.0-SNAPSHOT.jar`）移入 `E:\MCpaper\_jar-backup\`，避免同名插件多份 jar。`E:\MCpaper\plugins\TurtleSoup\` 只是插件数据目录，不是被加载的 jar 位置。
 - 可用 `tools/deploy.ps1`：它检查 25565 未监听后备份、复制、校验哈希、启动主服并等待日志就绪。主服正在运行时不能热替换（Windows 上已加载的 jar 会锁文件）：必须先优雅停服，退出进程后再运行脚本；脚本遇到正在监听会拒绝执行。
-- 主服用 `E:\MCpaper\_jdk25\bin\java.exe -Xms2G -Xmx4G -jar paper-26.2-133.jar nogui`（工作目录 `E:\MCpaper`）启动并保持运行。部署后确认 `E:\MCpaper\logs\latest.log` 出现当前快照的 sha256（2026-12-22 第三轮后为 `2b46a9c8...`）、`已生成 303/303 个 ItemCreator 菜单图标模板` 与 `Done (`，且无 TurtleSoup 异常。
+- 主服用 `E:\MCpaper\_jdk25\bin\java.exe -Xms2G -Xmx4G -jar paper-26.2-133.jar nogui`（工作目录 `E:\MCpaper`）启动并保持运行。部署后确认 `E:\MCpaper\logs\latest.log` 出现当前快照的 sha256（2026-12-22 第十轮后为 `9c86a353...`）、`已生成 303/303 个 ItemCreator 菜单图标模板` 与 `Done (`，且无 TurtleSoup 异常。
 - `build/paper-live` 是一次性实机测试服，与主服部署无关；测试服的 Paper 实际从 `build/paper-live/plugins/` 根目录（不是 `plugins/TurtleSoup/` 子目录）加载 jar。

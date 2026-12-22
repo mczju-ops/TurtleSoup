@@ -53442,8 +53442,8 @@
   },
   "minecraft:bolt_armor_trim_smithing_template": {
    "id": "minecraft:bolt_armor_trim_smithing_template",
-   "zhName": "锻造模板",
-   "enName": "Smithing Template",
+   "zhName": "镶铆盔甲纹饰锻造模板",
+   "enName": "Bolt Armor Trim Smithing Template",
    "icon": "bolt_armor_trim_smithing_template",
    "difficulty": "HARD",
    "booleans": {
@@ -102362,8 +102362,8 @@
   },
   "minecraft:coast_armor_trim_smithing_template": {
    "id": "minecraft:coast_armor_trim_smithing_template",
-   "zhName": "锻造模板",
-   "enName": "Smithing Template",
+   "zhName": "海岸盔甲纹饰锻造模板",
+   "enName": "Coast Armor Trim Smithing Template",
    "icon": "coast_armor_trim_smithing_template",
    "difficulty": "HARD",
    "booleans": {
@@ -126823,8 +126823,8 @@
   },
   "minecraft:creeper_banner_pattern": {
    "id": "minecraft:creeper_banner_pattern",
-   "zhName": "旗帜图案",
-   "enName": "Banner Pattern",
+   "zhName": "苦力怕盾徽旗帜图案",
+   "enName": "Creeper Charge Banner Pattern",
    "icon": "creeper_banner_pattern",
    "difficulty": "HARD",
    "booleans": {
@@ -181548,8 +181548,8 @@
   },
   "minecraft:dune_armor_trim_smithing_template": {
    "id": "minecraft:dune_armor_trim_smithing_template",
-   "zhName": "锻造模板",
-   "enName": "Smithing Template",
+   "zhName": "沙丘盔甲纹饰锻造模板",
+   "enName": "Dune Armor Trim Smithing Template",
    "icon": "dune_armor_trim_smithing_template",
    "difficulty": "HARD",
    "booleans": {
@@ -197045,8 +197045,8 @@
   },
   "minecraft:eye_armor_trim_smithing_template": {
    "id": "minecraft:eye_armor_trim_smithing_template",
-   "zhName": "锻造模板",
-   "enName": "Smithing Template",
+   "zhName": "眼眸盔甲纹饰锻造模板",
+   "enName": "Eye Armor Trim Smithing Template",
    "icon": "eye_armor_trim_smithing_template",
    "difficulty": "HARD",
    "booleans": {
@@ -204340,8 +204340,8 @@
   },
   "minecraft:flow_armor_trim_smithing_template": {
    "id": "minecraft:flow_armor_trim_smithing_template",
-   "zhName": "锻造模板",
-   "enName": "Smithing Template",
+   "zhName": "涡流盔甲纹饰锻造模板",
+   "enName": "Flow Armor Trim Smithing Template",
    "icon": "flow_armor_trim_smithing_template",
    "difficulty": "HARD",
    "booleans": {
@@ -204743,8 +204743,8 @@
   },
   "minecraft:flow_banner_pattern": {
    "id": "minecraft:flow_banner_pattern",
-   "zhName": "旗帜图案",
-   "enName": "Banner Pattern",
+   "zhName": "涡流旗帜图案",
+   "enName": "Flow Banner Pattern",
    "icon": "flow_banner_pattern",
    "difficulty": "HARD",
    "booleans": {
@@ -205547,8 +205547,8 @@
   },
   "minecraft:flower_banner_pattern": {
    "id": "minecraft:flower_banner_pattern",
-   "zhName": "旗帜图案",
-   "enName": "Banner Pattern",
+   "zhName": "花朵盾徽旗帜图案",
+   "enName": "Flower Charge Banner Pattern",
    "icon": "flower_banner_pattern",
    "difficulty": "HARD",
    "booleans": {
@@ -211233,8 +211233,8 @@
   },
   "minecraft:globe_banner_pattern": {
    "id": "minecraft:globe_banner_pattern",
-   "zhName": "旗帜图案",
-   "enName": "Banner Pattern",
+   "zhName": "地球旗帜图案",
+   "enName": "Globe Banner Pattern",
    "icon": "globe_banner_pattern",
    "difficulty": "HARD",
    "booleans": {
@@ -237754,8 +237754,8 @@
   },
   "minecraft:guster_banner_pattern": {
    "id": "minecraft:guster_banner_pattern",
-   "zhName": "旗帜图案",
-   "enName": "Banner Pattern",
+   "zhName": "旋风旗帜图案",
+   "enName": "Guster Banner Pattern",
    "icon": "guster_banner_pattern",
    "difficulty": "HARD",
    "booleans": {
@@ -245053,8 +245053,8 @@
   },
   "minecraft:host_armor_trim_smithing_template": {
    "id": "minecraft:host_armor_trim_smithing_template",
-   "zhName": "锻造模板",
-   "enName": "Smithing Template",
+   "zhName": "雇主盔甲纹饰锻造模板",
+   "enName": "Host Armor Trim Smithing Template",
    "icon": "host_armor_trim_smithing_template",
    "difficulty": "HARD",
    "booleans": {
@@ -314040,8 +314040,8 @@
   },
   "minecraft:mojang_banner_pattern": {
    "id": "minecraft:mojang_banner_pattern",
-   "zhName": "旗帜图案",
-   "enName": "Banner Pattern",
+   "zhName": "Mojang徽标旗帜图案",
+   "enName": "Thing Banner Pattern",
    "icon": "mojang_banner_pattern",
    "difficulty": "HARD",
    "booleans": {
@@ -322205,8 +322205,8 @@
   },
   "minecraft:music_disc_11": {
    "id": "minecraft:music_disc_11",
-   "zhName": "音乐唱片",
-   "enName": "Music Disc",
+   "zhName": "音乐唱片（C418 - 11）",
+   "enName": "Music Disc (C418 - 11)",
    "icon": "music_disc_11",
    "difficulty": "HARD",
    "booleans": {
@@ -322607,8 +322607,8 @@
   },
   "minecraft:music_disc_13": {
    "id": "minecraft:music_disc_13",
-   "zhName": "音乐唱片",
-   "enName": "Music Disc",
+   "zhName": "音乐唱片（C418 - 13）",
+   "enName": "Music Disc (C418 - 13)",
    "icon": "music_disc_13",
    "difficulty": "HARD",
    "booleans": {
@@ -323009,8 +323009,8 @@
   },
   "minecraft:music_disc_5": {
    "id": "minecraft:music_disc_5",
-   "zhName": "音乐唱片",
-   "enName": "Music Disc",
+   "zhName": "音乐唱片（Samuel Åberg - 5）",
+   "enName": "Music Disc (Samuel Åberg - 5)",
    "icon": "music_disc_5",
    "difficulty": "HARD",
    "booleans": {
@@ -323412,8 +323412,8 @@
   },
   "minecraft:music_disc_blocks": {
    "id": "minecraft:music_disc_blocks",
-   "zhName": "音乐唱片",
-   "enName": "Music Disc",
+   "zhName": "音乐唱片（C418 - blocks）",
+   "enName": "Music Disc (C418 - blocks)",
    "icon": "music_disc_blocks",
    "difficulty": "HARD",
    "booleans": {
@@ -323814,8 +323814,8 @@
   },
   "minecraft:music_disc_bounce": {
    "id": "minecraft:music_disc_bounce",
-   "zhName": "音乐唱片",
-   "enName": "Music Disc",
+   "zhName": "音乐唱片（fingerspit - Bounce）",
+   "enName": "Music Disc (fingerspit - Bounce)",
    "icon": "music_disc_bounce",
    "difficulty": "HARD",
    "booleans": {
@@ -324216,8 +324216,8 @@
   },
   "minecraft:music_disc_cat": {
    "id": "minecraft:music_disc_cat",
-   "zhName": "音乐唱片",
-   "enName": "Music Disc",
+   "zhName": "音乐唱片（C418 - cat）",
+   "enName": "Music Disc (C418 - cat)",
    "icon": "music_disc_cat",
    "difficulty": "HARD",
    "booleans": {
@@ -324618,8 +324618,8 @@
   },
   "minecraft:music_disc_chirp": {
    "id": "minecraft:music_disc_chirp",
-   "zhName": "音乐唱片",
-   "enName": "Music Disc",
+   "zhName": "音乐唱片（C418 - chirp）",
+   "enName": "Music Disc (C418 - chirp)",
    "icon": "music_disc_chirp",
    "difficulty": "HARD",
    "booleans": {
@@ -325020,8 +325020,8 @@
   },
   "minecraft:music_disc_creator": {
    "id": "minecraft:music_disc_creator",
-   "zhName": "音乐唱片",
-   "enName": "Music Disc",
+   "zhName": "音乐唱片（Lena Raine - Creator）",
+   "enName": "Music Disc (Lena Raine - Creator)",
    "icon": "music_disc_creator",
    "difficulty": "HARD",
    "booleans": {
@@ -325423,8 +325423,8 @@
   },
   "minecraft:music_disc_creator_music_box": {
    "id": "minecraft:music_disc_creator_music_box",
-   "zhName": "音乐唱片",
-   "enName": "Music Disc",
+   "zhName": "音乐唱片（Lena Raine - Creator（八音盒））",
+   "enName": "Music Disc (Lena Raine - Creator (Music Box))",
    "icon": "music_disc_creator_music_box",
    "difficulty": "HARD",
    "booleans": {
@@ -325826,8 +325826,8 @@
   },
   "minecraft:music_disc_far": {
    "id": "minecraft:music_disc_far",
-   "zhName": "音乐唱片",
-   "enName": "Music Disc",
+   "zhName": "音乐唱片（C418 - far）",
+   "enName": "Music Disc (C418 - far)",
    "icon": "music_disc_far",
    "difficulty": "HARD",
    "booleans": {
@@ -326228,8 +326228,8 @@
   },
   "minecraft:music_disc_lava_chicken": {
    "id": "minecraft:music_disc_lava_chicken",
-   "zhName": "音乐唱片",
-   "enName": "Music Disc",
+   "zhName": "音乐唱片（Hyper Potions - Lava Chicken）",
+   "enName": "Music Disc (Hyper Potions - Lava Chicken)",
    "icon": "music_disc_lava_chicken",
    "difficulty": "HARD",
    "booleans": {
@@ -326631,8 +326631,8 @@
   },
   "minecraft:music_disc_mall": {
    "id": "minecraft:music_disc_mall",
-   "zhName": "音乐唱片",
-   "enName": "Music Disc",
+   "zhName": "音乐唱片（C418 - mall）",
+   "enName": "Music Disc (C418 - mall)",
    "icon": "music_disc_mall",
    "difficulty": "HARD",
    "booleans": {
@@ -327033,8 +327033,8 @@
   },
   "minecraft:music_disc_mellohi": {
    "id": "minecraft:music_disc_mellohi",
-   "zhName": "音乐唱片",
-   "enName": "Music Disc",
+   "zhName": "音乐唱片（C418 - mellohi）",
+   "enName": "Music Disc (C418 - mellohi)",
    "icon": "music_disc_mellohi",
    "difficulty": "HARD",
    "booleans": {
@@ -327435,8 +327435,8 @@
   },
   "minecraft:music_disc_otherside": {
    "id": "minecraft:music_disc_otherside",
-   "zhName": "音乐唱片",
-   "enName": "Music Disc",
+   "zhName": "音乐唱片（Lena Raine - otherside）",
+   "enName": "Music Disc (Lena Raine - otherside)",
    "icon": "music_disc_otherside",
    "difficulty": "HARD",
    "booleans": {
@@ -327838,8 +327838,8 @@
   },
   "minecraft:music_disc_pigstep": {
    "id": "minecraft:music_disc_pigstep",
-   "zhName": "音乐唱片",
-   "enName": "Music Disc",
+   "zhName": "音乐唱片（Lena Raine - Pigstep）",
+   "enName": "Music Disc (Lena Raine - Pigstep)",
    "icon": "music_disc_pigstep",
    "difficulty": "HARD",
    "booleans": {
@@ -328241,8 +328241,8 @@
   },
   "minecraft:music_disc_precipice": {
    "id": "minecraft:music_disc_precipice",
-   "zhName": "音乐唱片",
-   "enName": "Music Disc",
+   "zhName": "音乐唱片（Aaron Cherof - Precipice）",
+   "enName": "Music Disc (Aaron Cherof - Precipice)",
    "icon": "music_disc_precipice",
    "difficulty": "HARD",
    "booleans": {
@@ -328644,8 +328644,8 @@
   },
   "minecraft:music_disc_relic": {
    "id": "minecraft:music_disc_relic",
-   "zhName": "音乐唱片",
-   "enName": "Music Disc",
+   "zhName": "音乐唱片（Aaron Cherof - Relic）",
+   "enName": "Music Disc (Aaron Cherof - Relic)",
    "icon": "music_disc_relic",
    "difficulty": "HARD",
    "booleans": {
@@ -329047,8 +329047,8 @@
   },
   "minecraft:music_disc_stal": {
    "id": "minecraft:music_disc_stal",
-   "zhName": "音乐唱片",
-   "enName": "Music Disc",
+   "zhName": "音乐唱片（C418 - stal）",
+   "enName": "Music Disc (C418 - stal)",
    "icon": "music_disc_stal",
    "difficulty": "HARD",
    "booleans": {
@@ -329449,8 +329449,8 @@
   },
   "minecraft:music_disc_strad": {
    "id": "minecraft:music_disc_strad",
-   "zhName": "音乐唱片",
-   "enName": "Music Disc",
+   "zhName": "音乐唱片（C418 - strad）",
+   "enName": "Music Disc (C418 - strad)",
    "icon": "music_disc_strad",
    "difficulty": "HARD",
    "booleans": {
@@ -329851,8 +329851,8 @@
   },
   "minecraft:music_disc_tears": {
    "id": "minecraft:music_disc_tears",
-   "zhName": "音乐唱片",
-   "enName": "Music Disc",
+   "zhName": "音乐唱片（Amos Roddy - Tears）",
+   "enName": "Music Disc (Amos Roddy - Tears)",
    "icon": "music_disc_tears",
    "difficulty": "HARD",
    "booleans": {
@@ -330254,8 +330254,8 @@
   },
   "minecraft:music_disc_wait": {
    "id": "minecraft:music_disc_wait",
-   "zhName": "音乐唱片",
-   "enName": "Music Disc",
+   "zhName": "音乐唱片（C418 - wait）",
+   "enName": "Music Disc (C418 - wait)",
    "icon": "music_disc_wait",
    "difficulty": "HARD",
    "booleans": {
@@ -330656,8 +330656,8 @@
   },
   "minecraft:music_disc_ward": {
    "id": "minecraft:music_disc_ward",
-   "zhName": "音乐唱片",
-   "enName": "Music Disc",
+   "zhName": "音乐唱片（C418 - ward）",
+   "enName": "Music Disc (C418 - ward)",
    "icon": "music_disc_ward",
    "difficulty": "HARD",
    "booleans": {
@@ -343645,8 +343645,8 @@
   },
   "minecraft:netherite_upgrade_smithing_template": {
    "id": "minecraft:netherite_upgrade_smithing_template",
-   "zhName": "锻造模板",
-   "enName": "Smithing Template",
+   "zhName": "下界合金升级锻造模板",
+   "enName": "Netherite Upgrade Smithing Template",
    "icon": "netherite_upgrade_smithing_template",
    "difficulty": "HARD",
    "booleans": {
@@ -379192,8 +379192,8 @@
   },
   "minecraft:piglin_banner_pattern": {
    "id": "minecraft:piglin_banner_pattern",
-   "zhName": "旗帜图案",
-   "enName": "Banner Pattern",
+   "zhName": "猪鼻旗帜图案",
+   "enName": "Snout Banner Pattern",
    "icon": "piglin_banner_pattern",
    "difficulty": "HARD",
    "booleans": {
@@ -426601,8 +426601,8 @@
   },
   "minecraft:raiser_armor_trim_smithing_template": {
    "id": "minecraft:raiser_armor_trim_smithing_template",
-   "zhName": "锻造模板",
-   "enName": "Smithing Template",
+   "zhName": "牧民盔甲纹饰锻造模板",
+   "enName": "Raiser Armor Trim Smithing Template",
    "icon": "raiser_armor_trim_smithing_template",
    "difficulty": "HARD",
    "booleans": {
@@ -447027,8 +447027,8 @@
   },
   "minecraft:rib_armor_trim_smithing_template": {
    "id": "minecraft:rib_armor_trim_smithing_template",
-   "zhName": "锻造模板",
-   "enName": "Smithing Template",
+   "zhName": "肋骨盔甲纹饰锻造模板",
+   "enName": "Rib Armor Trim Smithing Template",
    "icon": "rib_armor_trim_smithing_template",
    "difficulty": "HARD",
    "booleans": {
@@ -455979,8 +455979,8 @@
   },
   "minecraft:sentry_armor_trim_smithing_template": {
    "id": "minecraft:sentry_armor_trim_smithing_template",
-   "zhName": "锻造模板",
-   "enName": "Smithing Template",
+   "zhName": "哨兵盔甲纹饰锻造模板",
+   "enName": "Sentry Armor Trim Smithing Template",
    "icon": "sentry_armor_trim_smithing_template",
    "difficulty": "HARD",
    "booleans": {
@@ -456382,8 +456382,8 @@
   },
   "minecraft:shaper_armor_trim_smithing_template": {
    "id": "minecraft:shaper_armor_trim_smithing_template",
-   "zhName": "锻造模板",
-   "enName": "Smithing Template",
+   "zhName": "塑造盔甲纹饰锻造模板",
+   "enName": "Shaper Armor Trim Smithing Template",
    "icon": "shaper_armor_trim_smithing_template",
    "difficulty": "HARD",
    "booleans": {
@@ -460434,8 +460434,8 @@
   },
   "minecraft:silence_armor_trim_smithing_template": {
    "id": "minecraft:silence_armor_trim_smithing_template",
-   "zhName": "锻造模板",
-   "enName": "Smithing Template",
+   "zhName": "幽静盔甲纹饰锻造模板",
+   "enName": "Silence Armor Trim Smithing Template",
    "icon": "silence_armor_trim_smithing_template",
    "difficulty": "EXPERT",
    "booleans": {
@@ -461245,8 +461245,8 @@
   },
   "minecraft:skull_banner_pattern": {
    "id": "minecraft:skull_banner_pattern",
-   "zhName": "旗帜图案",
-   "enName": "Banner Pattern",
+   "zhName": "头颅盾徽旗帜图案",
+   "enName": "Skull Charge Banner Pattern",
    "icon": "skull_banner_pattern",
    "difficulty": "HARD",
    "booleans": {
@@ -470217,8 +470217,8 @@
   },
   "minecraft:snout_armor_trim_smithing_template": {
    "id": "minecraft:snout_armor_trim_smithing_template",
-   "zhName": "锻造模板",
-   "enName": "Smithing Template",
+   "zhName": "猪鼻盔甲纹饰锻造模板",
+   "enName": "Snout Armor Trim Smithing Template",
    "icon": "snout_armor_trim_smithing_template",
    "difficulty": "HARD",
    "booleans": {
@@ -475093,8 +475093,8 @@
   },
   "minecraft:spire_armor_trim_smithing_template": {
    "id": "minecraft:spire_armor_trim_smithing_template",
-   "zhName": "锻造模板",
-   "enName": "Smithing Template",
+   "zhName": "尖塔盔甲纹饰锻造模板",
+   "enName": "Spire Armor Trim Smithing Template",
    "icon": "spire_armor_trim_smithing_template",
    "difficulty": "HARD",
    "booleans": {
@@ -510638,8 +510638,8 @@
   },
   "minecraft:tide_armor_trim_smithing_template": {
    "id": "minecraft:tide_armor_trim_smithing_template",
-   "zhName": "锻造模板",
-   "enName": "Smithing Template",
+   "zhName": "潮汐盔甲纹饰锻造模板",
+   "enName": "Tide Armor Trim Smithing Template",
    "icon": "tide_armor_trim_smithing_template",
    "difficulty": "HARD",
    "booleans": {
@@ -524066,8 +524066,8 @@
   },
   "minecraft:vex_armor_trim_smithing_template": {
    "id": "minecraft:vex_armor_trim_smithing_template",
-   "zhName": "锻造模板",
-   "enName": "Smithing Template",
+   "zhName": "恼鬼盔甲纹饰锻造模板",
+   "enName": "Vex Armor Trim Smithing Template",
    "icon": "vex_armor_trim_smithing_template",
    "difficulty": "HARD",
    "booleans": {
@@ -524878,8 +524878,8 @@
   },
   "minecraft:ward_armor_trim_smithing_template": {
    "id": "minecraft:ward_armor_trim_smithing_template",
-   "zhName": "锻造模板",
-   "enName": "Smithing Template",
+   "zhName": "监守盔甲纹饰锻造模板",
+   "enName": "Ward Armor Trim Smithing Template",
    "icon": "ward_armor_trim_smithing_template",
    "difficulty": "HARD",
    "booleans": {
@@ -558168,8 +558168,8 @@
   },
   "minecraft:wayfinder_armor_trim_smithing_template": {
    "id": "minecraft:wayfinder_armor_trim_smithing_template",
-   "zhName": "锻造模板",
-   "enName": "Smithing Template",
+   "zhName": "向导盔甲纹饰锻造模板",
+   "enName": "Wayfinder Armor Trim Smithing Template",
    "icon": "wayfinder_armor_trim_smithing_template",
    "difficulty": "HARD",
    "booleans": {
@@ -572929,8 +572929,8 @@
   },
   "minecraft:wild_armor_trim_smithing_template": {
    "id": "minecraft:wild_armor_trim_smithing_template",
-   "zhName": "锻造模板",
-   "enName": "Smithing Template",
+   "zhName": "荒野盔甲纹饰锻造模板",
+   "enName": "Wild Armor Trim Smithing Template",
    "icon": "wild_armor_trim_smithing_template",
    "difficulty": "HARD",
    "booleans": {
@@ -621057,15 +621057,6 @@
     "minecraft:wooden_sword",
     "minecraft:yellow_banner"
    ],
-   "minecraft:stripped_acacia_log": [
-    "minecraft:acacia_hanging_sign",
-    "minecraft:acacia_planks",
-    "minecraft:acacia_shelf",
-    "minecraft:campfire",
-    "minecraft:smoker",
-    "minecraft:soul_campfire",
-    "minecraft:stripped_acacia_wood"
-   ],
    "minecraft:iron_chain": [
     "minecraft:acacia_hanging_sign",
     "minecraft:bamboo_hanging_sign",
@@ -621080,15 +621071,24 @@
     "minecraft:spruce_hanging_sign",
     "minecraft:warped_hanging_sign"
    ],
-   "minecraft:acacia_log": [
+   "minecraft:stripped_acacia_log": [
+    "minecraft:acacia_hanging_sign",
     "minecraft:acacia_planks",
-    "minecraft:acacia_wood",
+    "minecraft:acacia_shelf",
+    "minecraft:campfire",
+    "minecraft:smoker",
+    "minecraft:soul_campfire",
+    "minecraft:stripped_acacia_wood"
+   ],
+   "minecraft:stripped_acacia_wood": [
+    "minecraft:acacia_planks",
     "minecraft:campfire",
     "minecraft:smoker",
     "minecraft:soul_campfire"
    ],
-   "minecraft:stripped_acacia_wood": [
+   "minecraft:acacia_log": [
     "minecraft:acacia_planks",
+    "minecraft:acacia_wood",
     "minecraft:campfire",
     "minecraft:smoker",
     "minecraft:soul_campfire"
@@ -621098,11 +621098,6 @@
     "minecraft:campfire",
     "minecraft:smoker",
     "minecraft:soul_campfire"
-   ],
-   "minecraft:redstone_torch": [
-    "minecraft:activator_rail",
-    "minecraft:comparator",
-    "minecraft:repeater"
    ],
    "minecraft:iron_ingot": [
     "minecraft:activator_rail",
@@ -621144,19 +621139,16 @@
     "minecraft:stonecutter",
     "minecraft:tripwire_hook"
    ],
+   "minecraft:redstone_torch": [
+    "minecraft:activator_rail",
+    "minecraft:comparator",
+    "minecraft:repeater"
+   ],
    "minecraft:amethyst_shard": [
     "minecraft:amethyst_block",
     "minecraft:calibrated_sculk_sensor",
     "minecraft:spyglass",
     "minecraft:tinted_glass"
-   ],
-   "minecraft:diorite": [
-    "minecraft:andesite",
-    "minecraft:diorite_slab",
-    "minecraft:diorite_stairs",
-    "minecraft:diorite_wall",
-    "minecraft:granite",
-    "minecraft:polished_diorite"
    ],
    "minecraft:cobblestone": [
     "minecraft:andesite",
@@ -621182,6 +621174,14 @@
     "minecraft:stone_sword",
     "minecraft:vex_armor_trim_smithing_template"
    ],
+   "minecraft:diorite": [
+    "minecraft:andesite",
+    "minecraft:diorite_slab",
+    "minecraft:diorite_stairs",
+    "minecraft:diorite_wall",
+    "minecraft:granite",
+    "minecraft:polished_diorite"
+   ],
    "minecraft:andesite": [
     "minecraft:andesite_slab",
     "minecraft:andesite_stairs",
@@ -621195,15 +621195,15 @@
    "minecraft:smooth_stone_slab": [
     "minecraft:armor_stand"
    ],
-   "minecraft:feather": [
-    "minecraft:arrow",
-    "minecraft:brush",
-    "minecraft:writable_book"
-   ],
    "minecraft:flint": [
     "minecraft:arrow",
     "minecraft:fletching_table",
     "minecraft:flint_and_steel"
+   ],
+   "minecraft:feather": [
+    "minecraft:arrow",
+    "minecraft:brush",
+    "minecraft:writable_book"
    ],
    "minecraft:bamboo": [
     "minecraft:bamboo_block",
@@ -621285,6 +621285,72 @@
    "minecraft:bamboo_block": [
     "minecraft:bamboo_planks"
    ],
+   "minecraft:oak_planks": [
+    "minecraft:barrel",
+    "minecraft:beehive",
+    "minecraft:black_bed",
+    "minecraft:blue_bed",
+    "minecraft:bookshelf",
+    "minecraft:bowl",
+    "minecraft:brown_bed",
+    "minecraft:cartography_table",
+    "minecraft:chest",
+    "minecraft:chiseled_bookshelf",
+    "minecraft:crafting_table",
+    "minecraft:cyan_bed",
+    "minecraft:fletching_table",
+    "minecraft:gray_bed",
+    "minecraft:green_bed",
+    "minecraft:grindstone",
+    "minecraft:jukebox",
+    "minecraft:light_blue_bed",
+    "minecraft:light_gray_bed",
+    "minecraft:lime_bed",
+    "minecraft:loom",
+    "minecraft:magenta_bed",
+    "minecraft:note_block",
+    "minecraft:oak_boat",
+    "minecraft:oak_button",
+    "minecraft:oak_door",
+    "minecraft:oak_fence",
+    "minecraft:oak_fence_gate",
+    "minecraft:oak_pressure_plate",
+    "minecraft:oak_sign",
+    "minecraft:oak_slab",
+    "minecraft:oak_stairs",
+    "minecraft:oak_trapdoor",
+    "minecraft:orange_bed",
+    "minecraft:pink_bed",
+    "minecraft:piston",
+    "minecraft:purple_bed",
+    "minecraft:red_bed",
+    "minecraft:shield",
+    "minecraft:smithing_table",
+    "minecraft:stick",
+    "minecraft:tripwire_hook",
+    "minecraft:white_bed",
+    "minecraft:wooden_axe",
+    "minecraft:wooden_hoe",
+    "minecraft:wooden_pickaxe",
+    "minecraft:wooden_shovel",
+    "minecraft:wooden_spear",
+    "minecraft:wooden_sword",
+    "minecraft:yellow_bed"
+   ],
+   "minecraft:birch_slab": [
+    "minecraft:barrel",
+    "minecraft:chiseled_bookshelf",
+    "minecraft:composter",
+    "minecraft:daylight_detector",
+    "minecraft:lectern"
+   ],
+   "minecraft:warped_slab": [
+    "minecraft:barrel",
+    "minecraft:chiseled_bookshelf",
+    "minecraft:composter",
+    "minecraft:daylight_detector",
+    "minecraft:lectern"
+   ],
    "minecraft:cherry_planks": [
     "minecraft:barrel",
     "minecraft:beehive",
@@ -621337,19 +621403,16 @@
     "minecraft:wooden_sword",
     "minecraft:yellow_bed"
    ],
-   "minecraft:birch_planks": [
+   "minecraft:mangrove_slab": [
+    "minecraft:barrel",
+    "minecraft:chiseled_bookshelf",
+    "minecraft:composter",
+    "minecraft:daylight_detector",
+    "minecraft:lectern"
+   ],
+   "minecraft:jungle_planks": [
     "minecraft:barrel",
     "minecraft:beehive",
-    "minecraft:birch_boat",
-    "minecraft:birch_button",
-    "minecraft:birch_door",
-    "minecraft:birch_fence",
-    "minecraft:birch_fence_gate",
-    "minecraft:birch_pressure_plate",
-    "minecraft:birch_sign",
-    "minecraft:birch_slab",
-    "minecraft:birch_stairs",
-    "minecraft:birch_trapdoor",
     "minecraft:black_bed",
     "minecraft:blue_bed",
     "minecraft:bookshelf",
@@ -621365,6 +621428,16 @@
     "minecraft:green_bed",
     "minecraft:grindstone",
     "minecraft:jukebox",
+    "minecraft:jungle_boat",
+    "minecraft:jungle_button",
+    "minecraft:jungle_door",
+    "minecraft:jungle_fence",
+    "minecraft:jungle_fence_gate",
+    "minecraft:jungle_pressure_plate",
+    "minecraft:jungle_sign",
+    "minecraft:jungle_slab",
+    "minecraft:jungle_stairs",
+    "minecraft:jungle_trapdoor",
     "minecraft:light_blue_bed",
     "minecraft:light_gray_bed",
     "minecraft:lime_bed",
@@ -621388,6 +621461,20 @@
     "minecraft:wooden_spear",
     "minecraft:wooden_sword",
     "minecraft:yellow_bed"
+   ],
+   "minecraft:spruce_slab": [
+    "minecraft:barrel",
+    "minecraft:chiseled_bookshelf",
+    "minecraft:composter",
+    "minecraft:daylight_detector",
+    "minecraft:lectern"
+   ],
+   "minecraft:pale_oak_slab": [
+    "minecraft:barrel",
+    "minecraft:chiseled_bookshelf",
+    "minecraft:composter",
+    "minecraft:daylight_detector",
+    "minecraft:lectern"
    ],
    "minecraft:warped_planks": [
     "minecraft:barrel",
@@ -621491,58 +621578,6 @@
     "minecraft:wooden_sword",
     "minecraft:yellow_bed"
    ],
-   "minecraft:mangrove_planks": [
-    "minecraft:barrel",
-    "minecraft:beehive",
-    "minecraft:black_bed",
-    "minecraft:blue_bed",
-    "minecraft:bookshelf",
-    "minecraft:bowl",
-    "minecraft:brown_bed",
-    "minecraft:cartography_table",
-    "minecraft:chest",
-    "minecraft:chiseled_bookshelf",
-    "minecraft:crafting_table",
-    "minecraft:cyan_bed",
-    "minecraft:fletching_table",
-    "minecraft:gray_bed",
-    "minecraft:green_bed",
-    "minecraft:grindstone",
-    "minecraft:jukebox",
-    "minecraft:light_blue_bed",
-    "minecraft:light_gray_bed",
-    "minecraft:lime_bed",
-    "minecraft:loom",
-    "minecraft:magenta_bed",
-    "minecraft:mangrove_boat",
-    "minecraft:mangrove_button",
-    "minecraft:mangrove_door",
-    "minecraft:mangrove_fence",
-    "minecraft:mangrove_fence_gate",
-    "minecraft:mangrove_pressure_plate",
-    "minecraft:mangrove_sign",
-    "minecraft:mangrove_slab",
-    "minecraft:mangrove_stairs",
-    "minecraft:mangrove_trapdoor",
-    "minecraft:note_block",
-    "minecraft:orange_bed",
-    "minecraft:pink_bed",
-    "minecraft:piston",
-    "minecraft:purple_bed",
-    "minecraft:red_bed",
-    "minecraft:shield",
-    "minecraft:smithing_table",
-    "minecraft:stick",
-    "minecraft:tripwire_hook",
-    "minecraft:white_bed",
-    "minecraft:wooden_axe",
-    "minecraft:wooden_hoe",
-    "minecraft:wooden_pickaxe",
-    "minecraft:wooden_shovel",
-    "minecraft:wooden_spear",
-    "minecraft:wooden_sword",
-    "minecraft:yellow_bed"
-   ],
    "minecraft:cherry_slab": [
     "minecraft:barrel",
     "minecraft:chiseled_bookshelf",
@@ -621550,16 +621585,26 @@
     "minecraft:daylight_detector",
     "minecraft:lectern"
    ],
-   "minecraft:birch_slab": [
+   "minecraft:dark_oak_slab": [
     "minecraft:barrel",
     "minecraft:chiseled_bookshelf",
     "minecraft:composter",
     "minecraft:daylight_detector",
     "minecraft:lectern"
    ],
-   "minecraft:jungle_planks": [
+   "minecraft:birch_planks": [
     "minecraft:barrel",
     "minecraft:beehive",
+    "minecraft:birch_boat",
+    "minecraft:birch_button",
+    "minecraft:birch_door",
+    "minecraft:birch_fence",
+    "minecraft:birch_fence_gate",
+    "minecraft:birch_pressure_plate",
+    "minecraft:birch_sign",
+    "minecraft:birch_slab",
+    "minecraft:birch_stairs",
+    "minecraft:birch_trapdoor",
     "minecraft:black_bed",
     "minecraft:blue_bed",
     "minecraft:bookshelf",
@@ -621575,16 +621620,6 @@
     "minecraft:green_bed",
     "minecraft:grindstone",
     "minecraft:jukebox",
-    "minecraft:jungle_boat",
-    "minecraft:jungle_button",
-    "minecraft:jungle_door",
-    "minecraft:jungle_fence",
-    "minecraft:jungle_fence_gate",
-    "minecraft:jungle_pressure_plate",
-    "minecraft:jungle_sign",
-    "minecraft:jungle_slab",
-    "minecraft:jungle_stairs",
-    "minecraft:jungle_trapdoor",
     "minecraft:light_blue_bed",
     "minecraft:light_gray_bed",
     "minecraft:lime_bed",
@@ -621610,100 +621645,6 @@
     "minecraft:yellow_bed"
    ],
    "minecraft:crimson_slab": [
-    "minecraft:barrel",
-    "minecraft:chiseled_bookshelf",
-    "minecraft:composter",
-    "minecraft:daylight_detector",
-    "minecraft:lectern"
-   ],
-   "minecraft:oak_slab": [
-    "minecraft:barrel",
-    "minecraft:chiseled_bookshelf",
-    "minecraft:composter",
-    "minecraft:daylight_detector",
-    "minecraft:lectern"
-   ],
-   "minecraft:acacia_slab": [
-    "minecraft:barrel",
-    "minecraft:chiseled_bookshelf",
-    "minecraft:composter",
-    "minecraft:daylight_detector",
-    "minecraft:lectern"
-   ],
-   "minecraft:pale_oak_slab": [
-    "minecraft:barrel",
-    "minecraft:chiseled_bookshelf",
-    "minecraft:composter",
-    "minecraft:daylight_detector",
-    "minecraft:lectern"
-   ],
-   "minecraft:oak_planks": [
-    "minecraft:barrel",
-    "minecraft:beehive",
-    "minecraft:black_bed",
-    "minecraft:blue_bed",
-    "minecraft:bookshelf",
-    "minecraft:bowl",
-    "minecraft:brown_bed",
-    "minecraft:cartography_table",
-    "minecraft:chest",
-    "minecraft:chiseled_bookshelf",
-    "minecraft:crafting_table",
-    "minecraft:cyan_bed",
-    "minecraft:fletching_table",
-    "minecraft:gray_bed",
-    "minecraft:green_bed",
-    "minecraft:grindstone",
-    "minecraft:jukebox",
-    "minecraft:light_blue_bed",
-    "minecraft:light_gray_bed",
-    "minecraft:lime_bed",
-    "minecraft:loom",
-    "minecraft:magenta_bed",
-    "minecraft:note_block",
-    "minecraft:oak_boat",
-    "minecraft:oak_button",
-    "minecraft:oak_door",
-    "minecraft:oak_fence",
-    "minecraft:oak_fence_gate",
-    "minecraft:oak_pressure_plate",
-    "minecraft:oak_sign",
-    "minecraft:oak_slab",
-    "minecraft:oak_stairs",
-    "minecraft:oak_trapdoor",
-    "minecraft:orange_bed",
-    "minecraft:pink_bed",
-    "minecraft:piston",
-    "minecraft:purple_bed",
-    "minecraft:red_bed",
-    "minecraft:shield",
-    "minecraft:smithing_table",
-    "minecraft:stick",
-    "minecraft:tripwire_hook",
-    "minecraft:white_bed",
-    "minecraft:wooden_axe",
-    "minecraft:wooden_hoe",
-    "minecraft:wooden_pickaxe",
-    "minecraft:wooden_shovel",
-    "minecraft:wooden_spear",
-    "minecraft:wooden_sword",
-    "minecraft:yellow_bed"
-   ],
-   "minecraft:warped_slab": [
-    "minecraft:barrel",
-    "minecraft:chiseled_bookshelf",
-    "minecraft:composter",
-    "minecraft:daylight_detector",
-    "minecraft:lectern"
-   ],
-   "minecraft:spruce_slab": [
-    "minecraft:barrel",
-    "minecraft:chiseled_bookshelf",
-    "minecraft:composter",
-    "minecraft:daylight_detector",
-    "minecraft:lectern"
-   ],
-   "minecraft:dark_oak_slab": [
     "minecraft:barrel",
     "minecraft:chiseled_bookshelf",
     "minecraft:composter",
@@ -621762,7 +621703,73 @@
     "minecraft:wooden_sword",
     "minecraft:yellow_bed"
    ],
-   "minecraft:mangrove_slab": [
+   "minecraft:jungle_slab": [
+    "minecraft:barrel",
+    "minecraft:chiseled_bookshelf",
+    "minecraft:composter",
+    "minecraft:daylight_detector",
+    "minecraft:lectern"
+   ],
+   "minecraft:oak_slab": [
+    "minecraft:barrel",
+    "minecraft:chiseled_bookshelf",
+    "minecraft:composter",
+    "minecraft:daylight_detector",
+    "minecraft:lectern"
+   ],
+   "minecraft:mangrove_planks": [
+    "minecraft:barrel",
+    "minecraft:beehive",
+    "minecraft:black_bed",
+    "minecraft:blue_bed",
+    "minecraft:bookshelf",
+    "minecraft:bowl",
+    "minecraft:brown_bed",
+    "minecraft:cartography_table",
+    "minecraft:chest",
+    "minecraft:chiseled_bookshelf",
+    "minecraft:crafting_table",
+    "minecraft:cyan_bed",
+    "minecraft:fletching_table",
+    "minecraft:gray_bed",
+    "minecraft:green_bed",
+    "minecraft:grindstone",
+    "minecraft:jukebox",
+    "minecraft:light_blue_bed",
+    "minecraft:light_gray_bed",
+    "minecraft:lime_bed",
+    "minecraft:loom",
+    "minecraft:magenta_bed",
+    "minecraft:mangrove_boat",
+    "minecraft:mangrove_button",
+    "minecraft:mangrove_door",
+    "minecraft:mangrove_fence",
+    "minecraft:mangrove_fence_gate",
+    "minecraft:mangrove_pressure_plate",
+    "minecraft:mangrove_sign",
+    "minecraft:mangrove_slab",
+    "minecraft:mangrove_stairs",
+    "minecraft:mangrove_trapdoor",
+    "minecraft:note_block",
+    "minecraft:orange_bed",
+    "minecraft:pink_bed",
+    "minecraft:piston",
+    "minecraft:purple_bed",
+    "minecraft:red_bed",
+    "minecraft:shield",
+    "minecraft:smithing_table",
+    "minecraft:stick",
+    "minecraft:tripwire_hook",
+    "minecraft:white_bed",
+    "minecraft:wooden_axe",
+    "minecraft:wooden_hoe",
+    "minecraft:wooden_pickaxe",
+    "minecraft:wooden_shovel",
+    "minecraft:wooden_spear",
+    "minecraft:wooden_sword",
+    "minecraft:yellow_bed"
+   ],
+   "minecraft:acacia_slab": [
     "minecraft:barrel",
     "minecraft:chiseled_bookshelf",
     "minecraft:composter",
@@ -621873,12 +621880,13 @@
     "minecraft:wooden_sword",
     "minecraft:yellow_bed"
    ],
-   "minecraft:jungle_slab": [
-    "minecraft:barrel",
-    "minecraft:chiseled_bookshelf",
-    "minecraft:composter",
-    "minecraft:daylight_detector",
-    "minecraft:lectern"
+   "minecraft:obsidian": [
+    "minecraft:beacon",
+    "minecraft:enchanting_table",
+    "minecraft:ender_chest"
+   ],
+   "minecraft:nether_star": [
+    "minecraft:beacon"
    ],
    "minecraft:glass": [
     "minecraft:beacon",
@@ -621919,14 +621927,6 @@
     "minecraft:white_stained_glass",
     "minecraft:yellow_harness",
     "minecraft:yellow_stained_glass"
-   ],
-   "minecraft:obsidian": [
-    "minecraft:beacon",
-    "minecraft:enchanting_table",
-    "minecraft:ender_chest"
-   ],
-   "minecraft:nether_star": [
-    "minecraft:beacon"
    ],
    "minecraft:honeycomb": [
     "minecraft:beehive",
@@ -621993,15 +621993,15 @@
     "minecraft:waxed_weathered_cut_copper_stairs",
     "minecraft:waxed_weathered_lightning_rod"
    ],
-   "minecraft:beetroot": [
-    "minecraft:beetroot_soup",
-    "minecraft:red_dye"
-   ],
    "minecraft:bowl": [
     "minecraft:beetroot_soup",
     "minecraft:mushroom_stew",
     "minecraft:rabbit_stew",
     "minecraft:suspicious_stew"
+   ],
+   "minecraft:beetroot": [
+    "minecraft:beetroot_soup",
+    "minecraft:red_dye"
    ],
    "minecraft:birch_boat": [
     "minecraft:birch_chest_boat"
@@ -622015,6 +622015,13 @@
     "minecraft:soul_campfire",
     "minecraft:stripped_birch_wood"
    ],
+   "minecraft:birch_log": [
+    "minecraft:birch_planks",
+    "minecraft:birch_wood",
+    "minecraft:campfire",
+    "minecraft:smoker",
+    "minecraft:soul_campfire"
+   ],
    "minecraft:stripped_birch_wood": [
     "minecraft:birch_planks",
     "minecraft:campfire",
@@ -622023,13 +622030,6 @@
    ],
    "minecraft:birch_wood": [
     "minecraft:birch_planks",
-    "minecraft:campfire",
-    "minecraft:smoker",
-    "minecraft:soul_campfire"
-   ],
-   "minecraft:birch_log": [
-    "minecraft:birch_planks",
-    "minecraft:birch_wood",
     "minecraft:campfire",
     "minecraft:smoker",
     "minecraft:soul_campfire"
@@ -622071,6 +622071,42 @@
     "minecraft:white_wool",
     "minecraft:yellow_wool"
    ],
+   "minecraft:blue_bundle": [
+    "minecraft:black_bundle",
+    "minecraft:blue_bundle",
+    "minecraft:brown_bundle",
+    "minecraft:cyan_bundle",
+    "minecraft:gray_bundle",
+    "minecraft:green_bundle",
+    "minecraft:light_blue_bundle",
+    "minecraft:light_gray_bundle",
+    "minecraft:lime_bundle",
+    "minecraft:magenta_bundle",
+    "minecraft:orange_bundle",
+    "minecraft:pink_bundle",
+    "minecraft:purple_bundle",
+    "minecraft:red_bundle",
+    "minecraft:white_bundle",
+    "minecraft:yellow_bundle"
+   ],
+   "minecraft:brown_bundle": [
+    "minecraft:black_bundle",
+    "minecraft:blue_bundle",
+    "minecraft:brown_bundle",
+    "minecraft:cyan_bundle",
+    "minecraft:gray_bundle",
+    "minecraft:green_bundle",
+    "minecraft:light_blue_bundle",
+    "minecraft:light_gray_bundle",
+    "minecraft:lime_bundle",
+    "minecraft:magenta_bundle",
+    "minecraft:orange_bundle",
+    "minecraft:pink_bundle",
+    "minecraft:purple_bundle",
+    "minecraft:red_bundle",
+    "minecraft:white_bundle",
+    "minecraft:yellow_bundle"
+   ],
    "minecraft:yellow_bundle": [
     "minecraft:black_bundle",
     "minecraft:blue_bundle",
@@ -622089,7 +622125,7 @@
     "minecraft:white_bundle",
     "minecraft:yellow_bundle"
    ],
-   "minecraft:purple_bundle": [
+   "minecraft:white_bundle": [
     "minecraft:black_bundle",
     "minecraft:blue_bundle",
     "minecraft:brown_bundle",
@@ -622107,7 +622143,7 @@
     "minecraft:white_bundle",
     "minecraft:yellow_bundle"
    ],
-   "minecraft:green_bundle": [
+   "minecraft:magenta_bundle": [
     "minecraft:black_bundle",
     "minecraft:blue_bundle",
     "minecraft:brown_bundle",
@@ -622125,25 +622161,7 @@
     "minecraft:white_bundle",
     "minecraft:yellow_bundle"
    ],
-   "minecraft:gray_bundle": [
-    "minecraft:black_bundle",
-    "minecraft:blue_bundle",
-    "minecraft:brown_bundle",
-    "minecraft:cyan_bundle",
-    "minecraft:gray_bundle",
-    "minecraft:green_bundle",
-    "minecraft:light_blue_bundle",
-    "minecraft:light_gray_bundle",
-    "minecraft:lime_bundle",
-    "minecraft:magenta_bundle",
-    "minecraft:orange_bundle",
-    "minecraft:pink_bundle",
-    "minecraft:purple_bundle",
-    "minecraft:red_bundle",
-    "minecraft:white_bundle",
-    "minecraft:yellow_bundle"
-   ],
-   "minecraft:blue_bundle": [
+   "minecraft:pink_bundle": [
     "minecraft:black_bundle",
     "minecraft:blue_bundle",
     "minecraft:brown_bundle",
@@ -622179,6 +622197,58 @@
     "minecraft:white_bundle",
     "minecraft:yellow_bundle"
    ],
+   "minecraft:bundle": [
+    "minecraft:black_bundle",
+    "minecraft:blue_bundle",
+    "minecraft:brown_bundle",
+    "minecraft:cyan_bundle",
+    "minecraft:gray_bundle",
+    "minecraft:green_bundle",
+    "minecraft:light_blue_bundle",
+    "minecraft:light_gray_bundle",
+    "minecraft:lime_bundle",
+    "minecraft:magenta_bundle",
+    "minecraft:orange_bundle",
+    "minecraft:pink_bundle",
+    "minecraft:purple_bundle",
+    "minecraft:red_bundle",
+    "minecraft:white_bundle",
+    "minecraft:yellow_bundle"
+   ],
+   "minecraft:gray_bundle": [
+    "minecraft:black_bundle",
+    "minecraft:blue_bundle",
+    "minecraft:brown_bundle",
+    "minecraft:cyan_bundle",
+    "minecraft:gray_bundle",
+    "minecraft:green_bundle",
+    "minecraft:light_blue_bundle",
+    "minecraft:light_gray_bundle",
+    "minecraft:lime_bundle",
+    "minecraft:magenta_bundle",
+    "minecraft:orange_bundle",
+    "minecraft:pink_bundle",
+    "minecraft:purple_bundle",
+    "minecraft:red_bundle",
+    "minecraft:white_bundle",
+    "minecraft:yellow_bundle"
+   ],
+   "minecraft:black_dye": [
+    "minecraft:black_bed",
+    "minecraft:black_bundle",
+    "minecraft:black_candle",
+    "minecraft:black_carpet",
+    "minecraft:black_concrete_powder",
+    "minecraft:black_harness",
+    "minecraft:black_shulker_box",
+    "minecraft:black_stained_glass",
+    "minecraft:black_stained_glass_pane",
+    "minecraft:black_terracotta",
+    "minecraft:black_wool",
+    "minecraft:dark_prismarine",
+    "minecraft:gray_dye",
+    "minecraft:light_gray_dye"
+   ],
    "minecraft:orange_bundle": [
     "minecraft:black_bundle",
     "minecraft:blue_bundle",
@@ -622197,7 +622267,43 @@
     "minecraft:white_bundle",
     "minecraft:yellow_bundle"
    ],
-   "minecraft:bundle": [
+   "minecraft:green_bundle": [
+    "minecraft:black_bundle",
+    "minecraft:blue_bundle",
+    "minecraft:brown_bundle",
+    "minecraft:cyan_bundle",
+    "minecraft:gray_bundle",
+    "minecraft:green_bundle",
+    "minecraft:light_blue_bundle",
+    "minecraft:light_gray_bundle",
+    "minecraft:lime_bundle",
+    "minecraft:magenta_bundle",
+    "minecraft:orange_bundle",
+    "minecraft:pink_bundle",
+    "minecraft:purple_bundle",
+    "minecraft:red_bundle",
+    "minecraft:white_bundle",
+    "minecraft:yellow_bundle"
+   ],
+   "minecraft:cyan_bundle": [
+    "minecraft:black_bundle",
+    "minecraft:blue_bundle",
+    "minecraft:brown_bundle",
+    "minecraft:cyan_bundle",
+    "minecraft:gray_bundle",
+    "minecraft:green_bundle",
+    "minecraft:light_blue_bundle",
+    "minecraft:light_gray_bundle",
+    "minecraft:lime_bundle",
+    "minecraft:magenta_bundle",
+    "minecraft:orange_bundle",
+    "minecraft:pink_bundle",
+    "minecraft:purple_bundle",
+    "minecraft:red_bundle",
+    "minecraft:white_bundle",
+    "minecraft:yellow_bundle"
+   ],
+   "minecraft:purple_bundle": [
     "minecraft:black_bundle",
     "minecraft:blue_bundle",
     "minecraft:brown_bundle",
@@ -622251,42 +622357,6 @@
     "minecraft:white_bundle",
     "minecraft:yellow_bundle"
    ],
-   "minecraft:lime_bundle": [
-    "minecraft:black_bundle",
-    "minecraft:blue_bundle",
-    "minecraft:brown_bundle",
-    "minecraft:cyan_bundle",
-    "minecraft:gray_bundle",
-    "minecraft:green_bundle",
-    "minecraft:light_blue_bundle",
-    "minecraft:light_gray_bundle",
-    "minecraft:lime_bundle",
-    "minecraft:magenta_bundle",
-    "minecraft:orange_bundle",
-    "minecraft:pink_bundle",
-    "minecraft:purple_bundle",
-    "minecraft:red_bundle",
-    "minecraft:white_bundle",
-    "minecraft:yellow_bundle"
-   ],
-   "minecraft:brown_bundle": [
-    "minecraft:black_bundle",
-    "minecraft:blue_bundle",
-    "minecraft:brown_bundle",
-    "minecraft:cyan_bundle",
-    "minecraft:gray_bundle",
-    "minecraft:green_bundle",
-    "minecraft:light_blue_bundle",
-    "minecraft:light_gray_bundle",
-    "minecraft:lime_bundle",
-    "minecraft:magenta_bundle",
-    "minecraft:orange_bundle",
-    "minecraft:pink_bundle",
-    "minecraft:purple_bundle",
-    "minecraft:red_bundle",
-    "minecraft:white_bundle",
-    "minecraft:yellow_bundle"
-   ],
    "minecraft:black_bundle": [
     "minecraft:black_bundle",
     "minecraft:blue_bundle",
@@ -622305,77 +622375,7 @@
     "minecraft:white_bundle",
     "minecraft:yellow_bundle"
    ],
-   "minecraft:magenta_bundle": [
-    "minecraft:black_bundle",
-    "minecraft:blue_bundle",
-    "minecraft:brown_bundle",
-    "minecraft:cyan_bundle",
-    "minecraft:gray_bundle",
-    "minecraft:green_bundle",
-    "minecraft:light_blue_bundle",
-    "minecraft:light_gray_bundle",
-    "minecraft:lime_bundle",
-    "minecraft:magenta_bundle",
-    "minecraft:orange_bundle",
-    "minecraft:pink_bundle",
-    "minecraft:purple_bundle",
-    "minecraft:red_bundle",
-    "minecraft:white_bundle",
-    "minecraft:yellow_bundle"
-   ],
-   "minecraft:white_bundle": [
-    "minecraft:black_bundle",
-    "minecraft:blue_bundle",
-    "minecraft:brown_bundle",
-    "minecraft:cyan_bundle",
-    "minecraft:gray_bundle",
-    "minecraft:green_bundle",
-    "minecraft:light_blue_bundle",
-    "minecraft:light_gray_bundle",
-    "minecraft:lime_bundle",
-    "minecraft:magenta_bundle",
-    "minecraft:orange_bundle",
-    "minecraft:pink_bundle",
-    "minecraft:purple_bundle",
-    "minecraft:red_bundle",
-    "minecraft:white_bundle",
-    "minecraft:yellow_bundle"
-   ],
-   "minecraft:black_dye": [
-    "minecraft:black_bed",
-    "minecraft:black_bundle",
-    "minecraft:black_candle",
-    "minecraft:black_carpet",
-    "minecraft:black_concrete_powder",
-    "minecraft:black_harness",
-    "minecraft:black_shulker_box",
-    "minecraft:black_stained_glass",
-    "minecraft:black_stained_glass_pane",
-    "minecraft:black_terracotta",
-    "minecraft:black_wool",
-    "minecraft:dark_prismarine",
-    "minecraft:gray_dye",
-    "minecraft:light_gray_dye"
-   ],
-   "minecraft:cyan_bundle": [
-    "minecraft:black_bundle",
-    "minecraft:blue_bundle",
-    "minecraft:brown_bundle",
-    "minecraft:cyan_bundle",
-    "minecraft:gray_bundle",
-    "minecraft:green_bundle",
-    "minecraft:light_blue_bundle",
-    "minecraft:light_gray_bundle",
-    "minecraft:lime_bundle",
-    "minecraft:magenta_bundle",
-    "minecraft:orange_bundle",
-    "minecraft:pink_bundle",
-    "minecraft:purple_bundle",
-    "minecraft:red_bundle",
-    "minecraft:white_bundle",
-    "minecraft:yellow_bundle"
-   ],
-   "minecraft:pink_bundle": [
+   "minecraft:lime_bundle": [
     "minecraft:black_bundle",
     "minecraft:blue_bundle",
     "minecraft:brown_bundle",
@@ -622411,6 +622411,25 @@
     "minecraft:white_candle",
     "minecraft:yellow_candle"
    ],
+   "minecraft:gravel": [
+    "minecraft:black_concrete_powder",
+    "minecraft:blue_concrete_powder",
+    "minecraft:brown_concrete_powder",
+    "minecraft:coarse_dirt",
+    "minecraft:cyan_concrete_powder",
+    "minecraft:gray_concrete_powder",
+    "minecraft:green_concrete_powder",
+    "minecraft:light_blue_concrete_powder",
+    "minecraft:light_gray_concrete_powder",
+    "minecraft:lime_concrete_powder",
+    "minecraft:magenta_concrete_powder",
+    "minecraft:orange_concrete_powder",
+    "minecraft:pink_concrete_powder",
+    "minecraft:purple_concrete_powder",
+    "minecraft:red_concrete_powder",
+    "minecraft:white_concrete_powder",
+    "minecraft:yellow_concrete_powder"
+   ],
    "minecraft:sand": [
     "minecraft:black_concrete_powder",
     "minecraft:blue_concrete_powder",
@@ -622428,25 +622447,6 @@
     "minecraft:red_concrete_powder",
     "minecraft:sandstone",
     "minecraft:tnt",
-    "minecraft:white_concrete_powder",
-    "minecraft:yellow_concrete_powder"
-   ],
-   "minecraft:gravel": [
-    "minecraft:black_concrete_powder",
-    "minecraft:blue_concrete_powder",
-    "minecraft:brown_concrete_powder",
-    "minecraft:coarse_dirt",
-    "minecraft:cyan_concrete_powder",
-    "minecraft:gray_concrete_powder",
-    "minecraft:green_concrete_powder",
-    "minecraft:light_blue_concrete_powder",
-    "minecraft:light_gray_concrete_powder",
-    "minecraft:lime_concrete_powder",
-    "minecraft:magenta_concrete_powder",
-    "minecraft:orange_concrete_powder",
-    "minecraft:pink_concrete_powder",
-    "minecraft:purple_concrete_powder",
-    "minecraft:red_concrete_powder",
     "minecraft:white_concrete_powder",
     "minecraft:yellow_concrete_powder"
    ],
@@ -622485,259 +622485,7 @@
     "minecraft:white_harness",
     "minecraft:yellow_harness"
    ],
-   "minecraft:blue_shulker_box": [
-    "minecraft:black_shulker_box",
-    "minecraft:blue_shulker_box",
-    "minecraft:brown_shulker_box",
-    "minecraft:cyan_shulker_box",
-    "minecraft:gray_shulker_box",
-    "minecraft:green_shulker_box",
-    "minecraft:light_blue_shulker_box",
-    "minecraft:light_gray_shulker_box",
-    "minecraft:lime_shulker_box",
-    "minecraft:magenta_shulker_box",
-    "minecraft:orange_shulker_box",
-    "minecraft:pink_shulker_box",
-    "minecraft:purple_shulker_box",
-    "minecraft:red_shulker_box",
-    "minecraft:white_shulker_box",
-    "minecraft:yellow_shulker_box"
-   ],
-   "minecraft:cyan_shulker_box": [
-    "minecraft:black_shulker_box",
-    "minecraft:blue_shulker_box",
-    "minecraft:brown_shulker_box",
-    "minecraft:cyan_shulker_box",
-    "minecraft:gray_shulker_box",
-    "minecraft:green_shulker_box",
-    "minecraft:light_blue_shulker_box",
-    "minecraft:light_gray_shulker_box",
-    "minecraft:lime_shulker_box",
-    "minecraft:magenta_shulker_box",
-    "minecraft:orange_shulker_box",
-    "minecraft:pink_shulker_box",
-    "minecraft:purple_shulker_box",
-    "minecraft:red_shulker_box",
-    "minecraft:white_shulker_box",
-    "minecraft:yellow_shulker_box"
-   ],
    "minecraft:brown_shulker_box": [
-    "minecraft:black_shulker_box",
-    "minecraft:blue_shulker_box",
-    "minecraft:brown_shulker_box",
-    "minecraft:cyan_shulker_box",
-    "minecraft:gray_shulker_box",
-    "minecraft:green_shulker_box",
-    "minecraft:light_blue_shulker_box",
-    "minecraft:light_gray_shulker_box",
-    "minecraft:lime_shulker_box",
-    "minecraft:magenta_shulker_box",
-    "minecraft:orange_shulker_box",
-    "minecraft:pink_shulker_box",
-    "minecraft:purple_shulker_box",
-    "minecraft:red_shulker_box",
-    "minecraft:white_shulker_box",
-    "minecraft:yellow_shulker_box"
-   ],
-   "minecraft:black_shulker_box": [
-    "minecraft:black_shulker_box",
-    "minecraft:blue_shulker_box",
-    "minecraft:brown_shulker_box",
-    "minecraft:cyan_shulker_box",
-    "minecraft:gray_shulker_box",
-    "minecraft:green_shulker_box",
-    "minecraft:light_blue_shulker_box",
-    "minecraft:light_gray_shulker_box",
-    "minecraft:lime_shulker_box",
-    "minecraft:magenta_shulker_box",
-    "minecraft:orange_shulker_box",
-    "minecraft:pink_shulker_box",
-    "minecraft:purple_shulker_box",
-    "minecraft:red_shulker_box",
-    "minecraft:white_shulker_box",
-    "minecraft:yellow_shulker_box"
-   ],
-   "minecraft:lime_shulker_box": [
-    "minecraft:black_shulker_box",
-    "minecraft:blue_shulker_box",
-    "minecraft:brown_shulker_box",
-    "minecraft:cyan_shulker_box",
-    "minecraft:gray_shulker_box",
-    "minecraft:green_shulker_box",
-    "minecraft:light_blue_shulker_box",
-    "minecraft:light_gray_shulker_box",
-    "minecraft:lime_shulker_box",
-    "minecraft:magenta_shulker_box",
-    "minecraft:orange_shulker_box",
-    "minecraft:pink_shulker_box",
-    "minecraft:purple_shulker_box",
-    "minecraft:red_shulker_box",
-    "minecraft:white_shulker_box",
-    "minecraft:yellow_shulker_box"
-   ],
-   "minecraft:purple_shulker_box": [
-    "minecraft:black_shulker_box",
-    "minecraft:blue_shulker_box",
-    "minecraft:brown_shulker_box",
-    "minecraft:cyan_shulker_box",
-    "minecraft:gray_shulker_box",
-    "minecraft:green_shulker_box",
-    "minecraft:light_blue_shulker_box",
-    "minecraft:light_gray_shulker_box",
-    "minecraft:lime_shulker_box",
-    "minecraft:magenta_shulker_box",
-    "minecraft:orange_shulker_box",
-    "minecraft:pink_shulker_box",
-    "minecraft:purple_shulker_box",
-    "minecraft:red_shulker_box",
-    "minecraft:white_shulker_box",
-    "minecraft:yellow_shulker_box"
-   ],
-   "minecraft:yellow_shulker_box": [
-    "minecraft:black_shulker_box",
-    "minecraft:blue_shulker_box",
-    "minecraft:brown_shulker_box",
-    "minecraft:cyan_shulker_box",
-    "minecraft:gray_shulker_box",
-    "minecraft:green_shulker_box",
-    "minecraft:light_blue_shulker_box",
-    "minecraft:light_gray_shulker_box",
-    "minecraft:lime_shulker_box",
-    "minecraft:magenta_shulker_box",
-    "minecraft:orange_shulker_box",
-    "minecraft:pink_shulker_box",
-    "minecraft:purple_shulker_box",
-    "minecraft:red_shulker_box",
-    "minecraft:white_shulker_box",
-    "minecraft:yellow_shulker_box"
-   ],
-   "minecraft:gray_shulker_box": [
-    "minecraft:black_shulker_box",
-    "minecraft:blue_shulker_box",
-    "minecraft:brown_shulker_box",
-    "minecraft:cyan_shulker_box",
-    "minecraft:gray_shulker_box",
-    "minecraft:green_shulker_box",
-    "minecraft:light_blue_shulker_box",
-    "minecraft:light_gray_shulker_box",
-    "minecraft:lime_shulker_box",
-    "minecraft:magenta_shulker_box",
-    "minecraft:orange_shulker_box",
-    "minecraft:pink_shulker_box",
-    "minecraft:purple_shulker_box",
-    "minecraft:red_shulker_box",
-    "minecraft:white_shulker_box",
-    "minecraft:yellow_shulker_box"
-   ],
-   "minecraft:light_gray_shulker_box": [
-    "minecraft:black_shulker_box",
-    "minecraft:blue_shulker_box",
-    "minecraft:brown_shulker_box",
-    "minecraft:cyan_shulker_box",
-    "minecraft:gray_shulker_box",
-    "minecraft:green_shulker_box",
-    "minecraft:light_blue_shulker_box",
-    "minecraft:light_gray_shulker_box",
-    "minecraft:lime_shulker_box",
-    "minecraft:magenta_shulker_box",
-    "minecraft:orange_shulker_box",
-    "minecraft:pink_shulker_box",
-    "minecraft:purple_shulker_box",
-    "minecraft:red_shulker_box",
-    "minecraft:white_shulker_box",
-    "minecraft:yellow_shulker_box"
-   ],
-   "minecraft:magenta_shulker_box": [
-    "minecraft:black_shulker_box",
-    "minecraft:blue_shulker_box",
-    "minecraft:brown_shulker_box",
-    "minecraft:cyan_shulker_box",
-    "minecraft:gray_shulker_box",
-    "minecraft:green_shulker_box",
-    "minecraft:light_blue_shulker_box",
-    "minecraft:light_gray_shulker_box",
-    "minecraft:lime_shulker_box",
-    "minecraft:magenta_shulker_box",
-    "minecraft:orange_shulker_box",
-    "minecraft:pink_shulker_box",
-    "minecraft:purple_shulker_box",
-    "minecraft:red_shulker_box",
-    "minecraft:white_shulker_box",
-    "minecraft:yellow_shulker_box"
-   ],
-   "minecraft:red_shulker_box": [
-    "minecraft:black_shulker_box",
-    "minecraft:blue_shulker_box",
-    "minecraft:brown_shulker_box",
-    "minecraft:cyan_shulker_box",
-    "minecraft:gray_shulker_box",
-    "minecraft:green_shulker_box",
-    "minecraft:light_blue_shulker_box",
-    "minecraft:light_gray_shulker_box",
-    "minecraft:lime_shulker_box",
-    "minecraft:magenta_shulker_box",
-    "minecraft:orange_shulker_box",
-    "minecraft:pink_shulker_box",
-    "minecraft:purple_shulker_box",
-    "minecraft:red_shulker_box",
-    "minecraft:white_shulker_box",
-    "minecraft:yellow_shulker_box"
-   ],
-   "minecraft:green_shulker_box": [
-    "minecraft:black_shulker_box",
-    "minecraft:blue_shulker_box",
-    "minecraft:brown_shulker_box",
-    "minecraft:cyan_shulker_box",
-    "minecraft:gray_shulker_box",
-    "minecraft:green_shulker_box",
-    "minecraft:light_blue_shulker_box",
-    "minecraft:light_gray_shulker_box",
-    "minecraft:lime_shulker_box",
-    "minecraft:magenta_shulker_box",
-    "minecraft:orange_shulker_box",
-    "minecraft:pink_shulker_box",
-    "minecraft:purple_shulker_box",
-    "minecraft:red_shulker_box",
-    "minecraft:white_shulker_box",
-    "minecraft:yellow_shulker_box"
-   ],
-   "minecraft:pink_shulker_box": [
-    "minecraft:black_shulker_box",
-    "minecraft:blue_shulker_box",
-    "minecraft:brown_shulker_box",
-    "minecraft:cyan_shulker_box",
-    "minecraft:gray_shulker_box",
-    "minecraft:green_shulker_box",
-    "minecraft:light_blue_shulker_box",
-    "minecraft:light_gray_shulker_box",
-    "minecraft:lime_shulker_box",
-    "minecraft:magenta_shulker_box",
-    "minecraft:orange_shulker_box",
-    "minecraft:pink_shulker_box",
-    "minecraft:purple_shulker_box",
-    "minecraft:red_shulker_box",
-    "minecraft:white_shulker_box",
-    "minecraft:yellow_shulker_box"
-   ],
-   "minecraft:white_shulker_box": [
-    "minecraft:black_shulker_box",
-    "minecraft:blue_shulker_box",
-    "minecraft:brown_shulker_box",
-    "minecraft:cyan_shulker_box",
-    "minecraft:gray_shulker_box",
-    "minecraft:green_shulker_box",
-    "minecraft:light_blue_shulker_box",
-    "minecraft:light_gray_shulker_box",
-    "minecraft:lime_shulker_box",
-    "minecraft:magenta_shulker_box",
-    "minecraft:orange_shulker_box",
-    "minecraft:pink_shulker_box",
-    "minecraft:purple_shulker_box",
-    "minecraft:red_shulker_box",
-    "minecraft:white_shulker_box",
-    "minecraft:yellow_shulker_box"
-   ],
-   "minecraft:orange_shulker_box": [
     "minecraft:black_shulker_box",
     "minecraft:blue_shulker_box",
     "minecraft:brown_shulker_box",
@@ -622773,7 +622521,259 @@
     "minecraft:white_shulker_box",
     "minecraft:yellow_shulker_box"
    ],
+   "minecraft:lime_shulker_box": [
+    "minecraft:black_shulker_box",
+    "minecraft:blue_shulker_box",
+    "minecraft:brown_shulker_box",
+    "minecraft:cyan_shulker_box",
+    "minecraft:gray_shulker_box",
+    "minecraft:green_shulker_box",
+    "minecraft:light_blue_shulker_box",
+    "minecraft:light_gray_shulker_box",
+    "minecraft:lime_shulker_box",
+    "minecraft:magenta_shulker_box",
+    "minecraft:orange_shulker_box",
+    "minecraft:pink_shulker_box",
+    "minecraft:purple_shulker_box",
+    "minecraft:red_shulker_box",
+    "minecraft:white_shulker_box",
+    "minecraft:yellow_shulker_box"
+   ],
+   "minecraft:black_shulker_box": [
+    "minecraft:black_shulker_box",
+    "minecraft:blue_shulker_box",
+    "minecraft:brown_shulker_box",
+    "minecraft:cyan_shulker_box",
+    "minecraft:gray_shulker_box",
+    "minecraft:green_shulker_box",
+    "minecraft:light_blue_shulker_box",
+    "minecraft:light_gray_shulker_box",
+    "minecraft:lime_shulker_box",
+    "minecraft:magenta_shulker_box",
+    "minecraft:orange_shulker_box",
+    "minecraft:pink_shulker_box",
+    "minecraft:purple_shulker_box",
+    "minecraft:red_shulker_box",
+    "minecraft:white_shulker_box",
+    "minecraft:yellow_shulker_box"
+   ],
+   "minecraft:green_shulker_box": [
+    "minecraft:black_shulker_box",
+    "minecraft:blue_shulker_box",
+    "minecraft:brown_shulker_box",
+    "minecraft:cyan_shulker_box",
+    "minecraft:gray_shulker_box",
+    "minecraft:green_shulker_box",
+    "minecraft:light_blue_shulker_box",
+    "minecraft:light_gray_shulker_box",
+    "minecraft:lime_shulker_box",
+    "minecraft:magenta_shulker_box",
+    "minecraft:orange_shulker_box",
+    "minecraft:pink_shulker_box",
+    "minecraft:purple_shulker_box",
+    "minecraft:red_shulker_box",
+    "minecraft:white_shulker_box",
+    "minecraft:yellow_shulker_box"
+   ],
+   "minecraft:cyan_shulker_box": [
+    "minecraft:black_shulker_box",
+    "minecraft:blue_shulker_box",
+    "minecraft:brown_shulker_box",
+    "minecraft:cyan_shulker_box",
+    "minecraft:gray_shulker_box",
+    "minecraft:green_shulker_box",
+    "minecraft:light_blue_shulker_box",
+    "minecraft:light_gray_shulker_box",
+    "minecraft:lime_shulker_box",
+    "minecraft:magenta_shulker_box",
+    "minecraft:orange_shulker_box",
+    "minecraft:pink_shulker_box",
+    "minecraft:purple_shulker_box",
+    "minecraft:red_shulker_box",
+    "minecraft:white_shulker_box",
+    "minecraft:yellow_shulker_box"
+   ],
+   "minecraft:yellow_shulker_box": [
+    "minecraft:black_shulker_box",
+    "minecraft:blue_shulker_box",
+    "minecraft:brown_shulker_box",
+    "minecraft:cyan_shulker_box",
+    "minecraft:gray_shulker_box",
+    "minecraft:green_shulker_box",
+    "minecraft:light_blue_shulker_box",
+    "minecraft:light_gray_shulker_box",
+    "minecraft:lime_shulker_box",
+    "minecraft:magenta_shulker_box",
+    "minecraft:orange_shulker_box",
+    "minecraft:pink_shulker_box",
+    "minecraft:purple_shulker_box",
+    "minecraft:red_shulker_box",
+    "minecraft:white_shulker_box",
+    "minecraft:yellow_shulker_box"
+   ],
+   "minecraft:white_shulker_box": [
+    "minecraft:black_shulker_box",
+    "minecraft:blue_shulker_box",
+    "minecraft:brown_shulker_box",
+    "minecraft:cyan_shulker_box",
+    "minecraft:gray_shulker_box",
+    "minecraft:green_shulker_box",
+    "minecraft:light_blue_shulker_box",
+    "minecraft:light_gray_shulker_box",
+    "minecraft:lime_shulker_box",
+    "minecraft:magenta_shulker_box",
+    "minecraft:orange_shulker_box",
+    "minecraft:pink_shulker_box",
+    "minecraft:purple_shulker_box",
+    "minecraft:red_shulker_box",
+    "minecraft:white_shulker_box",
+    "minecraft:yellow_shulker_box"
+   ],
+   "minecraft:gray_shulker_box": [
+    "minecraft:black_shulker_box",
+    "minecraft:blue_shulker_box",
+    "minecraft:brown_shulker_box",
+    "minecraft:cyan_shulker_box",
+    "minecraft:gray_shulker_box",
+    "minecraft:green_shulker_box",
+    "minecraft:light_blue_shulker_box",
+    "minecraft:light_gray_shulker_box",
+    "minecraft:lime_shulker_box",
+    "minecraft:magenta_shulker_box",
+    "minecraft:orange_shulker_box",
+    "minecraft:pink_shulker_box",
+    "minecraft:purple_shulker_box",
+    "minecraft:red_shulker_box",
+    "minecraft:white_shulker_box",
+    "minecraft:yellow_shulker_box"
+   ],
+   "minecraft:pink_shulker_box": [
+    "minecraft:black_shulker_box",
+    "minecraft:blue_shulker_box",
+    "minecraft:brown_shulker_box",
+    "minecraft:cyan_shulker_box",
+    "minecraft:gray_shulker_box",
+    "minecraft:green_shulker_box",
+    "minecraft:light_blue_shulker_box",
+    "minecraft:light_gray_shulker_box",
+    "minecraft:lime_shulker_box",
+    "minecraft:magenta_shulker_box",
+    "minecraft:orange_shulker_box",
+    "minecraft:pink_shulker_box",
+    "minecraft:purple_shulker_box",
+    "minecraft:red_shulker_box",
+    "minecraft:white_shulker_box",
+    "minecraft:yellow_shulker_box"
+   ],
+   "minecraft:blue_shulker_box": [
+    "minecraft:black_shulker_box",
+    "minecraft:blue_shulker_box",
+    "minecraft:brown_shulker_box",
+    "minecraft:cyan_shulker_box",
+    "minecraft:gray_shulker_box",
+    "minecraft:green_shulker_box",
+    "minecraft:light_blue_shulker_box",
+    "minecraft:light_gray_shulker_box",
+    "minecraft:lime_shulker_box",
+    "minecraft:magenta_shulker_box",
+    "minecraft:orange_shulker_box",
+    "minecraft:pink_shulker_box",
+    "minecraft:purple_shulker_box",
+    "minecraft:red_shulker_box",
+    "minecraft:white_shulker_box",
+    "minecraft:yellow_shulker_box"
+   ],
+   "minecraft:light_gray_shulker_box": [
+    "minecraft:black_shulker_box",
+    "minecraft:blue_shulker_box",
+    "minecraft:brown_shulker_box",
+    "minecraft:cyan_shulker_box",
+    "minecraft:gray_shulker_box",
+    "minecraft:green_shulker_box",
+    "minecraft:light_blue_shulker_box",
+    "minecraft:light_gray_shulker_box",
+    "minecraft:lime_shulker_box",
+    "minecraft:magenta_shulker_box",
+    "minecraft:orange_shulker_box",
+    "minecraft:pink_shulker_box",
+    "minecraft:purple_shulker_box",
+    "minecraft:red_shulker_box",
+    "minecraft:white_shulker_box",
+    "minecraft:yellow_shulker_box"
+   ],
+   "minecraft:orange_shulker_box": [
+    "minecraft:black_shulker_box",
+    "minecraft:blue_shulker_box",
+    "minecraft:brown_shulker_box",
+    "minecraft:cyan_shulker_box",
+    "minecraft:gray_shulker_box",
+    "minecraft:green_shulker_box",
+    "minecraft:light_blue_shulker_box",
+    "minecraft:light_gray_shulker_box",
+    "minecraft:lime_shulker_box",
+    "minecraft:magenta_shulker_box",
+    "minecraft:orange_shulker_box",
+    "minecraft:pink_shulker_box",
+    "minecraft:purple_shulker_box",
+    "minecraft:red_shulker_box",
+    "minecraft:white_shulker_box",
+    "minecraft:yellow_shulker_box"
+   ],
+   "minecraft:magenta_shulker_box": [
+    "minecraft:black_shulker_box",
+    "minecraft:blue_shulker_box",
+    "minecraft:brown_shulker_box",
+    "minecraft:cyan_shulker_box",
+    "minecraft:gray_shulker_box",
+    "minecraft:green_shulker_box",
+    "minecraft:light_blue_shulker_box",
+    "minecraft:light_gray_shulker_box",
+    "minecraft:lime_shulker_box",
+    "minecraft:magenta_shulker_box",
+    "minecraft:orange_shulker_box",
+    "minecraft:pink_shulker_box",
+    "minecraft:purple_shulker_box",
+    "minecraft:red_shulker_box",
+    "minecraft:white_shulker_box",
+    "minecraft:yellow_shulker_box"
+   ],
    "minecraft:shulker_box": [
+    "minecraft:black_shulker_box",
+    "minecraft:blue_shulker_box",
+    "minecraft:brown_shulker_box",
+    "minecraft:cyan_shulker_box",
+    "minecraft:gray_shulker_box",
+    "minecraft:green_shulker_box",
+    "minecraft:light_blue_shulker_box",
+    "minecraft:light_gray_shulker_box",
+    "minecraft:lime_shulker_box",
+    "minecraft:magenta_shulker_box",
+    "minecraft:orange_shulker_box",
+    "minecraft:pink_shulker_box",
+    "minecraft:purple_shulker_box",
+    "minecraft:red_shulker_box",
+    "minecraft:white_shulker_box",
+    "minecraft:yellow_shulker_box"
+   ],
+   "minecraft:red_shulker_box": [
+    "minecraft:black_shulker_box",
+    "minecraft:blue_shulker_box",
+    "minecraft:brown_shulker_box",
+    "minecraft:cyan_shulker_box",
+    "minecraft:gray_shulker_box",
+    "minecraft:green_shulker_box",
+    "minecraft:light_blue_shulker_box",
+    "minecraft:light_gray_shulker_box",
+    "minecraft:lime_shulker_box",
+    "minecraft:magenta_shulker_box",
+    "minecraft:orange_shulker_box",
+    "minecraft:pink_shulker_box",
+    "minecraft:purple_shulker_box",
+    "minecraft:red_shulker_box",
+    "minecraft:white_shulker_box",
+    "minecraft:yellow_shulker_box"
+   ],
+   "minecraft:purple_shulker_box": [
     "minecraft:black_shulker_box",
     "minecraft:blue_shulker_box",
     "minecraft:brown_shulker_box",
@@ -622916,9 +622916,6 @@
     "minecraft:waxed_copper_grate",
     "minecraft:waxed_cut_copper"
    ],
-   "minecraft:bolt_armor_trim_smithing_template": [
-    "minecraft:bolt_armor_trim_smithing_template"
-   ],
    "minecraft:diamond": [
     "minecraft:bolt_armor_trim_smithing_template",
     "minecraft:coast_armor_trim_smithing_template",
@@ -622961,6 +622958,9 @@
     "minecraft:cut_copper",
     "minecraft:waxed_copper_block"
    ],
+   "minecraft:bolt_armor_trim_smithing_template": [
+    "minecraft:bolt_armor_trim_smithing_template"
+   ],
    "minecraft:bone_meal": [
     "minecraft:bone_block",
     "minecraft:white_dye"
@@ -622990,10 +622990,10 @@
     "minecraft:enchanting_table",
     "minecraft:writable_book"
    ],
-   "minecraft:writable_book": [
+   "minecraft:written_book": [
     "minecraft:written_book"
    ],
-   "minecraft:written_book": [
+   "minecraft:writable_book": [
     "minecraft:written_book"
    ],
    "minecraft:vine": [
@@ -623110,15 +623110,18 @@
     "minecraft:lightning_rod",
     "minecraft:spyglass"
    ],
+   "minecraft:blue_egg": [
+    "minecraft:cake",
+    "minecraft:pumpkin_pie"
+   ],
    "minecraft:egg": [
     "minecraft:cake",
     "minecraft:pumpkin_pie"
    ],
-   "minecraft:brown_egg": [
-    "minecraft:cake",
-    "minecraft:pumpkin_pie"
+   "minecraft:milk_bucket": [
+    "minecraft:cake"
    ],
-   "minecraft:blue_egg": [
+   "minecraft:brown_egg": [
     "minecraft:cake",
     "minecraft:pumpkin_pie"
    ],
@@ -623127,37 +623130,12 @@
     "minecraft:fermented_spider_eye",
     "minecraft:pumpkin_pie"
    ],
-   "minecraft:milk_bucket": [
-    "minecraft:cake"
-   ],
    "minecraft:sculk_sensor": [
     "minecraft:calibrated_sculk_sensor"
    ],
-   "minecraft:coal": [
+   "minecraft:jungle_wood": [
     "minecraft:campfire",
-    "minecraft:coal_block",
-    "minecraft:copper_torch",
-    "minecraft:fire_charge",
-    "minecraft:soul_torch",
-    "minecraft:torch"
-   ],
-   "minecraft:dark_oak_wood": [
-    "minecraft:campfire",
-    "minecraft:dark_oak_planks",
-    "minecraft:smoker",
-    "minecraft:soul_campfire"
-   ],
-   "minecraft:warped_stem": [
-    "minecraft:campfire",
-    "minecraft:smoker",
-    "minecraft:soul_campfire",
-    "minecraft:warped_hyphae",
-    "minecraft:warped_planks"
-   ],
-   "minecraft:dark_oak_log": [
-    "minecraft:campfire",
-    "minecraft:dark_oak_planks",
-    "minecraft:dark_oak_wood",
+    "minecraft:jungle_planks",
     "minecraft:smoker",
     "minecraft:soul_campfire"
    ],
@@ -623168,99 +623146,11 @@
     "minecraft:smoker",
     "minecraft:soul_campfire"
    ],
-   "minecraft:stripped_spruce_wood": [
-    "minecraft:campfire",
-    "minecraft:smoker",
-    "minecraft:soul_campfire",
-    "minecraft:spruce_planks"
-   ],
-   "minecraft:stripped_mangrove_wood": [
-    "minecraft:campfire",
-    "minecraft:mangrove_planks",
-    "minecraft:smoker",
-    "minecraft:soul_campfire"
-   ],
-   "minecraft:stripped_pale_oak_log": [
-    "minecraft:campfire",
-    "minecraft:pale_oak_hanging_sign",
-    "minecraft:pale_oak_planks",
-    "minecraft:pale_oak_shelf",
-    "minecraft:smoker",
-    "minecraft:soul_campfire",
-    "minecraft:stripped_pale_oak_wood"
-   ],
-   "minecraft:jungle_wood": [
-    "minecraft:campfire",
-    "minecraft:jungle_planks",
-    "minecraft:smoker",
-    "minecraft:soul_campfire"
-   ],
-   "minecraft:cherry_log": [
-    "minecraft:campfire",
-    "minecraft:cherry_planks",
-    "minecraft:cherry_wood",
-    "minecraft:smoker",
-    "minecraft:soul_campfire"
-   ],
-   "minecraft:stripped_cherry_log": [
-    "minecraft:campfire",
-    "minecraft:cherry_hanging_sign",
-    "minecraft:cherry_planks",
-    "minecraft:cherry_shelf",
-    "minecraft:smoker",
-    "minecraft:soul_campfire",
-    "minecraft:stripped_cherry_wood"
-   ],
-   "minecraft:stripped_warped_hyphae": [
-    "minecraft:campfire",
-    "minecraft:smoker",
-    "minecraft:soul_campfire",
-    "minecraft:warped_planks"
-   ],
-   "minecraft:pale_oak_log": [
-    "minecraft:campfire",
-    "minecraft:creaking_heart",
-    "minecraft:pale_oak_planks",
-    "minecraft:pale_oak_wood",
-    "minecraft:smoker",
-    "minecraft:soul_campfire"
-   ],
    "minecraft:warped_hyphae": [
     "minecraft:campfire",
     "minecraft:smoker",
     "minecraft:soul_campfire",
     "minecraft:warped_planks"
-   ],
-   "minecraft:pale_oak_wood": [
-    "minecraft:campfire",
-    "minecraft:pale_oak_planks",
-    "minecraft:smoker",
-    "minecraft:soul_campfire"
-   ],
-   "minecraft:mangrove_wood": [
-    "minecraft:campfire",
-    "minecraft:mangrove_planks",
-    "minecraft:smoker",
-    "minecraft:soul_campfire"
-   ],
-   "minecraft:stripped_crimson_hyphae": [
-    "minecraft:campfire",
-    "minecraft:crimson_planks",
-    "minecraft:smoker",
-    "minecraft:soul_campfire"
-   ],
-   "minecraft:spruce_log": [
-    "minecraft:campfire",
-    "minecraft:smoker",
-    "minecraft:soul_campfire",
-    "minecraft:spruce_planks",
-    "minecraft:spruce_wood"
-   ],
-   "minecraft:oak_wood": [
-    "minecraft:campfire",
-    "minecraft:oak_planks",
-    "minecraft:smoker",
-    "minecraft:soul_campfire"
    ],
    "minecraft:stripped_cherry_wood": [
     "minecraft:campfire",
@@ -623268,44 +623158,9 @@
     "minecraft:smoker",
     "minecraft:soul_campfire"
    ],
-   "minecraft:stripped_mangrove_log": [
+   "minecraft:stripped_dark_oak_wood": [
     "minecraft:campfire",
-    "minecraft:mangrove_hanging_sign",
-    "minecraft:mangrove_planks",
-    "minecraft:mangrove_shelf",
-    "minecraft:smoker",
-    "minecraft:soul_campfire",
-    "minecraft:stripped_mangrove_wood"
-   ],
-   "minecraft:cherry_wood": [
-    "minecraft:campfire",
-    "minecraft:cherry_planks",
-    "minecraft:smoker",
-    "minecraft:soul_campfire"
-   ],
-   "minecraft:mangrove_log": [
-    "minecraft:campfire",
-    "minecraft:mangrove_planks",
-    "minecraft:mangrove_wood",
-    "minecraft:smoker",
-    "minecraft:soul_campfire"
-   ],
-   "minecraft:crimson_stem": [
-    "minecraft:campfire",
-    "minecraft:crimson_hyphae",
-    "minecraft:crimson_planks",
-    "minecraft:smoker",
-    "minecraft:soul_campfire"
-   ],
-   "minecraft:stripped_oak_wood": [
-    "minecraft:campfire",
-    "minecraft:oak_planks",
-    "minecraft:smoker",
-    "minecraft:soul_campfire"
-   ],
-   "minecraft:stripped_pale_oak_wood": [
-    "minecraft:campfire",
-    "minecraft:pale_oak_planks",
+    "minecraft:dark_oak_planks",
     "minecraft:smoker",
     "minecraft:soul_campfire"
    ],
@@ -623318,9 +623173,16 @@
     "minecraft:warped_planks",
     "minecraft:warped_shelf"
    ],
-   "minecraft:stripped_jungle_wood": [
+   "minecraft:stripped_crimson_hyphae": [
     "minecraft:campfire",
-    "minecraft:jungle_planks",
+    "minecraft:crimson_planks",
+    "minecraft:smoker",
+    "minecraft:soul_campfire"
+   ],
+   "minecraft:cherry_log": [
+    "minecraft:campfire",
+    "minecraft:cherry_planks",
+    "minecraft:cherry_wood",
     "minecraft:smoker",
     "minecraft:soul_campfire"
    ],
@@ -623333,6 +623195,28 @@
     "minecraft:soul_campfire",
     "minecraft:stripped_jungle_wood"
    ],
+   "minecraft:stripped_pale_oak_log": [
+    "minecraft:campfire",
+    "minecraft:pale_oak_hanging_sign",
+    "minecraft:pale_oak_planks",
+    "minecraft:pale_oak_shelf",
+    "minecraft:smoker",
+    "minecraft:soul_campfire",
+    "minecraft:stripped_pale_oak_wood"
+   ],
+   "minecraft:stripped_pale_oak_wood": [
+    "minecraft:campfire",
+    "minecraft:pale_oak_planks",
+    "minecraft:smoker",
+    "minecraft:soul_campfire"
+   ],
+   "minecraft:oak_log": [
+    "minecraft:campfire",
+    "minecraft:oak_planks",
+    "minecraft:oak_wood",
+    "minecraft:smoker",
+    "minecraft:soul_campfire"
+   ],
    "minecraft:stripped_crimson_stem": [
     "minecraft:campfire",
     "minecraft:crimson_hanging_sign",
@@ -623342,18 +623226,24 @@
     "minecraft:soul_campfire",
     "minecraft:stripped_crimson_hyphae"
    ],
-   "minecraft:stripped_dark_oak_log": [
+   "minecraft:pale_oak_wood": [
     "minecraft:campfire",
-    "minecraft:dark_oak_hanging_sign",
-    "minecraft:dark_oak_planks",
-    "minecraft:dark_oak_shelf",
+    "minecraft:pale_oak_planks",
+    "minecraft:smoker",
+    "minecraft:soul_campfire"
+   ],
+   "minecraft:stripped_cherry_log": [
+    "minecraft:campfire",
+    "minecraft:cherry_hanging_sign",
+    "minecraft:cherry_planks",
+    "minecraft:cherry_shelf",
     "minecraft:smoker",
     "minecraft:soul_campfire",
-    "minecraft:stripped_dark_oak_wood"
+    "minecraft:stripped_cherry_wood"
    ],
-   "minecraft:stripped_dark_oak_wood": [
+   "minecraft:cherry_wood": [
     "minecraft:campfire",
-    "minecraft:dark_oak_planks",
+    "minecraft:cherry_planks",
     "minecraft:smoker",
     "minecraft:soul_campfire"
    ],
@@ -623362,6 +623252,33 @@
     "minecraft:crimson_planks",
     "minecraft:smoker",
     "minecraft:soul_campfire"
+   ],
+   "minecraft:spruce_log": [
+    "minecraft:campfire",
+    "minecraft:smoker",
+    "minecraft:soul_campfire",
+    "minecraft:spruce_planks",
+    "minecraft:spruce_wood"
+   ],
+   "minecraft:stripped_jungle_wood": [
+    "minecraft:campfire",
+    "minecraft:jungle_planks",
+    "minecraft:smoker",
+    "minecraft:soul_campfire"
+   ],
+   "minecraft:spruce_wood": [
+    "minecraft:campfire",
+    "minecraft:smoker",
+    "minecraft:soul_campfire",
+    "minecraft:spruce_planks"
+   ],
+   "minecraft:coal": [
+    "minecraft:campfire",
+    "minecraft:coal_block",
+    "minecraft:copper_torch",
+    "minecraft:fire_charge",
+    "minecraft:soul_torch",
+    "minecraft:torch"
    ],
    "minecraft:stripped_oak_log": [
     "minecraft:campfire",
@@ -623372,16 +623289,10 @@
     "minecraft:soul_campfire",
     "minecraft:stripped_oak_wood"
    ],
-   "minecraft:spruce_wood": [
+   "minecraft:mangrove_log": [
     "minecraft:campfire",
-    "minecraft:smoker",
-    "minecraft:soul_campfire",
-    "minecraft:spruce_planks"
-   ],
-   "minecraft:oak_log": [
-    "minecraft:campfire",
-    "minecraft:oak_planks",
-    "minecraft:oak_wood",
+    "minecraft:mangrove_planks",
+    "minecraft:mangrove_wood",
     "minecraft:smoker",
     "minecraft:soul_campfire"
    ],
@@ -623394,12 +623305,101 @@
     "minecraft:spruce_shelf",
     "minecraft:stripped_spruce_wood"
    ],
+   "minecraft:stripped_warped_hyphae": [
+    "minecraft:campfire",
+    "minecraft:smoker",
+    "minecraft:soul_campfire",
+    "minecraft:warped_planks"
+   ],
+   "minecraft:stripped_oak_wood": [
+    "minecraft:campfire",
+    "minecraft:oak_planks",
+    "minecraft:smoker",
+    "minecraft:soul_campfire"
+   ],
+   "minecraft:stripped_spruce_wood": [
+    "minecraft:campfire",
+    "minecraft:smoker",
+    "minecraft:soul_campfire",
+    "minecraft:spruce_planks"
+   ],
+   "minecraft:stripped_mangrove_log": [
+    "minecraft:campfire",
+    "minecraft:mangrove_hanging_sign",
+    "minecraft:mangrove_planks",
+    "minecraft:mangrove_shelf",
+    "minecraft:smoker",
+    "minecraft:soul_campfire",
+    "minecraft:stripped_mangrove_wood"
+   ],
+   "minecraft:dark_oak_wood": [
+    "minecraft:campfire",
+    "minecraft:dark_oak_planks",
+    "minecraft:smoker",
+    "minecraft:soul_campfire"
+   ],
+   "minecraft:oak_wood": [
+    "minecraft:campfire",
+    "minecraft:oak_planks",
+    "minecraft:smoker",
+    "minecraft:soul_campfire"
+   ],
+   "minecraft:pale_oak_log": [
+    "minecraft:campfire",
+    "minecraft:creaking_heart",
+    "minecraft:pale_oak_planks",
+    "minecraft:pale_oak_wood",
+    "minecraft:smoker",
+    "minecraft:soul_campfire"
+   ],
+   "minecraft:mangrove_wood": [
+    "minecraft:campfire",
+    "minecraft:mangrove_planks",
+    "minecraft:smoker",
+    "minecraft:soul_campfire"
+   ],
    "minecraft:charcoal": [
     "minecraft:campfire",
     "minecraft:copper_torch",
     "minecraft:fire_charge",
     "minecraft:soul_torch",
     "minecraft:torch"
+   ],
+   "minecraft:warped_stem": [
+    "minecraft:campfire",
+    "minecraft:smoker",
+    "minecraft:soul_campfire",
+    "minecraft:warped_hyphae",
+    "minecraft:warped_planks"
+   ],
+   "minecraft:stripped_dark_oak_log": [
+    "minecraft:campfire",
+    "minecraft:dark_oak_hanging_sign",
+    "minecraft:dark_oak_planks",
+    "minecraft:dark_oak_shelf",
+    "minecraft:smoker",
+    "minecraft:soul_campfire",
+    "minecraft:stripped_dark_oak_wood"
+   ],
+   "minecraft:stripped_mangrove_wood": [
+    "minecraft:campfire",
+    "minecraft:mangrove_planks",
+    "minecraft:smoker",
+    "minecraft:soul_campfire"
+   ],
+   "minecraft:dark_oak_log": [
+    "minecraft:campfire",
+    "minecraft:dark_oak_planks",
+    "minecraft:dark_oak_wood",
+    "minecraft:smoker",
+    "minecraft:soul_campfire"
+   ],
+   "minecraft:crimson_stem": [
+    "minecraft:campfire",
+    "minecraft:crimson_hyphae",
+    "minecraft:crimson_planks",
+    "minecraft:smoker",
+    "minecraft:soul_campfire"
    ],
    "minecraft:fishing_rod": [
     "minecraft:carrot_on_a_stick",
@@ -623479,25 +623479,6 @@
    "minecraft:clay_ball": [
     "minecraft:clay"
    ],
-   "minecraft:gold_ingot": [
-    "minecraft:clock",
-    "minecraft:gold_block",
-    "minecraft:gold_nugget",
-    "minecraft:golden_apple",
-    "minecraft:golden_axe",
-    "minecraft:golden_boots",
-    "minecraft:golden_chestplate",
-    "minecraft:golden_helmet",
-    "minecraft:golden_hoe",
-    "minecraft:golden_leggings",
-    "minecraft:golden_pickaxe",
-    "minecraft:golden_shovel",
-    "minecraft:golden_spear",
-    "minecraft:golden_sword",
-    "minecraft:light_weighted_pressure_plate",
-    "minecraft:netherite_ingot",
-    "minecraft:powered_rail"
-   ],
    "minecraft:redstone": [
     "minecraft:clock",
     "minecraft:compass",
@@ -623523,6 +623504,25 @@
     "minecraft:waxed_weathered_copper_bulb",
     "minecraft:weathered_copper_bulb"
    ],
+   "minecraft:gold_ingot": [
+    "minecraft:clock",
+    "minecraft:gold_block",
+    "minecraft:gold_nugget",
+    "minecraft:golden_apple",
+    "minecraft:golden_axe",
+    "minecraft:golden_boots",
+    "minecraft:golden_chestplate",
+    "minecraft:golden_helmet",
+    "minecraft:golden_hoe",
+    "minecraft:golden_leggings",
+    "minecraft:golden_pickaxe",
+    "minecraft:golden_shovel",
+    "minecraft:golden_spear",
+    "minecraft:golden_sword",
+    "minecraft:light_weighted_pressure_plate",
+    "minecraft:netherite_ingot",
+    "minecraft:powered_rail"
+   ],
    "minecraft:coal_block": [
     "minecraft:coal"
    ],
@@ -623531,14 +623531,6 @@
    ],
    "minecraft:coast_armor_trim_smithing_template": [
     "minecraft:coast_armor_trim_smithing_template"
-   ],
-   "minecraft:quartz": [
-    "minecraft:comparator",
-    "minecraft:daylight_detector",
-    "minecraft:diorite",
-    "minecraft:granite",
-    "minecraft:observer",
-    "minecraft:quartz_block"
    ],
    "minecraft:stone": [
     "minecraft:comparator",
@@ -623549,6 +623541,14 @@
     "minecraft:stone_slab",
     "minecraft:stone_stairs",
     "minecraft:stonecutter"
+   ],
+   "minecraft:quartz": [
+    "minecraft:comparator",
+    "minecraft:daylight_detector",
+    "minecraft:diorite",
+    "minecraft:granite",
+    "minecraft:observer",
+    "minecraft:quartz_block"
    ],
    "minecraft:nautilus_shell": [
     "minecraft:conduit"
@@ -623566,10 +623566,10 @@
    "minecraft:copper_torch": [
     "minecraft:copper_lantern"
    ],
-   "minecraft:dropper": [
+   "minecraft:crafting_table": [
     "minecraft:crafter"
    ],
-   "minecraft:crafting_table": [
+   "minecraft:dropper": [
     "minecraft:crafter"
    ],
    "minecraft:resin_block": [
@@ -623725,16 +623725,16 @@
    "minecraft:dune_armor_trim_smithing_template": [
     "minecraft:dune_armor_trim_smithing_template"
    ],
-   "minecraft:brown_bed": [
+   "minecraft:magenta_bed": [
     "minecraft:black_bed",
     "minecraft:blue_bed",
+    "minecraft:brown_bed",
     "minecraft:cyan_bed",
     "minecraft:gray_bed",
     "minecraft:green_bed",
     "minecraft:light_blue_bed",
     "minecraft:light_gray_bed",
     "minecraft:lime_bed",
-    "minecraft:magenta_bed",
     "minecraft:orange_bed",
     "minecraft:pink_bed",
     "minecraft:purple_bed",
@@ -623759,11 +623759,28 @@
     "minecraft:white_bed",
     "minecraft:yellow_bed"
    ],
-   "minecraft:gray_bed": [
+   "minecraft:blue_bed": [
     "minecraft:black_bed",
-    "minecraft:blue_bed",
     "minecraft:brown_bed",
     "minecraft:cyan_bed",
+    "minecraft:gray_bed",
+    "minecraft:green_bed",
+    "minecraft:light_blue_bed",
+    "minecraft:light_gray_bed",
+    "minecraft:lime_bed",
+    "minecraft:magenta_bed",
+    "minecraft:orange_bed",
+    "minecraft:pink_bed",
+    "minecraft:purple_bed",
+    "minecraft:red_bed",
+    "minecraft:white_bed",
+    "minecraft:yellow_bed"
+   ],
+   "minecraft:brown_bed": [
+    "minecraft:black_bed",
+    "minecraft:blue_bed",
+    "minecraft:cyan_bed",
+    "minecraft:gray_bed",
     "minecraft:green_bed",
     "minecraft:light_blue_bed",
     "minecraft:light_gray_bed",
@@ -623810,23 +623827,6 @@
     "minecraft:white_bed",
     "minecraft:yellow_bed"
    ],
-   "minecraft:yellow_bed": [
-    "minecraft:black_bed",
-    "minecraft:blue_bed",
-    "minecraft:brown_bed",
-    "minecraft:cyan_bed",
-    "minecraft:gray_bed",
-    "minecraft:green_bed",
-    "minecraft:light_blue_bed",
-    "minecraft:light_gray_bed",
-    "minecraft:lime_bed",
-    "minecraft:magenta_bed",
-    "minecraft:orange_bed",
-    "minecraft:pink_bed",
-    "minecraft:purple_bed",
-    "minecraft:red_bed",
-    "minecraft:white_bed"
-   ],
    "minecraft:red_bed": [
     "minecraft:black_bed",
     "minecraft:blue_bed",
@@ -623844,7 +623844,7 @@
     "minecraft:white_bed",
     "minecraft:yellow_bed"
    ],
-   "minecraft:magenta_bed": [
+   "minecraft:pink_bed": [
     "minecraft:black_bed",
     "minecraft:blue_bed",
     "minecraft:brown_bed",
@@ -623854,8 +623854,8 @@
     "minecraft:light_blue_bed",
     "minecraft:light_gray_bed",
     "minecraft:lime_bed",
+    "minecraft:magenta_bed",
     "minecraft:orange_bed",
-    "minecraft:pink_bed",
     "minecraft:purple_bed",
     "minecraft:red_bed",
     "minecraft:white_bed",
@@ -623878,11 +623878,10 @@
     "minecraft:white_bed",
     "minecraft:yellow_bed"
    ],
-   "minecraft:white_bed": [
+   "minecraft:cyan_bed": [
     "minecraft:black_bed",
     "minecraft:blue_bed",
     "minecraft:brown_bed",
-    "minecraft:cyan_bed",
     "minecraft:gray_bed",
     "minecraft:green_bed",
     "minecraft:light_blue_bed",
@@ -623893,6 +623892,7 @@
     "minecraft:pink_bed",
     "minecraft:purple_bed",
     "minecraft:red_bed",
+    "minecraft:white_bed",
     "minecraft:yellow_bed"
    ],
    "minecraft:orange_bed": [
@@ -623912,28 +623912,11 @@
     "minecraft:white_bed",
     "minecraft:yellow_bed"
    ],
-   "minecraft:pink_bed": [
+   "minecraft:gray_bed": [
     "minecraft:black_bed",
     "minecraft:blue_bed",
     "minecraft:brown_bed",
     "minecraft:cyan_bed",
-    "minecraft:gray_bed",
-    "minecraft:green_bed",
-    "minecraft:light_blue_bed",
-    "minecraft:light_gray_bed",
-    "minecraft:lime_bed",
-    "minecraft:magenta_bed",
-    "minecraft:orange_bed",
-    "minecraft:purple_bed",
-    "minecraft:red_bed",
-    "minecraft:white_bed",
-    "minecraft:yellow_bed"
-   ],
-   "minecraft:cyan_bed": [
-    "minecraft:black_bed",
-    "minecraft:blue_bed",
-    "minecraft:brown_bed",
-    "minecraft:gray_bed",
     "minecraft:green_bed",
     "minecraft:light_blue_bed",
     "minecraft:light_gray_bed",
@@ -623963,8 +623946,9 @@
     "minecraft:white_bed",
     "minecraft:yellow_bed"
    ],
-   "minecraft:blue_bed": [
+   "minecraft:white_bed": [
     "minecraft:black_bed",
+    "minecraft:blue_bed",
     "minecraft:brown_bed",
     "minecraft:cyan_bed",
     "minecraft:gray_bed",
@@ -623977,14 +623961,80 @@
     "minecraft:pink_bed",
     "minecraft:purple_bed",
     "minecraft:red_bed",
-    "minecraft:white_bed",
     "minecraft:yellow_bed"
    ],
-   "minecraft:red_carpet": [
+   "minecraft:yellow_bed": [
+    "minecraft:black_bed",
+    "minecraft:blue_bed",
+    "minecraft:brown_bed",
+    "minecraft:cyan_bed",
+    "minecraft:gray_bed",
+    "minecraft:green_bed",
+    "minecraft:light_blue_bed",
+    "minecraft:light_gray_bed",
+    "minecraft:lime_bed",
+    "minecraft:magenta_bed",
+    "minecraft:orange_bed",
+    "minecraft:pink_bed",
+    "minecraft:purple_bed",
+    "minecraft:red_bed",
+    "minecraft:white_bed"
+   ],
+   "minecraft:light_blue_carpet": [
     "minecraft:black_carpet",
     "minecraft:blue_carpet",
     "minecraft:brown_carpet",
     "minecraft:cyan_carpet",
+    "minecraft:gray_carpet",
+    "minecraft:green_carpet",
+    "minecraft:light_gray_carpet",
+    "minecraft:lime_carpet",
+    "minecraft:magenta_carpet",
+    "minecraft:orange_carpet",
+    "minecraft:pink_carpet",
+    "minecraft:purple_carpet",
+    "minecraft:red_carpet",
+    "minecraft:white_carpet",
+    "minecraft:yellow_carpet"
+   ],
+   "minecraft:orange_carpet": [
+    "minecraft:black_carpet",
+    "minecraft:blue_carpet",
+    "minecraft:brown_carpet",
+    "minecraft:cyan_carpet",
+    "minecraft:gray_carpet",
+    "minecraft:green_carpet",
+    "minecraft:light_blue_carpet",
+    "minecraft:light_gray_carpet",
+    "minecraft:lime_carpet",
+    "minecraft:magenta_carpet",
+    "minecraft:pink_carpet",
+    "minecraft:purple_carpet",
+    "minecraft:red_carpet",
+    "minecraft:white_carpet",
+    "minecraft:yellow_carpet"
+   ],
+   "minecraft:pink_carpet": [
+    "minecraft:black_carpet",
+    "minecraft:blue_carpet",
+    "minecraft:brown_carpet",
+    "minecraft:cyan_carpet",
+    "minecraft:gray_carpet",
+    "minecraft:green_carpet",
+    "minecraft:light_blue_carpet",
+    "minecraft:light_gray_carpet",
+    "minecraft:lime_carpet",
+    "minecraft:magenta_carpet",
+    "minecraft:orange_carpet",
+    "minecraft:purple_carpet",
+    "minecraft:red_carpet",
+    "minecraft:white_carpet",
+    "minecraft:yellow_carpet"
+   ],
+   "minecraft:cyan_carpet": [
+    "minecraft:black_carpet",
+    "minecraft:blue_carpet",
+    "minecraft:brown_carpet",
     "minecraft:gray_carpet",
     "minecraft:green_carpet",
     "minecraft:light_blue_carpet",
@@ -623994,32 +624044,16 @@
     "minecraft:orange_carpet",
     "minecraft:pink_carpet",
     "minecraft:purple_carpet",
-    "minecraft:white_carpet",
-    "minecraft:yellow_carpet"
-   ],
-   "minecraft:purple_carpet": [
-    "minecraft:black_carpet",
-    "minecraft:blue_carpet",
-    "minecraft:brown_carpet",
-    "minecraft:cyan_carpet",
-    "minecraft:gray_carpet",
-    "minecraft:green_carpet",
-    "minecraft:light_blue_carpet",
-    "minecraft:light_gray_carpet",
-    "minecraft:lime_carpet",
-    "minecraft:magenta_carpet",
-    "minecraft:orange_carpet",
-    "minecraft:pink_carpet",
     "minecraft:red_carpet",
     "minecraft:white_carpet",
     "minecraft:yellow_carpet"
    ],
-   "minecraft:green_carpet": [
+   "minecraft:brown_carpet": [
     "minecraft:black_carpet",
     "minecraft:blue_carpet",
-    "minecraft:brown_carpet",
     "minecraft:cyan_carpet",
     "minecraft:gray_carpet",
+    "minecraft:green_carpet",
     "minecraft:light_blue_carpet",
     "minecraft:light_gray_carpet",
     "minecraft:lime_carpet",
@@ -624048,40 +624082,6 @@
     "minecraft:white_carpet",
     "minecraft:yellow_carpet"
    ],
-   "minecraft:gray_carpet": [
-    "minecraft:black_carpet",
-    "minecraft:blue_carpet",
-    "minecraft:brown_carpet",
-    "minecraft:cyan_carpet",
-    "minecraft:green_carpet",
-    "minecraft:light_blue_carpet",
-    "minecraft:light_gray_carpet",
-    "minecraft:lime_carpet",
-    "minecraft:magenta_carpet",
-    "minecraft:orange_carpet",
-    "minecraft:pink_carpet",
-    "minecraft:purple_carpet",
-    "minecraft:red_carpet",
-    "minecraft:white_carpet",
-    "minecraft:yellow_carpet"
-   ],
-   "minecraft:cyan_carpet": [
-    "minecraft:black_carpet",
-    "minecraft:blue_carpet",
-    "minecraft:brown_carpet",
-    "minecraft:gray_carpet",
-    "minecraft:green_carpet",
-    "minecraft:light_blue_carpet",
-    "minecraft:light_gray_carpet",
-    "minecraft:lime_carpet",
-    "minecraft:magenta_carpet",
-    "minecraft:orange_carpet",
-    "minecraft:pink_carpet",
-    "minecraft:purple_carpet",
-    "minecraft:red_carpet",
-    "minecraft:white_carpet",
-    "minecraft:yellow_carpet"
-   ],
    "minecraft:blue_carpet": [
     "minecraft:black_carpet",
     "minecraft:brown_carpet",
@@ -624099,7 +624099,7 @@
     "minecraft:white_carpet",
     "minecraft:yellow_carpet"
    ],
-   "minecraft:lime_carpet": [
+   "minecraft:red_carpet": [
     "minecraft:black_carpet",
     "minecraft:blue_carpet",
     "minecraft:brown_carpet",
@@ -624108,11 +624108,11 @@
     "minecraft:green_carpet",
     "minecraft:light_blue_carpet",
     "minecraft:light_gray_carpet",
+    "minecraft:lime_carpet",
     "minecraft:magenta_carpet",
     "minecraft:orange_carpet",
     "minecraft:pink_carpet",
     "minecraft:purple_carpet",
-    "minecraft:red_carpet",
     "minecraft:white_carpet",
     "minecraft:yellow_carpet"
    ],
@@ -624133,34 +624133,17 @@
     "minecraft:white_carpet",
     "minecraft:yellow_carpet"
    ],
-   "minecraft:brown_carpet": [
-    "minecraft:black_carpet",
-    "minecraft:blue_carpet",
-    "minecraft:cyan_carpet",
-    "minecraft:gray_carpet",
-    "minecraft:green_carpet",
-    "minecraft:light_blue_carpet",
-    "minecraft:light_gray_carpet",
-    "minecraft:lime_carpet",
-    "minecraft:magenta_carpet",
-    "minecraft:orange_carpet",
-    "minecraft:pink_carpet",
-    "minecraft:purple_carpet",
-    "minecraft:red_carpet",
-    "minecraft:white_carpet",
-    "minecraft:yellow_carpet"
-   ],
-   "minecraft:orange_carpet": [
+   "minecraft:green_carpet": [
     "minecraft:black_carpet",
     "minecraft:blue_carpet",
     "minecraft:brown_carpet",
     "minecraft:cyan_carpet",
     "minecraft:gray_carpet",
-    "minecraft:green_carpet",
     "minecraft:light_blue_carpet",
     "minecraft:light_gray_carpet",
     "minecraft:lime_carpet",
     "minecraft:magenta_carpet",
+    "minecraft:orange_carpet",
     "minecraft:pink_carpet",
     "minecraft:purple_carpet",
     "minecraft:red_carpet",
@@ -624184,13 +624167,47 @@
     "minecraft:red_carpet",
     "minecraft:yellow_carpet"
    ],
-   "minecraft:light_blue_carpet": [
+   "minecraft:lime_carpet": [
     "minecraft:black_carpet",
     "minecraft:blue_carpet",
     "minecraft:brown_carpet",
     "minecraft:cyan_carpet",
     "minecraft:gray_carpet",
     "minecraft:green_carpet",
+    "minecraft:light_blue_carpet",
+    "minecraft:light_gray_carpet",
+    "minecraft:magenta_carpet",
+    "minecraft:orange_carpet",
+    "minecraft:pink_carpet",
+    "minecraft:purple_carpet",
+    "minecraft:red_carpet",
+    "minecraft:white_carpet",
+    "minecraft:yellow_carpet"
+   ],
+   "minecraft:purple_carpet": [
+    "minecraft:black_carpet",
+    "minecraft:blue_carpet",
+    "minecraft:brown_carpet",
+    "minecraft:cyan_carpet",
+    "minecraft:gray_carpet",
+    "minecraft:green_carpet",
+    "minecraft:light_blue_carpet",
+    "minecraft:light_gray_carpet",
+    "minecraft:lime_carpet",
+    "minecraft:magenta_carpet",
+    "minecraft:orange_carpet",
+    "minecraft:pink_carpet",
+    "minecraft:red_carpet",
+    "minecraft:white_carpet",
+    "minecraft:yellow_carpet"
+   ],
+   "minecraft:gray_carpet": [
+    "minecraft:black_carpet",
+    "minecraft:blue_carpet",
+    "minecraft:brown_carpet",
+    "minecraft:cyan_carpet",
+    "minecraft:green_carpet",
+    "minecraft:light_blue_carpet",
     "minecraft:light_gray_carpet",
     "minecraft:lime_carpet",
     "minecraft:magenta_carpet",
@@ -624218,23 +624235,6 @@
     "minecraft:red_carpet",
     "minecraft:white_carpet"
    ],
-   "minecraft:pink_carpet": [
-    "minecraft:black_carpet",
-    "minecraft:blue_carpet",
-    "minecraft:brown_carpet",
-    "minecraft:cyan_carpet",
-    "minecraft:gray_carpet",
-    "minecraft:green_carpet",
-    "minecraft:light_blue_carpet",
-    "minecraft:light_gray_carpet",
-    "minecraft:lime_carpet",
-    "minecraft:magenta_carpet",
-    "minecraft:orange_carpet",
-    "minecraft:purple_carpet",
-    "minecraft:red_carpet",
-    "minecraft:white_carpet",
-    "minecraft:yellow_carpet"
-   ],
    "minecraft:lime_harness": [
     "minecraft:black_harness",
     "minecraft:blue_harness",
@@ -624252,11 +624252,10 @@
     "minecraft:white_harness",
     "minecraft:yellow_harness"
    ],
-   "minecraft:pink_harness": [
+   "minecraft:cyan_harness": [
     "minecraft:black_harness",
     "minecraft:blue_harness",
     "minecraft:brown_harness",
-    "minecraft:cyan_harness",
     "minecraft:gray_harness",
     "minecraft:green_harness",
     "minecraft:light_blue_harness",
@@ -624264,6 +624263,7 @@
     "minecraft:lime_harness",
     "minecraft:magenta_harness",
     "minecraft:orange_harness",
+    "minecraft:pink_harness",
     "minecraft:purple_harness",
     "minecraft:red_harness",
     "minecraft:white_harness",
@@ -624286,10 +624286,11 @@
     "minecraft:white_harness",
     "minecraft:yellow_harness"
    ],
-   "minecraft:cyan_harness": [
+   "minecraft:red_harness": [
     "minecraft:black_harness",
     "minecraft:blue_harness",
     "minecraft:brown_harness",
+    "minecraft:cyan_harness",
     "minecraft:gray_harness",
     "minecraft:green_harness",
     "minecraft:light_blue_harness",
@@ -624298,6 +624299,22 @@
     "minecraft:magenta_harness",
     "minecraft:orange_harness",
     "minecraft:pink_harness",
+    "minecraft:purple_harness",
+    "minecraft:white_harness",
+    "minecraft:yellow_harness"
+   ],
+   "minecraft:pink_harness": [
+    "minecraft:black_harness",
+    "minecraft:blue_harness",
+    "minecraft:brown_harness",
+    "minecraft:cyan_harness",
+    "minecraft:gray_harness",
+    "minecraft:green_harness",
+    "minecraft:light_blue_harness",
+    "minecraft:light_gray_harness",
+    "minecraft:lime_harness",
+    "minecraft:magenta_harness",
+    "minecraft:orange_harness",
     "minecraft:purple_harness",
     "minecraft:red_harness",
     "minecraft:white_harness",
@@ -624337,74 +624354,6 @@
     "minecraft:white_harness",
     "minecraft:yellow_harness"
    ],
-   "minecraft:white_harness": [
-    "minecraft:black_harness",
-    "minecraft:blue_harness",
-    "minecraft:brown_harness",
-    "minecraft:cyan_harness",
-    "minecraft:gray_harness",
-    "minecraft:green_harness",
-    "minecraft:light_blue_harness",
-    "minecraft:light_gray_harness",
-    "minecraft:lime_harness",
-    "minecraft:magenta_harness",
-    "minecraft:orange_harness",
-    "minecraft:pink_harness",
-    "minecraft:purple_harness",
-    "minecraft:red_harness",
-    "minecraft:yellow_harness"
-   ],
-   "minecraft:orange_harness": [
-    "minecraft:black_harness",
-    "minecraft:blue_harness",
-    "minecraft:brown_harness",
-    "minecraft:cyan_harness",
-    "minecraft:gray_harness",
-    "minecraft:green_harness",
-    "minecraft:light_blue_harness",
-    "minecraft:light_gray_harness",
-    "minecraft:lime_harness",
-    "minecraft:magenta_harness",
-    "minecraft:pink_harness",
-    "minecraft:purple_harness",
-    "minecraft:red_harness",
-    "minecraft:white_harness",
-    "minecraft:yellow_harness"
-   ],
-   "minecraft:yellow_harness": [
-    "minecraft:black_harness",
-    "minecraft:blue_harness",
-    "minecraft:brown_harness",
-    "minecraft:cyan_harness",
-    "minecraft:gray_harness",
-    "minecraft:green_harness",
-    "minecraft:light_blue_harness",
-    "minecraft:light_gray_harness",
-    "minecraft:lime_harness",
-    "minecraft:magenta_harness",
-    "minecraft:orange_harness",
-    "minecraft:pink_harness",
-    "minecraft:purple_harness",
-    "minecraft:red_harness",
-    "minecraft:white_harness"
-   ],
-   "minecraft:purple_harness": [
-    "minecraft:black_harness",
-    "minecraft:blue_harness",
-    "minecraft:brown_harness",
-    "minecraft:cyan_harness",
-    "minecraft:gray_harness",
-    "minecraft:green_harness",
-    "minecraft:light_blue_harness",
-    "minecraft:light_gray_harness",
-    "minecraft:lime_harness",
-    "minecraft:magenta_harness",
-    "minecraft:orange_harness",
-    "minecraft:pink_harness",
-    "minecraft:red_harness",
-    "minecraft:white_harness",
-    "minecraft:yellow_harness"
-   ],
    "minecraft:brown_harness": [
     "minecraft:black_harness",
     "minecraft:blue_harness",
@@ -624420,6 +624369,40 @@
     "minecraft:purple_harness",
     "minecraft:red_harness",
     "minecraft:white_harness",
+    "minecraft:yellow_harness"
+   ],
+   "minecraft:light_blue_harness": [
+    "minecraft:black_harness",
+    "minecraft:blue_harness",
+    "minecraft:brown_harness",
+    "minecraft:cyan_harness",
+    "minecraft:gray_harness",
+    "minecraft:green_harness",
+    "minecraft:light_gray_harness",
+    "minecraft:lime_harness",
+    "minecraft:magenta_harness",
+    "minecraft:orange_harness",
+    "minecraft:pink_harness",
+    "minecraft:purple_harness",
+    "minecraft:red_harness",
+    "minecraft:white_harness",
+    "minecraft:yellow_harness"
+   ],
+   "minecraft:white_harness": [
+    "minecraft:black_harness",
+    "minecraft:blue_harness",
+    "minecraft:brown_harness",
+    "minecraft:cyan_harness",
+    "minecraft:gray_harness",
+    "minecraft:green_harness",
+    "minecraft:light_blue_harness",
+    "minecraft:light_gray_harness",
+    "minecraft:lime_harness",
+    "minecraft:magenta_harness",
+    "minecraft:orange_harness",
+    "minecraft:pink_harness",
+    "minecraft:purple_harness",
+    "minecraft:red_harness",
     "minecraft:yellow_harness"
    ],
    "minecraft:light_gray_harness": [
@@ -624456,7 +624439,7 @@
     "minecraft:white_harness",
     "minecraft:yellow_harness"
    ],
-   "minecraft:red_harness": [
+   "minecraft:yellow_harness": [
     "minecraft:black_harness",
     "minecraft:blue_harness",
     "minecraft:brown_harness",
@@ -624464,22 +624447,6 @@
     "minecraft:gray_harness",
     "minecraft:green_harness",
     "minecraft:light_blue_harness",
-    "minecraft:light_gray_harness",
-    "minecraft:lime_harness",
-    "minecraft:magenta_harness",
-    "minecraft:orange_harness",
-    "minecraft:pink_harness",
-    "minecraft:purple_harness",
-    "minecraft:white_harness",
-    "minecraft:yellow_harness"
-   ],
-   "minecraft:light_blue_harness": [
-    "minecraft:black_harness",
-    "minecraft:blue_harness",
-    "minecraft:brown_harness",
-    "minecraft:cyan_harness",
-    "minecraft:gray_harness",
-    "minecraft:green_harness",
     "minecraft:light_gray_harness",
     "minecraft:lime_harness",
     "minecraft:magenta_harness",
@@ -624487,164 +624454,43 @@
     "minecraft:pink_harness",
     "minecraft:purple_harness",
     "minecraft:red_harness",
+    "minecraft:white_harness"
+   ],
+   "minecraft:orange_harness": [
+    "minecraft:black_harness",
+    "minecraft:blue_harness",
+    "minecraft:brown_harness",
+    "minecraft:cyan_harness",
+    "minecraft:gray_harness",
+    "minecraft:green_harness",
+    "minecraft:light_blue_harness",
+    "minecraft:light_gray_harness",
+    "minecraft:lime_harness",
+    "minecraft:magenta_harness",
+    "minecraft:pink_harness",
+    "minecraft:purple_harness",
+    "minecraft:red_harness",
     "minecraft:white_harness",
     "minecraft:yellow_harness"
    ],
-   "minecraft:magenta_wool": [
-    "minecraft:black_wool",
-    "minecraft:blue_wool",
-    "minecraft:brown_wool",
-    "minecraft:cyan_wool",
-    "minecraft:gray_wool",
-    "minecraft:green_wool",
-    "minecraft:light_blue_wool",
-    "minecraft:light_gray_wool",
-    "minecraft:lime_wool",
-    "minecraft:magenta_banner",
-    "minecraft:magenta_bed",
-    "minecraft:magenta_carpet",
-    "minecraft:magenta_harness",
-    "minecraft:orange_wool",
-    "minecraft:painting",
-    "minecraft:pink_wool",
-    "minecraft:purple_wool",
-    "minecraft:red_wool",
-    "minecraft:white_wool",
-    "minecraft:yellow_wool"
-   ],
-   "minecraft:orange_wool": [
-    "minecraft:black_wool",
-    "minecraft:blue_wool",
-    "minecraft:brown_wool",
-    "minecraft:cyan_wool",
-    "minecraft:gray_wool",
-    "minecraft:green_wool",
-    "minecraft:light_blue_wool",
-    "minecraft:light_gray_wool",
-    "minecraft:lime_wool",
-    "minecraft:magenta_wool",
-    "minecraft:orange_banner",
-    "minecraft:orange_bed",
-    "minecraft:orange_carpet",
-    "minecraft:orange_harness",
-    "minecraft:painting",
-    "minecraft:pink_wool",
-    "minecraft:purple_wool",
-    "minecraft:red_wool",
-    "minecraft:white_wool",
-    "minecraft:yellow_wool"
-   ],
-   "minecraft:green_wool": [
-    "minecraft:black_wool",
-    "minecraft:blue_wool",
-    "minecraft:brown_wool",
-    "minecraft:cyan_wool",
-    "minecraft:gray_wool",
-    "minecraft:green_banner",
-    "minecraft:green_bed",
-    "minecraft:green_carpet",
-    "minecraft:green_harness",
-    "minecraft:light_blue_wool",
-    "minecraft:light_gray_wool",
-    "minecraft:lime_wool",
-    "minecraft:magenta_wool",
-    "minecraft:orange_wool",
-    "minecraft:painting",
-    "minecraft:pink_wool",
-    "minecraft:purple_wool",
-    "minecraft:red_wool",
-    "minecraft:white_wool",
-    "minecraft:yellow_wool"
-   ],
-   "minecraft:light_blue_wool": [
-    "minecraft:black_wool",
-    "minecraft:blue_wool",
-    "minecraft:brown_wool",
-    "minecraft:cyan_wool",
-    "minecraft:gray_wool",
-    "minecraft:green_wool",
-    "minecraft:light_blue_banner",
-    "minecraft:light_blue_bed",
-    "minecraft:light_blue_carpet",
-    "minecraft:light_blue_harness",
-    "minecraft:light_gray_wool",
-    "minecraft:lime_wool",
-    "minecraft:magenta_wool",
-    "minecraft:orange_wool",
-    "minecraft:painting",
-    "minecraft:pink_wool",
-    "minecraft:purple_wool",
-    "minecraft:red_wool",
-    "minecraft:white_wool",
-    "minecraft:yellow_wool"
-   ],
-   "minecraft:pink_wool": [
-    "minecraft:black_wool",
-    "minecraft:blue_wool",
-    "minecraft:brown_wool",
-    "minecraft:cyan_wool",
-    "minecraft:gray_wool",
-    "minecraft:green_wool",
-    "minecraft:light_blue_wool",
-    "minecraft:light_gray_wool",
-    "minecraft:lime_wool",
-    "minecraft:magenta_wool",
-    "minecraft:orange_wool",
-    "minecraft:painting",
-    "minecraft:pink_banner",
-    "minecraft:pink_bed",
-    "minecraft:pink_carpet",
-    "minecraft:pink_harness",
-    "minecraft:purple_wool",
-    "minecraft:red_wool",
-    "minecraft:white_wool",
-    "minecraft:yellow_wool"
-   ],
-   "minecraft:gray_wool": [
-    "minecraft:black_wool",
-    "minecraft:blue_wool",
-    "minecraft:brown_wool",
-    "minecraft:cyan_wool",
-    "minecraft:gray_banner",
-    "minecraft:gray_bed",
-    "minecraft:gray_carpet",
+   "minecraft:purple_harness": [
+    "minecraft:black_harness",
+    "minecraft:blue_harness",
+    "minecraft:brown_harness",
+    "minecraft:cyan_harness",
     "minecraft:gray_harness",
-    "minecraft:green_wool",
-    "minecraft:light_blue_wool",
-    "minecraft:light_gray_wool",
-    "minecraft:lime_wool",
-    "minecraft:magenta_wool",
-    "minecraft:orange_wool",
-    "minecraft:painting",
-    "minecraft:pink_wool",
-    "minecraft:purple_wool",
-    "minecraft:red_wool",
-    "minecraft:white_wool",
-    "minecraft:yellow_wool"
-   ],
-   "minecraft:yellow_wool": [
-    "minecraft:black_wool",
-    "minecraft:blue_wool",
-    "minecraft:brown_wool",
-    "minecraft:cyan_wool",
-    "minecraft:gray_wool",
-    "minecraft:green_wool",
-    "minecraft:light_blue_wool",
-    "minecraft:light_gray_wool",
-    "minecraft:lime_wool",
-    "minecraft:magenta_wool",
-    "minecraft:orange_wool",
-    "minecraft:painting",
-    "minecraft:pink_wool",
-    "minecraft:purple_wool",
-    "minecraft:red_wool",
-    "minecraft:white_wool",
-    "minecraft:yellow_banner",
-    "minecraft:yellow_bed",
-    "minecraft:yellow_carpet",
+    "minecraft:green_harness",
+    "minecraft:light_blue_harness",
+    "minecraft:light_gray_harness",
+    "minecraft:lime_harness",
+    "minecraft:magenta_harness",
+    "minecraft:orange_harness",
+    "minecraft:pink_harness",
+    "minecraft:red_harness",
+    "minecraft:white_harness",
     "minecraft:yellow_harness"
    ],
-   "minecraft:purple_wool": [
+   "minecraft:light_gray_wool": [
     "minecraft:black_wool",
     "minecraft:blue_wool",
     "minecraft:brown_wool",
@@ -624652,16 +624498,16 @@
     "minecraft:gray_wool",
     "minecraft:green_wool",
     "minecraft:light_blue_wool",
-    "minecraft:light_gray_wool",
+    "minecraft:light_gray_banner",
+    "minecraft:light_gray_bed",
+    "minecraft:light_gray_carpet",
+    "minecraft:light_gray_harness",
     "minecraft:lime_wool",
     "minecraft:magenta_wool",
     "minecraft:orange_wool",
     "minecraft:painting",
     "minecraft:pink_wool",
-    "minecraft:purple_banner",
-    "minecraft:purple_bed",
-    "minecraft:purple_carpet",
-    "minecraft:purple_harness",
+    "minecraft:purple_wool",
     "minecraft:red_wool",
     "minecraft:white_wool",
     "minecraft:yellow_wool"
@@ -624710,7 +624556,7 @@
     "minecraft:white_wool",
     "minecraft:yellow_wool"
    ],
-   "minecraft:light_gray_wool": [
+   "minecraft:pink_wool": [
     "minecraft:black_wool",
     "minecraft:blue_wool",
     "minecraft:brown_wool",
@@ -624718,10 +624564,76 @@
     "minecraft:gray_wool",
     "minecraft:green_wool",
     "minecraft:light_blue_wool",
-    "minecraft:light_gray_banner",
-    "minecraft:light_gray_bed",
-    "minecraft:light_gray_carpet",
-    "minecraft:light_gray_harness",
+    "minecraft:light_gray_wool",
+    "minecraft:lime_wool",
+    "minecraft:magenta_wool",
+    "minecraft:orange_wool",
+    "minecraft:painting",
+    "minecraft:pink_banner",
+    "minecraft:pink_bed",
+    "minecraft:pink_carpet",
+    "minecraft:pink_harness",
+    "minecraft:purple_wool",
+    "minecraft:red_wool",
+    "minecraft:white_wool",
+    "minecraft:yellow_wool"
+   ],
+   "minecraft:yellow_wool": [
+    "minecraft:black_wool",
+    "minecraft:blue_wool",
+    "minecraft:brown_wool",
+    "minecraft:cyan_wool",
+    "minecraft:gray_wool",
+    "minecraft:green_wool",
+    "minecraft:light_blue_wool",
+    "minecraft:light_gray_wool",
+    "minecraft:lime_wool",
+    "minecraft:magenta_wool",
+    "minecraft:orange_wool",
+    "minecraft:painting",
+    "minecraft:pink_wool",
+    "minecraft:purple_wool",
+    "minecraft:red_wool",
+    "minecraft:white_wool",
+    "minecraft:yellow_banner",
+    "minecraft:yellow_bed",
+    "minecraft:yellow_carpet",
+    "minecraft:yellow_harness"
+   ],
+   "minecraft:green_wool": [
+    "minecraft:black_wool",
+    "minecraft:blue_wool",
+    "minecraft:brown_wool",
+    "minecraft:cyan_wool",
+    "minecraft:gray_wool",
+    "minecraft:green_banner",
+    "minecraft:green_bed",
+    "minecraft:green_carpet",
+    "minecraft:green_harness",
+    "minecraft:light_blue_wool",
+    "minecraft:light_gray_wool",
+    "minecraft:lime_wool",
+    "minecraft:magenta_wool",
+    "minecraft:orange_wool",
+    "minecraft:painting",
+    "minecraft:pink_wool",
+    "minecraft:purple_wool",
+    "minecraft:red_wool",
+    "minecraft:white_wool",
+    "minecraft:yellow_wool"
+   ],
+   "minecraft:light_blue_wool": [
+    "minecraft:black_wool",
+    "minecraft:blue_wool",
+    "minecraft:brown_wool",
+    "minecraft:cyan_wool",
+    "minecraft:gray_wool",
+    "minecraft:green_wool",
+    "minecraft:light_blue_banner",
+    "minecraft:light_blue_bed",
+    "minecraft:light_blue_carpet",
+    "minecraft:light_blue_harness",
+    "minecraft:light_gray_wool",
     "minecraft:lime_wool",
     "minecraft:magenta_wool",
     "minecraft:orange_wool",
@@ -624752,6 +624664,94 @@
     "minecraft:white_bed",
     "minecraft:white_carpet",
     "minecraft:white_harness",
+    "minecraft:yellow_wool"
+   ],
+   "minecraft:gray_wool": [
+    "minecraft:black_wool",
+    "minecraft:blue_wool",
+    "minecraft:brown_wool",
+    "minecraft:cyan_wool",
+    "minecraft:gray_banner",
+    "minecraft:gray_bed",
+    "minecraft:gray_carpet",
+    "minecraft:gray_harness",
+    "minecraft:green_wool",
+    "minecraft:light_blue_wool",
+    "minecraft:light_gray_wool",
+    "minecraft:lime_wool",
+    "minecraft:magenta_wool",
+    "minecraft:orange_wool",
+    "minecraft:painting",
+    "minecraft:pink_wool",
+    "minecraft:purple_wool",
+    "minecraft:red_wool",
+    "minecraft:white_wool",
+    "minecraft:yellow_wool"
+   ],
+   "minecraft:orange_wool": [
+    "minecraft:black_wool",
+    "minecraft:blue_wool",
+    "minecraft:brown_wool",
+    "minecraft:cyan_wool",
+    "minecraft:gray_wool",
+    "minecraft:green_wool",
+    "minecraft:light_blue_wool",
+    "minecraft:light_gray_wool",
+    "minecraft:lime_wool",
+    "minecraft:magenta_wool",
+    "minecraft:orange_banner",
+    "minecraft:orange_bed",
+    "minecraft:orange_carpet",
+    "minecraft:orange_harness",
+    "minecraft:painting",
+    "minecraft:pink_wool",
+    "minecraft:purple_wool",
+    "minecraft:red_wool",
+    "minecraft:white_wool",
+    "minecraft:yellow_wool"
+   ],
+   "minecraft:purple_wool": [
+    "minecraft:black_wool",
+    "minecraft:blue_wool",
+    "minecraft:brown_wool",
+    "minecraft:cyan_wool",
+    "minecraft:gray_wool",
+    "minecraft:green_wool",
+    "minecraft:light_blue_wool",
+    "minecraft:light_gray_wool",
+    "minecraft:lime_wool",
+    "minecraft:magenta_wool",
+    "minecraft:orange_wool",
+    "minecraft:painting",
+    "minecraft:pink_wool",
+    "minecraft:purple_banner",
+    "minecraft:purple_bed",
+    "minecraft:purple_carpet",
+    "minecraft:purple_harness",
+    "minecraft:red_wool",
+    "minecraft:white_wool",
+    "minecraft:yellow_wool"
+   ],
+   "minecraft:magenta_wool": [
+    "minecraft:black_wool",
+    "minecraft:blue_wool",
+    "minecraft:brown_wool",
+    "minecraft:cyan_wool",
+    "minecraft:gray_wool",
+    "minecraft:green_wool",
+    "minecraft:light_blue_wool",
+    "minecraft:light_gray_wool",
+    "minecraft:lime_wool",
+    "minecraft:magenta_banner",
+    "minecraft:magenta_bed",
+    "minecraft:magenta_carpet",
+    "minecraft:magenta_harness",
+    "minecraft:orange_wool",
+    "minecraft:painting",
+    "minecraft:pink_wool",
+    "minecraft:purple_wool",
+    "minecraft:red_wool",
+    "minecraft:white_wool",
     "minecraft:yellow_wool"
    ],
    "minecraft:black_bed": [
@@ -624972,13 +624972,13 @@
     "minecraft:end_crystal",
     "minecraft:ender_chest"
    ],
-   "minecraft:ender_pearl": [
-    "minecraft:ender_eye"
-   ],
    "minecraft:blaze_powder": [
     "minecraft:ender_eye",
     "minecraft:fire_charge",
     "minecraft:magma_cream"
+   ],
+   "minecraft:ender_pearl": [
+    "minecraft:ender_eye"
    ],
    "minecraft:popped_chorus_fruit": [
     "minecraft:end_rod",
@@ -625038,11 +625038,6 @@
     "minecraft:mace",
     "minecraft:wind_charge"
    ],
-   "minecraft:melon_slice": [
-    "minecraft:glistering_melon_slice",
-    "minecraft:melon",
-    "minecraft:melon_seeds"
-   ],
    "minecraft:gold_nugget": [
     "minecraft:glistering_melon_slice",
     "minecraft:gold_ingot",
@@ -625050,14 +625045,19 @@
     "minecraft:golden_dandelion",
     "minecraft:name_tag"
    ],
+   "minecraft:melon_slice": [
+    "minecraft:glistering_melon_slice",
+    "minecraft:melon",
+    "minecraft:melon_seeds"
+   ],
    "minecraft:glowstone_dust": [
     "minecraft:glowstone",
     "minecraft:spectral_arrow"
    ],
-   "minecraft:glow_ink_sac": [
+   "minecraft:item_frame": [
     "minecraft:glow_item_frame"
    ],
-   "minecraft:item_frame": [
+   "minecraft:glow_ink_sac": [
     "minecraft:glow_item_frame"
    ],
    "minecraft:apple": [
@@ -625113,12 +625113,12 @@
     "minecraft:name_tag",
     "minecraft:soul_lantern"
    ],
-   "minecraft:carved_pumpkin": [
-    "minecraft:jack_o_lantern"
-   ],
    "minecraft:torch": [
     "minecraft:jack_o_lantern",
     "minecraft:lantern"
+   ],
+   "minecraft:carved_pumpkin": [
+    "minecraft:jack_o_lantern"
    ],
    "minecraft:jungle_boat": [
     "minecraft:jungle_chest_boat"
@@ -625215,12 +625215,12 @@
     "minecraft:mossy_stone_brick_stairs",
     "minecraft:mossy_stone_brick_wall"
    ],
-   "minecraft:mangrove_roots": [
-    "minecraft:muddy_mangrove_roots"
-   ],
    "minecraft:mud": [
     "minecraft:muddy_mangrove_roots",
     "minecraft:packed_mud"
+   ],
+   "minecraft:mangrove_roots": [
+    "minecraft:muddy_mangrove_roots"
    ],
    "minecraft:packed_mud": [
     "minecraft:mud_bricks"
@@ -625404,14 +625404,14 @@
    "minecraft:purpur_slab": [
     "minecraft:purpur_pillar"
    ],
+   "minecraft:purpur_pillar": [
+    "minecraft:purpur_slab",
+    "minecraft:purpur_stairs"
+   ],
    "minecraft:purpur_block": [
     "minecraft:purpur_slab",
     "minecraft:purpur_stairs",
     "minecraft:spire_armor_trim_smithing_template"
-   ],
-   "minecraft:purpur_pillar": [
-    "minecraft:purpur_slab",
-    "minecraft:purpur_stairs"
    ],
    "minecraft:quartz_block": [
     "minecraft:quartz_bricks",
@@ -625860,112 +625860,112 @@
    "minecraft:brown_terracotta": [
     "minecraft:brown_glazed_terracotta"
    ],
-   "minecraft:acacia_log": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:dark_oak_wood": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:dark_oak_log": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:jungle_log": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:stripped_spruce_wood": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:stripped_mangrove_wood": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:stripped_pale_oak_log": [
+   "minecraft:birch_log": [
     "minecraft:charcoal"
    ],
    "minecraft:jungle_wood": [
     "minecraft:charcoal"
    ],
-   "minecraft:cherry_log": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:stripped_cherry_log": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:pale_oak_log": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:pale_oak_wood": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:mangrove_wood": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:stripped_birch_wood": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:acacia_wood": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:oak_wood": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:stripped_cherry_wood": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:stripped_mangrove_log": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:cherry_wood": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:birch_log": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:stripped_acacia_wood": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:stripped_acacia_log": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:mangrove_log": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:stripped_oak_wood": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:stripped_pale_oak_wood": [
+   "minecraft:jungle_log": [
     "minecraft:charcoal"
    ],
    "minecraft:stripped_birch_log": [
     "minecraft:charcoal"
    ],
-   "minecraft:stripped_jungle_wood": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:stripped_jungle_log": [
-    "minecraft:charcoal"
-   ],
-   "minecraft:stripped_dark_oak_log": [
+   "minecraft:stripped_cherry_wood": [
     "minecraft:charcoal"
    ],
    "minecraft:stripped_dark_oak_wood": [
     "minecraft:charcoal"
    ],
-   "minecraft:stripped_oak_log": [
+   "minecraft:cherry_log": [
     "minecraft:charcoal"
    ],
-   "minecraft:birch_wood": [
+   "minecraft:stripped_jungle_log": [
     "minecraft:charcoal"
    ],
-   "minecraft:spruce_wood": [
+   "minecraft:stripped_pale_oak_log": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:stripped_pale_oak_wood": [
     "minecraft:charcoal"
    ],
    "minecraft:oak_log": [
     "minecraft:charcoal"
    ],
-   "minecraft:stripped_spruce_log": [
+   "minecraft:pale_oak_wood": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:stripped_cherry_log": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:stripped_acacia_log": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:cherry_wood": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:stripped_birch_wood": [
     "minecraft:charcoal"
    ],
    "minecraft:spruce_log": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:stripped_jungle_wood": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:spruce_wood": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:birch_wood": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:stripped_oak_log": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:mangrove_log": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:acacia_wood": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:stripped_spruce_log": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:stripped_oak_wood": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:stripped_spruce_wood": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:stripped_mangrove_log": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:stripped_acacia_wood": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:dark_oak_wood": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:oak_wood": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:pale_oak_log": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:mangrove_wood": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:stripped_dark_oak_log": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:stripped_mangrove_wood": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:dark_oak_log": [
+    "minecraft:charcoal"
+   ],
+   "minecraft:acacia_log": [
     "minecraft:charcoal"
    ],
    "minecraft:coal_ore": [
@@ -626004,28 +626004,13 @@
    "minecraft:raw_copper": [
     "minecraft:copper_ingot"
    ],
-   "minecraft:copper_leggings": [
-    "minecraft:copper_nugget"
-   ],
    "minecraft:copper_horse_armor": [
-    "minecraft:copper_nugget"
-   ],
-   "minecraft:copper_boots": [
-    "minecraft:copper_nugget"
-   ],
-   "minecraft:copper_pickaxe": [
-    "minecraft:copper_nugget"
-   ],
-   "minecraft:copper_chestplate": [
     "minecraft:copper_nugget"
    ],
    "minecraft:copper_spear": [
     "minecraft:copper_nugget"
    ],
    "minecraft:copper_hoe": [
-    "minecraft:copper_nugget"
-   ],
-   "minecraft:copper_helmet": [
     "minecraft:copper_nugget"
    ],
    "minecraft:copper_nautilus_armor": [
@@ -626037,7 +626022,22 @@
    "minecraft:copper_shovel": [
     "minecraft:copper_nugget"
    ],
+   "minecraft:copper_helmet": [
+    "minecraft:copper_nugget"
+   ],
+   "minecraft:copper_boots": [
+    "minecraft:copper_nugget"
+   ],
    "minecraft:copper_sword": [
+    "minecraft:copper_nugget"
+   ],
+   "minecraft:copper_chestplate": [
+    "minecraft:copper_nugget"
+   ],
+   "minecraft:copper_leggings": [
+    "minecraft:copper_nugget"
+   ],
+   "minecraft:copper_pickaxe": [
     "minecraft:copper_nugget"
    ],
    "minecraft:deepslate_bricks": [
@@ -626094,19 +626094,7 @@
    "minecraft:raw_gold": [
     "minecraft:gold_ingot"
    ],
-   "minecraft:golden_helmet": [
-    "minecraft:gold_nugget"
-   ],
-   "minecraft:golden_sword": [
-    "minecraft:gold_nugget"
-   ],
-   "minecraft:golden_chestplate": [
-    "minecraft:gold_nugget"
-   ],
-   "minecraft:golden_leggings": [
-    "minecraft:gold_nugget"
-   ],
-   "minecraft:golden_boots": [
+   "minecraft:golden_axe": [
     "minecraft:gold_nugget"
    ],
    "minecraft:golden_nautilus_armor": [
@@ -626115,19 +626103,31 @@
    "minecraft:golden_shovel": [
     "minecraft:gold_nugget"
    ],
-   "minecraft:golden_spear": [
+   "minecraft:golden_boots": [
     "minecraft:gold_nugget"
    ],
    "minecraft:golden_pickaxe": [
     "minecraft:gold_nugget"
    ],
-   "minecraft:golden_horse_armor": [
+   "minecraft:golden_spear": [
+    "minecraft:gold_nugget"
+   ],
+   "minecraft:golden_leggings": [
+    "minecraft:gold_nugget"
+   ],
+   "minecraft:golden_chestplate": [
     "minecraft:gold_nugget"
    ],
    "minecraft:golden_hoe": [
     "minecraft:gold_nugget"
    ],
-   "minecraft:golden_axe": [
+   "minecraft:golden_sword": [
+    "minecraft:gold_nugget"
+   ],
+   "minecraft:golden_helmet": [
+    "minecraft:gold_nugget"
+   ],
+   "minecraft:golden_horse_armor": [
     "minecraft:gold_nugget"
    ],
    "minecraft:gray_terracotta": [
@@ -626148,52 +626148,52 @@
    "minecraft:raw_iron": [
     "minecraft:iron_ingot"
    ],
-   "minecraft:iron_axe": [
-    "minecraft:iron_nugget"
-   ],
-   "minecraft:iron_spear": [
-    "minecraft:iron_nugget"
-   ],
-   "minecraft:iron_leggings": [
-    "minecraft:iron_nugget"
-   ],
-   "minecraft:iron_horse_armor": [
-    "minecraft:iron_nugget"
-   ],
    "minecraft:chainmail_leggings": [
-    "minecraft:iron_nugget"
-   ],
-   "minecraft:iron_sword": [
     "minecraft:iron_nugget"
    ],
    "minecraft:chainmail_helmet": [
     "minecraft:iron_nugget"
    ],
-   "minecraft:iron_helmet": [
+   "minecraft:chainmail_chestplate": [
     "minecraft:iron_nugget"
    ],
-   "minecraft:iron_pickaxe": [
+   "minecraft:iron_horse_armor": [
     "minecraft:iron_nugget"
    ],
-   "minecraft:iron_boots": [
+   "minecraft:iron_spear": [
     "minecraft:iron_nugget"
    ],
    "minecraft:iron_shovel": [
     "minecraft:iron_nugget"
    ],
-   "minecraft:chainmail_chestplate": [
+   "minecraft:iron_pickaxe": [
     "minecraft:iron_nugget"
    ],
-   "minecraft:iron_nautilus_armor": [
+   "minecraft:iron_sword": [
+    "minecraft:iron_nugget"
+   ],
+   "minecraft:iron_helmet": [
+    "minecraft:iron_nugget"
+   ],
+   "minecraft:iron_chestplate": [
+    "minecraft:iron_nugget"
+   ],
+   "minecraft:iron_boots": [
     "minecraft:iron_nugget"
    ],
    "minecraft:chainmail_boots": [
     "minecraft:iron_nugget"
    ],
-   "minecraft:iron_hoe": [
+   "minecraft:iron_axe": [
     "minecraft:iron_nugget"
    ],
-   "minecraft:iron_chestplate": [
+   "minecraft:iron_nautilus_armor": [
+    "minecraft:iron_nugget"
+   ],
+   "minecraft:iron_leggings": [
+    "minecraft:iron_nugget"
+   ],
+   "minecraft:iron_hoe": [
     "minecraft:iron_nugget"
    ],
    "minecraft:deepslate_lapis_ore": [
@@ -626202,37 +626202,37 @@
    "minecraft:lapis_ore": [
     "minecraft:lapis_lazuli"
    ],
-   "minecraft:cherry_leaves": [
-    "minecraft:leaf_litter"
-   ],
-   "minecraft:dark_oak_leaves": [
+   "minecraft:oak_leaves": [
     "minecraft:leaf_litter"
    ],
    "minecraft:spruce_leaves": [
     "minecraft:leaf_litter"
    ],
-   "minecraft:mangrove_leaves": [
-    "minecraft:leaf_litter"
-   ],
-   "minecraft:oak_leaves": [
-    "minecraft:leaf_litter"
-   ],
-   "minecraft:acacia_leaves": [
-    "minecraft:leaf_litter"
-   ],
-   "minecraft:jungle_leaves": [
-    "minecraft:leaf_litter"
-   ],
    "minecraft:birch_leaves": [
     "minecraft:leaf_litter"
    ],
-   "minecraft:flowering_azalea_leaves": [
+   "minecraft:cherry_leaves": [
     "minecraft:leaf_litter"
    ],
    "minecraft:pale_oak_leaves": [
     "minecraft:leaf_litter"
    ],
+   "minecraft:acacia_leaves": [
+    "minecraft:leaf_litter"
+   ],
+   "minecraft:mangrove_leaves": [
+    "minecraft:leaf_litter"
+   ],
+   "minecraft:jungle_leaves": [
+    "minecraft:leaf_litter"
+   ],
    "minecraft:azalea_leaves": [
+    "minecraft:leaf_litter"
+   ],
+   "minecraft:dark_oak_leaves": [
+    "minecraft:leaf_litter"
+   ],
+   "minecraft:flowering_azalea_leaves": [
     "minecraft:leaf_litter"
    ],
    "minecraft:light_blue_terracotta": [
@@ -626330,28 +626330,13 @@
    "minecraft:raw_copper": [
     "minecraft:copper_ingot"
    ],
-   "minecraft:copper_leggings": [
-    "minecraft:copper_nugget"
-   ],
    "minecraft:copper_horse_armor": [
-    "minecraft:copper_nugget"
-   ],
-   "minecraft:copper_boots": [
-    "minecraft:copper_nugget"
-   ],
-   "minecraft:copper_pickaxe": [
-    "minecraft:copper_nugget"
-   ],
-   "minecraft:copper_chestplate": [
     "minecraft:copper_nugget"
    ],
    "minecraft:copper_spear": [
     "minecraft:copper_nugget"
    ],
    "minecraft:copper_hoe": [
-    "minecraft:copper_nugget"
-   ],
-   "minecraft:copper_helmet": [
     "minecraft:copper_nugget"
    ],
    "minecraft:copper_nautilus_armor": [
@@ -626363,7 +626348,22 @@
    "minecraft:copper_shovel": [
     "minecraft:copper_nugget"
    ],
+   "minecraft:copper_helmet": [
+    "minecraft:copper_nugget"
+   ],
+   "minecraft:copper_boots": [
+    "minecraft:copper_nugget"
+   ],
    "minecraft:copper_sword": [
+    "minecraft:copper_nugget"
+   ],
+   "minecraft:copper_chestplate": [
+    "minecraft:copper_nugget"
+   ],
+   "minecraft:copper_leggings": [
+    "minecraft:copper_nugget"
+   ],
+   "minecraft:copper_pickaxe": [
     "minecraft:copper_nugget"
    ],
    "minecraft:deepslate_diamond_ore": [
@@ -626390,19 +626390,7 @@
    "minecraft:raw_gold": [
     "minecraft:gold_ingot"
    ],
-   "minecraft:golden_helmet": [
-    "minecraft:gold_nugget"
-   ],
-   "minecraft:golden_sword": [
-    "minecraft:gold_nugget"
-   ],
-   "minecraft:golden_chestplate": [
-    "minecraft:gold_nugget"
-   ],
-   "minecraft:golden_leggings": [
-    "minecraft:gold_nugget"
-   ],
-   "minecraft:golden_boots": [
+   "minecraft:golden_axe": [
     "minecraft:gold_nugget"
    ],
    "minecraft:golden_nautilus_armor": [
@@ -626411,19 +626399,31 @@
    "minecraft:golden_shovel": [
     "minecraft:gold_nugget"
    ],
-   "minecraft:golden_spear": [
+   "minecraft:golden_boots": [
     "minecraft:gold_nugget"
    ],
    "minecraft:golden_pickaxe": [
     "minecraft:gold_nugget"
    ],
-   "minecraft:golden_horse_armor": [
+   "minecraft:golden_spear": [
+    "minecraft:gold_nugget"
+   ],
+   "minecraft:golden_leggings": [
+    "minecraft:gold_nugget"
+   ],
+   "minecraft:golden_chestplate": [
     "minecraft:gold_nugget"
    ],
    "minecraft:golden_hoe": [
     "minecraft:gold_nugget"
    ],
-   "minecraft:golden_axe": [
+   "minecraft:golden_sword": [
+    "minecraft:gold_nugget"
+   ],
+   "minecraft:golden_helmet": [
+    "minecraft:gold_nugget"
+   ],
+   "minecraft:golden_horse_armor": [
     "minecraft:gold_nugget"
    ],
    "minecraft:deepslate_iron_ore": [
@@ -626435,52 +626435,52 @@
    "minecraft:raw_iron": [
     "minecraft:iron_ingot"
    ],
-   "minecraft:iron_axe": [
-    "minecraft:iron_nugget"
-   ],
-   "minecraft:iron_spear": [
-    "minecraft:iron_nugget"
-   ],
-   "minecraft:iron_leggings": [
-    "minecraft:iron_nugget"
-   ],
-   "minecraft:iron_horse_armor": [
-    "minecraft:iron_nugget"
-   ],
    "minecraft:chainmail_leggings": [
-    "minecraft:iron_nugget"
-   ],
-   "minecraft:iron_sword": [
     "minecraft:iron_nugget"
    ],
    "minecraft:chainmail_helmet": [
     "minecraft:iron_nugget"
    ],
-   "minecraft:iron_helmet": [
+   "minecraft:chainmail_chestplate": [
     "minecraft:iron_nugget"
    ],
-   "minecraft:iron_pickaxe": [
+   "minecraft:iron_horse_armor": [
     "minecraft:iron_nugget"
    ],
-   "minecraft:iron_boots": [
+   "minecraft:iron_spear": [
     "minecraft:iron_nugget"
    ],
    "minecraft:iron_shovel": [
     "minecraft:iron_nugget"
    ],
-   "minecraft:iron_nautilus_armor": [
+   "minecraft:iron_pickaxe": [
     "minecraft:iron_nugget"
    ],
-   "minecraft:chainmail_chestplate": [
+   "minecraft:iron_sword": [
+    "minecraft:iron_nugget"
+   ],
+   "minecraft:iron_helmet": [
+    "minecraft:iron_nugget"
+   ],
+   "minecraft:iron_chestplate": [
+    "minecraft:iron_nugget"
+   ],
+   "minecraft:iron_boots": [
     "minecraft:iron_nugget"
    ],
    "minecraft:chainmail_boots": [
     "minecraft:iron_nugget"
    ],
-   "minecraft:iron_hoe": [
+   "minecraft:iron_axe": [
     "minecraft:iron_nugget"
    ],
-   "minecraft:iron_chestplate": [
+   "minecraft:iron_nautilus_armor": [
+    "minecraft:iron_nugget"
+   ],
+   "minecraft:iron_leggings": [
+    "minecraft:iron_nugget"
+   ],
+   "minecraft:iron_hoe": [
     "minecraft:iron_nugget"
    ],
    "minecraft:deepslate_lapis_ore": [
@@ -627078,22 +627078,42 @@
    ]
   },
   "brewing": {
-   "minecraft:ghast_tear": [
+   "minecraft:blaze_powder": [
     "minecraft:lingering_potion",
     "minecraft:potion",
     "minecraft:splash_potion"
    ],
-   "minecraft:fermented_spider_eye": [
+   "minecraft:sugar": [
     "minecraft:lingering_potion",
     "minecraft:potion",
     "minecraft:splash_potion"
    ],
-   "minecraft:magma_cream": [
+   "minecraft:gunpowder": [
+    "minecraft:lingering_potion",
+    "minecraft:potion",
+    "minecraft:splash_potion"
+   ],
+   "minecraft:nether_wart": [
     "minecraft:lingering_potion",
     "minecraft:potion",
     "minecraft:splash_potion"
    ],
    "minecraft:golden_carrot": [
+    "minecraft:lingering_potion",
+    "minecraft:potion",
+    "minecraft:splash_potion"
+   ],
+   "minecraft:dragon_breath": [
+    "minecraft:lingering_potion",
+    "minecraft:potion",
+    "minecraft:splash_potion"
+   ],
+   "minecraft:redstone": [
+    "minecraft:lingering_potion",
+    "minecraft:potion",
+    "minecraft:splash_potion"
+   ],
+   "minecraft:amethyst_shard": [
     "minecraft:lingering_potion",
     "minecraft:potion",
     "minecraft:splash_potion"
@@ -627108,52 +627128,7 @@
     "minecraft:potion",
     "minecraft:splash_potion"
    ],
-   "minecraft:sugar": [
-    "minecraft:lingering_potion",
-    "minecraft:potion",
-    "minecraft:splash_potion"
-   ],
-   "minecraft:dragon_breath": [
-    "minecraft:lingering_potion",
-    "minecraft:potion",
-    "minecraft:splash_potion"
-   ],
-   "minecraft:amethyst_shard": [
-    "minecraft:lingering_potion",
-    "minecraft:potion",
-    "minecraft:splash_potion"
-   ],
-   "minecraft:nether_wart": [
-    "minecraft:lingering_potion",
-    "minecraft:potion",
-    "minecraft:splash_potion"
-   ],
-   "minecraft:glistering_melon_slice": [
-    "minecraft:lingering_potion",
-    "minecraft:potion",
-    "minecraft:splash_potion"
-   ],
-   "minecraft:turtle_helmet": [
-    "minecraft:lingering_potion",
-    "minecraft:potion",
-    "minecraft:splash_potion"
-   ],
-   "minecraft:redstone": [
-    "minecraft:lingering_potion",
-    "minecraft:potion",
-    "minecraft:splash_potion"
-   ],
-   "minecraft:gunpowder": [
-    "minecraft:lingering_potion",
-    "minecraft:potion",
-    "minecraft:splash_potion"
-   ],
-   "minecraft:spider_eye": [
-    "minecraft:lingering_potion",
-    "minecraft:potion",
-    "minecraft:splash_potion"
-   ],
-   "minecraft:blaze_powder": [
+   "minecraft:phantom_membrane": [
     "minecraft:lingering_potion",
     "minecraft:potion",
     "minecraft:splash_potion"
@@ -627163,12 +627138,37 @@
     "minecraft:potion",
     "minecraft:splash_potion"
    ],
+   "minecraft:ghast_tear": [
+    "minecraft:lingering_potion",
+    "minecraft:potion",
+    "minecraft:splash_potion"
+   ],
+   "minecraft:glistering_melon_slice": [
+    "minecraft:lingering_potion",
+    "minecraft:potion",
+    "minecraft:splash_potion"
+   ],
+   "minecraft:magma_cream": [
+    "minecraft:lingering_potion",
+    "minecraft:potion",
+    "minecraft:splash_potion"
+   ],
+   "minecraft:turtle_helmet": [
+    "minecraft:lingering_potion",
+    "minecraft:potion",
+    "minecraft:splash_potion"
+   ],
    "minecraft:stone": [
     "minecraft:lingering_potion",
     "minecraft:potion",
     "minecraft:splash_potion"
    ],
-   "minecraft:phantom_membrane": [
+   "minecraft:fermented_spider_eye": [
+    "minecraft:lingering_potion",
+    "minecraft:potion",
+    "minecraft:splash_potion"
+   ],
+   "minecraft:spider_eye": [
     "minecraft:lingering_potion",
     "minecraft:potion",
     "minecraft:splash_potion"
@@ -636781,5 +636781,5 @@
   "locationCount": 103,
   "unresolved": 0
  },
- "contentHash": "e854ae1ff90a89aff18770c025f2680c173674fd342602d0b99cdc79375e3c44"
+ "contentHash": "bee0d458fe93a790adfa719afa5c1ff03b7aa313a61737a4d447fac9ec3bcd33"
 }

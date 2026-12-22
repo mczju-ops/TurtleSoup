@@ -1580,8 +1580,8 @@ def main():
                 attrs["stripped"] = False
             if bid in set(strippables.values()):
                 attrs["stripped"] = True
-        en_name = translated_name(iid, components, en)
-        zh_name = translated_name(iid, components, zh)
+        en_name = translated_name(iid, components, en, zh)
+        zh_name = translated_name(iid, components, zh, en)
         items[iid] = {
             "id": iid, "zhName": zh_name, "enName": en_name,
             "icon": short(components.get(iid, {}).get("minecraft:item_model", iid)),
@@ -1593,6 +1593,17 @@ def main():
             "hasBlockForm": bid is not None,
             "sources": sorted(survival_evidence.get(iid, [])),
         }
+
+    # 26.2 gives smithing templates, banner patterns and music discs one generic
+    # item name and carries the variant name in ".new"/".desc". Keep the base word
+    # searchable but make every display name unique for question/guess UI.
+    for field in ("zhName", "enName"):
+        seen_names = {}
+        for iid, item in items.items():
+            name = item[field]
+            if name in seen_names:
+                raise SystemExit(f"重复的{field}「{name}」: {seen_names[name]} / {iid}")
+            seen_names[name] = iid
 
     # Define the leaf predicate catalog after items, so every boolean leaf can be
     # validated as explicit true/false for every item (with block-only exceptions).
@@ -2143,13 +2154,35 @@ def main():
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 
-def translated_name(iid, components, lang):
+def translated_name(iid, components, lang, fallback_lang=None):
     comp = components.get(iid, {})
     nm = comp.get("minecraft:item_name")
     if isinstance(nm, dict) and isinstance(nm.get("translate"), str):
         key = nm["translate"]
         if key in lang:
-            return lang[key]
+            base = lang[key]
+            sid = short(iid)
+            cjk = any("\u4e00" <= ch <= "\u9fff" for ch in base)
+            if sid.endswith("_smithing_template"):
+                variant = lang.get(key + ".new")
+                if fallback_lang and (not variant or not variant.strip()):
+                    variant = fallback_lang.get(key + ".new")
+                if variant and variant.strip():
+                    return f"{variant}{base}" if cjk else f"{variant} {base}"
+            if sid.endswith("_banner_pattern"):
+                variant = lang.get(key + ".new")
+                if fallback_lang and (not variant or not variant.strip()):
+                    variant = fallback_lang.get(key + ".new")
+                if variant and variant.strip():
+                    return variant
+            if sid.startswith("music_disc_"):
+                desc = lang.get(key + ".desc")
+                if fallback_lang and (not desc or not desc.strip()):
+                    desc = fallback_lang.get(key + ".desc")
+                if not desc or not desc.strip():
+                    desc = sid.removeprefix("music_disc_").replace("_", " ")
+                return f"{base}（{desc}）" if cjk else f"{base} ({desc})"
+            return base
     return short(iid).replace("_", " ").title()
 
 

@@ -322,6 +322,33 @@ class KnowledgeSnapshotTest {
         assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:compass", "action.use"));
     }
 
+    @Test
+    void genericVanillaNamesAreDisambiguatedForTemplatesPatternsAndDiscs() {
+        // 26.2's zh_cn/en_us give each family one generic item name. The snapshot
+        // keeps the family word searchable and adds the variant from .new/.desc.
+        Set<String> zh = new HashSet<>();
+        Set<String> en = new HashSet<>();
+        for (String id : snapshot.itemIds()) {
+            assertTrue(zh.add(snapshot.zhName(id)), "duplicate zhName: " + id + " / " + snapshot.zhName(id));
+            assertTrue(en.add(snapshot.enName(id)), "duplicate enName: " + id + " / " + snapshot.enName(id));
+        }
+        Set<String> templates = members(snapshot.category("subject.smithing_template"));
+        assertEquals(19, templates.size());
+        for (String id : templates) {
+            assertTrue(snapshot.zhName(id).endsWith("锻造模板"), id);
+            assertTrue(snapshot.zhName(id).length() > "锻造模板".length(), id);
+            assertTrue(snapshot.zhName(id).contains("盔甲纹饰") || snapshot.zhName(id).contains("下界合金升级"), id);
+        }
+        assertEquals("镶铆盔甲纹饰锻造模板", snapshot.zhName("minecraft:bolt_armor_trim_smithing_template"));
+        assertEquals("Bolt Armor Trim Smithing Template", snapshot.enName("minecraft:bolt_armor_trim_smithing_template"));
+        assertEquals("下界合金升级锻造模板", snapshot.zhName("minecraft:netherite_upgrade_smithing_template"));
+        assertEquals("苦力怕盾徽旗帜图案", snapshot.zhName("minecraft:creeper_banner_pattern"));
+        assertEquals("音乐唱片（fingerspit - Bounce）", snapshot.zhName("minecraft:music_disc_bounce"));
+        assertEquals("Music Disc (C418 - 13)", snapshot.enName("minecraft:music_disc_13"));
+        // Searching with the generic vanilla word still hits every variant.
+        for (String id : templates) assertTrue(snapshot.zhName(id).contains("锻造模板"), id);
+    }
+
     private static Set<String> members(JsonObject category) {
         assertNotNull(category);
         return stringSet(category.getAsJsonArray("members"));

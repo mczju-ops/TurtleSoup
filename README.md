@@ -143,7 +143,7 @@ powershell -ExecutionPolicy Bypass -File tools/deploy.ps1
 （避免同名的两个插件 jar 同时存在）→ 复制并校验 `E:\MCpaper\plugins\TurtleSoup-1.0.jar` →
 用 `E:\MCpaper\_jdk25\bin\java.exe`
 启动主服并等 `logs/latest.log` 出现 `Done (`。部署后确认启动日志有当前快照 sha256
-（`2b46a9c8…`）、`已生成 303/303 个 ItemCreator 菜单图标模板`，且无 TurtleSoup 异常。
+（`9c86a353…`）、`已生成 303/303 个 ItemCreator 菜单图标模板`，且无 TurtleSoup 异常。
 `build/paper-live` 只是本仓库的临时测试副本，与主服无关。
 
 ### 管理员操作备忘
@@ -191,6 +191,9 @@ powershell -ExecutionPolicy Bypass -File tools/deploy.ps1
 [tools/knowledge/README.md](tools/knowledge/README.md)。事实来自 Java 版 26.2 官方注册表、
 默认组件、创造栏、224 个原版物品标签、配方、战利品、结构与审查规则；全部入池物品对每个布尔
 叶有明确真／假，不适用才答「无法回答」；未知或冲突使生成门禁失败。快照随插件打包，运行时只读。
+26.2 官方给同类物品共用一个名称：快照保留「锻造模板／旗帜图案／音乐唱片」这些可搜索的通用词，
+并追加官方变体名，例如「下界合金升级锻造模板」「镶铆盔甲纹饰锻造模板」「苦力怕盾徽旗帜图案」
+「音乐唱片（C418 - 13）」。每个入池物品的中英文显示名均唯一。
 
 - `knowledge/`：快照读取、覆盖门禁、确定性求值与题句渲染（含所有原版物品标签类别）。
 - `round/`：投票、抽题、席位、提交、截止点、原子结算、计数、记录与结果。
