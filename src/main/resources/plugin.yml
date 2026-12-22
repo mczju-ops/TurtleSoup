@@ -1,9 +1,9 @@
 name: TurtleSoup
-version: '0.1.0-SNAPSHOT'
+version: '1.0'
 main: io.mczju.turtlesoup.TurtleSoupPlugin
 api-version: '26.2'
-authors: [MCZJU]
-description: 1-20 人自由抢答的 Minecraft 物品海龟汤小游戏
+authors: [_YamatoMaya_]
+description: 多人猜物品小游戏
 depend: [MCZJUGameCore, MCZJUItemCreator]
 softdepend: [voicechat]
 commands:

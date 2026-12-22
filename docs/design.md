@@ -370,7 +370,7 @@ TurtleSoup 是 Minecraft Java 版 26.2 的 Paper／MCZJUGameCore 小游戏，用
 | ItemCreator | `io.mczju:MCZJUItemCreator:1.1.0`，`provided`；插件名 `MCZJUItemCreator` | 本地和现场测试服核对到 1.1.0；用户确认测试服与正式服必有该插件，正式服实际版本实现前确认 |
 | Java | 25 | MGC 1.7.0 目标；本机默认 java 21，构建显式用 JDK 25 |
 | 构建 | Maven；Paper、MGC、ItemCreator 均 `provided` | 不内嵌依赖；尚未创建 pom |
-| 本插件 | `io.mczju:TurtleSoup:0.1.0-SNAPSHOT`，包根 `io.mczju.turtlesoup` | 拟用坐标 |
+| 本插件 | `io.mczju:TurtleSoup:1.0`，包根 `io.mczju.turtlesoup` | 拟用坐标 |
 
 运行时必须有同版本 MGC 与可用 ItemCreator。`plugin.yml` 声明依赖 `[MCZJUGameCore, MCZJUItemCreator]`；缺 ItemCreator 服务或模板时明确禁用相关游戏，不用未保护的原版物品拼装兜底。
 

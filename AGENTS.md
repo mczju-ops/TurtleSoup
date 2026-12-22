@@ -20,6 +20,8 @@ TurtleSoup 是一个以 Minecraft 物品为谜底、1–20 人自由抢答的 Pa
 
 **2026-12-22 第五轮修正（覆盖第四轮第⑤条，开场顺序以本条为准）：** `/mgc start` 必须在选难度之前：由 **party 队长或最先加入房间的玩家** 输入 `/mgc start` 后，插件才为所有参与者打开难度选择；**全员选择结束后恢复 5 秒倒计时，倒计时归零由 MGC 正式开局**。加入时不再自动打开难度选择，只提示等待发起者 `/mgc start`；非发起者 `/mgc start` 会被警告拒绝；发起者离开时由最早加入的剩余参与者（若在 party 中取其队长）接任。`PlayerCommandPreprocessEvent` 记录 `/mgc start` 发起人（事件不可见时 fail-open 仍允许发起以免卡死）。同时新增 `.gitignore`、重写 `README.md` 为玩法＋运维说明，主服说明书更新为 6 页且最后一页只有「祝游玩快乐」（前 5 页含难度流程与快捷栏说明）。
 
+**2026-12-22 第六轮调整（版本与元数据）：** 项目版本与 `plugin.yml` 版本均由 `0.1.0-SNAPSHOT` 升为 **`1.0`**（产物 `TurtleSoup-1.0.jar`）；MGC 游戏元数据作者改为 `_YamatoMaya_`，显示名称保持金色 `<gold>海龟汤</gold>`，简介改为「多人猜物品小游戏」；`tools/deploy.ps1` 改为部署 `TurtleSoup-1.0.jar`，并在部署前把 `plugins/` 根目录所有旧版 TurtleSoup jar 移入 `_jar-backup`，避免同时存在多个同名插件 jar。`target/TurtleSoup-1.0.0.jar` 是 10:24 旧快照 jar 的人工改名副本（内部 `plugin.yml` 仍是 `0.1.0-SNAPSHOT`，哈希与当时正式服 jar 相同），不代表 1.0 构建。
+
 阶段门禁：
 
 1. 用户已认可方向、给出多轮补充，并已明确批准策划案 v0.3。
@@ -85,7 +87,7 @@ TurtleSoup 是一个以 Minecraft 物品为谜底、1–20 人自由抢答的 Pa
 
 - **每次改动结束并完成测试后都必须部署到主服，不等待再次提醒。**
 - **2026-12-22 用户进一步明确：以后部署就行，不用冒烟。** 改动完成后直接构建并部署，不再启动 `build/paper-live` 或 MCC 做冒烟；单元测试与编译仍按正常流程运行，汇报时不得把未实测内容写成已实测。
-- 主服目录 `E:\MCpaper`（Paper 26.2-133、Java 25、端口 25565，RCON 关闭）。把 `target/TurtleSoup-0.1.0-SNAPSHOT.jar` 复制到 `E:\MCpaper\plugins\TurtleSoup-0.1.0-SNAPSHOT.jar`；覆盖前先把磁盘上的旧 jar 备份到 `E:\MCpaper\_jar-backup\TurtleSoup-0.1.0-SNAPSHOT-<yyyyMMdd-HHmmss>.jar`。`E:\MCpaper\plugins\TurtleSoup\` 只是插件数据目录，不是被加载的 jar 位置。
+- 主服目录 `E:\MCpaper`（Paper 26.2-133、Java 25、端口 25565，RCON 关闭）。把 `target/TurtleSoup-1.0.jar` 复制到 `E:\MCpaper\plugins\TurtleSoup-1.0.jar`；覆盖前先把 `plugins/` 根目录的旧 TurtleSoup jar（包括历史 `TurtleSoup-0.1.0-SNAPSHOT.jar`）移入 `E:\MCpaper\_jar-backup\`，避免同名插件多份 jar。`E:\MCpaper\plugins\TurtleSoup\` 只是插件数据目录，不是被加载的 jar 位置。
 - 可用 `tools/deploy.ps1`：它检查 25565 未监听后备份、复制、校验哈希、启动主服并等待日志就绪。主服正在运行时不能热替换（Windows 上已加载的 jar 会锁文件）：必须先优雅停服，退出进程后再运行脚本；脚本遇到正在监听会拒绝执行。
 - 主服用 `E:\MCpaper\_jdk25\bin\java.exe -Xms2G -Xmx4G -jar paper-26.2-133.jar nogui`（工作目录 `E:\MCpaper`）启动并保持运行。部署后确认 `E:\MCpaper\logs\latest.log` 出现当前快照的 sha256（2026-12-22 第三轮后为 `2b46a9c8...`）、`已生成 303/303 个 ItemCreator 菜单图标模板` 与 `Done (`，且无 TurtleSoup 异常。
 - `build/paper-live` 是一次性实机测试服，与主服部署无关；测试服的 Paper 实际从 `build/paper-live/plugins/` 根目录（不是 `plugins/TurtleSoup/` 子目录）加载 jar。

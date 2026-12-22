@@ -165,6 +165,19 @@ Paper 26.2 副本与 MCC 20260929-519；新 jar 需同时覆盖 `build/paper-liv
   倒计时流程，第 5 页快捷栏速查，**最后一页只有「祝游玩快乐」**（BOM 保留）。
 - 本轮 `mvn test` 40 项通过；按用户要求不做冒烟，只部署并确认启动日志无异常。
 
+### 第六轮调整（2026-12-22，版本 1.0 与游戏元数据）
+
+- `pom.xml` 与 `plugin.yml` 版本改为 `1.0`，Maven 产物为 `target/TurtleSoup-1.0.jar`，正式服加载
+  目标为 `E:\MCpaper\plugins\TurtleSoup-1.0.jar`；`tools/deploy.ps1` 会先把 `plugins/` 根目录
+  的历史 TurtleSoup jar（如 `TurtleSoup-0.1.0-SNAPSHOT.jar`）移入 `_jar-backup`，只保留一份。
+- MGC 游戏元数据：作者 `_YamatoMaya_`，显示名称继续是金色 `<gold>海龟汤</gold>`，简介
+  `多人猜物品小游戏`；`plugin.yml` 的 `authors`／`description` 同步。
+- 说明：此前 `target/TurtleSoup-1.0.0.jar` 的 SHA-256 与 10:24 部署的 0.1.0-SNAPSHOT jar 相同，
+  它只是旧快照改名，内部 `plugin.yml` 仍写 0.1.0-SNAPSHOT；该 jar 已被 `mvn clean` 清掉。
+  正式服 `/mgc join` 找不到 `turtlesoup_game` 时，先看插件是否从 `plugins/` 根目录加载（不是
+  `plugins/TurtleSoup/` 数据目录）、是否只有一份 TurtleSoup jar、以及启动日志是否出现注册行。
+- 本轮 `mvn clean test` 40 项通过；不做冒烟，部署后检查启动日志的版本号、注册行与 `Done (`。
+
 ## Paper 26.2 实机快速验收
 
 环境：一次性副本 `build/paper-live`，Paper 26.2（本机缓存的 build 133；POM／API 为

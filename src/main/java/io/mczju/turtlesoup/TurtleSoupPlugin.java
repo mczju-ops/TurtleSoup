@@ -87,7 +87,7 @@ public final class TurtleSoupPlugin extends JavaPlugin {
             MCZJUGameCore.getGameManager().registerGame(TurtleSoupGame.class, TurtleSoupRoom.class);
             gameRegistered = true;
             getLogger().info("已向 MCZJUGameCore 注册单一游戏类型 " + TurtleSoupGame.ID
-                    + "；房间配置仅 timeLimitMinutes（默认 10，允许 5–20）。");
+                    + "；房间配置：timeLimitMinutes（默认 10，允许 5–20）、waitLocation、returnLocation。");
         } catch (RuntimeException ex) {
             getLogger().severe("MGC 游戏注册失败: " + ex.getMessage());
             gameRegistered = false;

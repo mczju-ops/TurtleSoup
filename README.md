@@ -4,6 +4,9 @@
 [MCZJUGameCore 1.7.0](https://github.com/mczju-ops/MCZJUGameCore)（MGC）为底座，用
 MCZJUItemCreator 1.1.0 生成局内快捷物品与菜单图标。
 
+当前版本 **1.0**；MGC 游戏菜单显示名称为金色「海龟汤」，作者 `_YamatoMaya_`，简介
+「多人猜物品小游戏」。
+
 ## 游戏玩法
 
 - **人数与模式**：只有一个统一模式，1–20 个席位，不按回合、不限制提问次数。
@@ -84,7 +87,7 @@ mvn test
 mvn -DskipTests package
 ```
 
-产物：`target/TurtleSoup-0.1.0-SNAPSHOT.jar`。启动时依次校验 Minecraft 26.2、知识快照
+产物：`target/TurtleSoup-1.0.jar`。启动时依次校验 Minecraft 26.2、知识快照
 SHA-256、ItemCreator 服务与 7 个快捷物品模板、`turtlesoup:action` 5 秒 `useCooldown` 组件，
 并批量生成题树／记录用的 303 个钟基底菜单图标；任一门禁失败只跳过游戏注册并报错，不用未保护
 的 Material 自拼快捷物品兜底。
@@ -135,9 +138,10 @@ turtlesoup_game <房间名>` 编辑：
 powershell -ExecutionPolicy Bypass -File tools/deploy.ps1
 ```
 
-脚本会：确认 25565 未监听（运行中需先优雅停服，不能热替换已加载的 jar）→ 备份旧 jar 到
-`E:\MCpaper\_jar-backup\TurtleSoup-0.1.0-SNAPSHOT-<时间戳>.jar` → 复制并校验
-`E:\MCpaper\plugins\TurtleSoup-0.1.0-SNAPSHOT.jar` → 用 `E:\MCpaper\_jdk25\bin\java.exe`
+脚本会：确认 25565 未监听（运行中需先优雅停服，不能热替换已加载的 jar）→ 把 `plugins/`
+根目录旧版 TurtleSoup jar 移到 `E:\MCpaper\_jar-backup\TurtleSoup-<旧版本>-<时间戳>.jar`
+（避免同名的两个插件 jar 同时存在）→ 复制并校验 `E:\MCpaper\plugins\TurtleSoup-1.0.jar` →
+用 `E:\MCpaper\_jdk25\bin\java.exe`
 启动主服并等 `logs/latest.log` 出现 `Done (`。部署后确认启动日志有当前快照 sha256
 （`2b46a9c8…`）、`已生成 303/303 个 ItemCreator 菜单图标模板`，且无 TurtleSoup 异常。
 `build/paper-live` 只是本仓库的临时测试副本，与主服无关。

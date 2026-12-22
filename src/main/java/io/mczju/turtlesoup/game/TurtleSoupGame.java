@@ -104,8 +104,8 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
         return GameMeta.builder()
                 .displayName("<gold>海龟汤</gold>")
                 .icon(Material.CAULDRON)
-                .author("<gray>MCZJU</gray>")
-                .description(List.of("<gray>1–20 人自由抢答，用问题找出谜底物品。", "<gray>全局限时，最先猜中者获胜。"))
+                .author("_YamatoMaya_")
+                .description(List.of("多人猜物品小游戏"))
                 .build();
     }
 
