@@ -265,6 +265,30 @@ Paper 26.2 副本与 MCC 20260929-519；新 jar 需同时覆盖 `build/paper-liv
   `.json` SHA-256 `778f686fd7f73a54c1833ceff536e266bc16c24c921589078d4707b4297eee6d`。
 - 说明：可再生的完整审计仍未完成，此轮只修复已报告项。
 
+### 第十三轮（2026-12-22，完整可再生审计）
+
+- 用 `tools/knowledge/renewable-audit.json` 替代「默认 true + 排除名单」。审计方法：将
+  1434 个快照物品全部匹配到 Minecraft Wiki 的物品/方块页面（1434/1434 有匹配页，0 未决），
+  读取 infobox `renewable` 字段并用 `List of renewable resources` 逐组核对；多形态页面用
+  官方配方/战利品/机制逐项解释。生成器新增 `--renewable-audit`，要求候选集合与审计 keys
+  完全相等、值全为布尔，否则失败；`is_renewable` 直接取值，不再兜底。
+- 结果：1250 true / 184 false；与第十二轮比 131 项变化：128 true→false（例如全部 19 个
+  锻造模板、全部陶片、旗帜图案 Flow/Guster/Mojang、多数结构发现音乐唱片、镀金黑石、
+  海洋之心、潮涌核心、龙首、附魔金苹果、刷怪笼/试炼刷怪笼/宝库、各种深板岩/凝灰岩/方解石、
+  矿物矿石与粗矿、下界岩、下界菌岩、基岩相关旧误判等），3 false→true（bedrock、nether_star、
+  sniffer_egg）。其余字段不变（除 provenance 的 renewable 描述与哈希）。
+- 判定约定：Java Edition；`No (except via vault/ominous vault)` 的 129 人宝库特例不算
+  正常可再生，按 false；wiki 的 renewable-only-in-block-form（如 bedrock 的出口传送门基岩
+  再生、farmland 重新耕地、普通虫蚀方块等）按 wiki 的 renewable 定义 true；多形态通用物品
+  取普通/基础变体（decorated_pot 砖版、enchanted_book 普通附魔、firework 无拖尾、item_frame、
+  glow_item_frame、pufferfish/tropical_fish、potion/splash/lingering/tipped_arrow 普通效果、
+  sculk_shrieker 惰性不召唤形态）为 true；`infested_deepslate` false、其余 6 个普通虫蚀
+  方块 true；桶类/装瓶类等用通用可再生判断。
+- 新快照 contentHash `cb48814d8e6e45a77e439ed0601f4f349692fb6791bc55ef4be1f7c635491587`，
+  `.json` SHA-256 `c17ea3bedfb296e14fe0ad030735c9e20bbdc92b6c700fe1597715e65b4886e1`。
+- `KnowledgeSnapshotTest` 断言 1250/184、关键正反例、全部锻造模板与陶片 false；`mvn test`
+  41 项通过。无玩法冒烟。
+
 ## Paper 26.2 实机快速验收
 
 环境：一次性副本 `build/paper-live`，Paper 26.2（本机缓存的 build 133；POM／API 为

@@ -918,6 +918,7 @@ def main():
     ap.add_argument("--runtime-json", default="build/knowledge-input/vanilla-runtime.json")
     ap.add_argument("--zh-cn", default="build/knowledge-input/official/zh_cn.json")
     ap.add_argument("--en-us", default="build/knowledge-input/official/en_us.json")
+    ap.add_argument("--renewable-audit", default="tools/knowledge/renewable-audit.json")
     ap.add_argument("--meta-json", default="build/knowledge-input/official/26.2.json")
     ap.add_argument("--history-cache", default="build/knowledge-input/history")
     ap.add_argument("--out", default="src/main/resources/knowledge/minecraft-26.2.snapshot.json")
@@ -1405,28 +1406,23 @@ def main():
         "feature.gravity": lambda iid, bid: bid in falling if bid else None,
     }
     stackable = {i for i in candidates if components.get(i, {}).get("minecraft:max_stack_size", 64) > 1}
-    renewable_exclusions = {
-        "minecraft:ancient_debris", "minecraft:netherite_scrap", "minecraft:netherite_ingot",
-        "minecraft:netherite_block", "minecraft:diamond", "minecraft:diamond_block",
-        "minecraft:deepslate", "minecraft:cobbled_deepslate", "minecraft:echo_shard",
-        "minecraft:elytra", "minecraft:heavy_core", "minecraft:budding_amethyst",
-        "minecraft:reinforced_deepslate", "minecraft:bedrock", "minecraft:disc_fragment_5",
-        "minecraft:sniffer_egg", "minecraft:dragon_egg", "minecraft:nether_star",
-        # Stronghold-only portal block: neither craftable nor breakable/movable.
-        "minecraft:end_portal_frame",
-    }
-    nonrenewable_words = ("deepslate", "netherite", "ancient_debris", "dragon_egg", "elytra",
-                          "echo_shard", "heavy_core", "disc_fragment", "nether_star", "sniffer_egg")
+    # Complete per-item renewable audit (see tools/knowledge/renewable-audit.json).
+    # Every survival-visible item must be explicitly covered; there is no default.
+    audit_arg = Path(args.renewable_audit)
+    audit_path = audit_arg if audit_arg.is_absolute() else ROOT / audit_arg
+    audit_doc = read_json(audit_path)
+    renewable_audit = audit_doc.get("items")
+    if not isinstance(renewable_audit, dict):
+        raise SystemExit(f"可再生审计文件缺少 items 映射: {audit_path}")
+    missing_audit = sorted(set(candidates) - set(renewable_audit))
+    extra_audit = sorted(set(renewable_audit) - set(candidates))
+    if missing_audit or extra_audit:
+        raise SystemExit(f"可再生审计覆盖不一致：缺失 {len(missing_audit)}，多余 {len(extra_audit)}")
+    if any(type(v) is not bool for v in renewable_audit.values()):
+        raise SystemExit("可再生审计 items 的值必须全部是 JSON 布尔值")
+
     def is_renewable(iid):
-        if iid in renewable_exclusions:
-            return False
-        s = short(iid)
-        if any(w in s for w in nonrenewable_words):
-            return False
-        # Structure-only trophies and strictly generated treasure are not farmed by the
-        # standard renewable-resource definition. The audited negative list above is
-        # deliberately conservative; all other survival pool types answer yes.
-        return True
+        return renewable_audit[iid]
 
     def material_of(iid):
         s = short(iid)
@@ -2156,7 +2152,7 @@ def main():
                 "container": "audited 26.2 store-item block list (CONTAINER_BLOCKS)",
                 "powerable": "audited redstone-reactive block list (POWERABLE_BLOCKS)",
                 "gravity": "FallingBlock instanceof via VanillaProbe",
-                "renewable": "audited renewable-resource rule set (conservative; unresolved excluded by gate)",
+                "renewable": "tools/knowledge/renewable-audit.json: complete per-item audit (Minecraft Wiki infobox/list, Java 26.2, vault-only counted non-renewable)",
                 "locations": "worldgen JSON + structure NBT + spatial inclusion; manual Java-structure rule tables",
                 "version": "official release history (1.14+ mcmeta), legacy ledger fallback",
             },

@@ -90,6 +90,12 @@ shears/hand（精准采集原本就有）的「掉落本体」以及镀金黑石
 第十二轮把 `minecraft:end_portal_frame` 加入 `renewable_exclusions`（要塞专属、不可合成、
 不可破坏/移动，非可再生）；生成器仍是「默认 true + 排除名单」的兜底规则，完整可再生审计待续。
 
+第十三轮完成可再生全量审计：`tools/knowledge/renewable-audit.json` 覆盖全部 1434 个快照物品
+（1250 true / 184 false，0 未决），来源是 2026-12-22 的 Minecraft Wiki 物品/方块 infobox
+`renewable` 与可再生资源列表，按 Java 26.2 正常生存判断；vault-only（129 人）按 false，
+仅方块形态可再生按 wiki 计 true，多形态通用物品取普通/基础变体。生成器新增
+`--renewable-audit` 参数并强制完整、布尔覆盖；旧的硬编码 `renewable_exclusions` 已移除。
+
 ## 显式审核层
 
 所有无法直接从官方数据读取的判定都在生成器顶部以具名规则表冻结，并在生成时校验：

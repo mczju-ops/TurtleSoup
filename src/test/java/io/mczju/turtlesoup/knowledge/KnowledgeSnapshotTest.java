@@ -79,6 +79,32 @@ class KnowledgeSnapshotTest {
         assertEquals(Boolean.FALSE, snapshot.booleanFact("minecraft:ancient_debris", "feature.renewable"));
         assertEquals(Boolean.FALSE, snapshot.booleanFact("minecraft:end_portal_frame", "feature.renewable"));
         assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:cobblestone", "feature.renewable"));
+        // Complete per-item audit in tools/knowledge/renewable-audit.json.
+        int renewableTrue = 0;
+        for (String id : snapshot.itemIds()) {
+            if (Boolean.TRUE.equals(snapshot.booleanFact(id, "feature.renewable"))) renewableTrue++;
+        }
+        assertEquals(1250, renewableTrue);
+        assertEquals(184, snapshot.itemCount() - renewableTrue);
+        for (String id : List.of("minecraft:diamond", "minecraft:netherrack", "minecraft:gilded_blackstone",
+                "minecraft:heart_of_the_sea", "minecraft:conduit", "minecraft:dragon_head",
+                "minecraft:enchanted_golden_apple", "minecraft:spawner", "minecraft:trial_spawner",
+                "minecraft:vault", "minecraft:calcite", "minecraft:tuff", "minecraft:raw_iron",
+                "minecraft:coal_ore", "minecraft:player_head", "minecraft:wet_sponge")) {
+            assertEquals(Boolean.FALSE, snapshot.booleanFact(id, "feature.renewable"), id);
+        }
+        for (String id : List.of("minecraft:bedrock", "minecraft:nether_star", "minecraft:sniffer_egg",
+                "minecraft:gravel", "minecraft:cobweb", "minecraft:lodestone", "minecraft:sand")) {
+            assertEquals(Boolean.TRUE, snapshot.booleanFact(id, "feature.renewable"), id);
+        }
+        for (String id : snapshot.itemIds()) {
+            if (id.endsWith("_smithing_template")) {
+                assertEquals(Boolean.FALSE, snapshot.booleanFact(id, "feature.renewable"), id);
+            }
+            if (id.contains("_pottery_sherd")) {
+                assertEquals(Boolean.FALSE, snapshot.booleanFact(id, "feature.renewable"), id);
+            }
+        }
         assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:glass", "feature.transparent"));
         assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:redstone_lamp", "feature.powerable"));
         assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:sand", "feature.gravity"));

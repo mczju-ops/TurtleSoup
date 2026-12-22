@@ -143,7 +143,7 @@ powershell -ExecutionPolicy Bypass -File tools/deploy.ps1
 （避免同名的两个插件 jar 同时存在）→ 复制并校验 `E:\MCpaper\plugins\TurtleSoup-1.0.jar` →
 用 `E:\MCpaper\_jdk25\bin\java.exe`
 启动主服并等 `logs/latest.log` 出现 `Done (`。部署后确认启动日志有当前快照 sha256
-（`778f686f…`）、`已生成 303/303 个 ItemCreator 菜单图标模板`，且无 TurtleSoup 异常。
+（`c17ea3be…`）、`已生成 303/303 个 ItemCreator 菜单图标模板`，且无 TurtleSoup 异常。
 `build/paper-live` 只是本仓库的临时测试副本，与主服无关。
 
 ### 管理员操作备忘
@@ -194,6 +194,11 @@ powershell -ExecutionPolicy Bypass -File tools/deploy.ps1
 26.2 官方给同类物品共用一个名称：快照保留「锻造模板／旗帜图案／音乐唱片」这些可搜索的通用词，
 并追加官方变体名，例如「下界合金升级锻造模板」「镶铆盔甲纹饰锻造模板」「苦力怕盾徽旗帜图案」
 「音乐唱片（C418 - 13）」。每个入池物品的中英文显示名均唯一。
+
+「可再生」采用逐物品完整审计表 `tools/knowledge/renewable-audit.json`（1434/1434 覆盖，
+1250 可再生、184 不可再生；以 Minecraft Wiki 26.2 物品/方块页面的 renewable infobox 与
+可再生资源列表为准，按 Java 版、普通生存玩法判断；只靠 129 人宝库特例的物品算不可再生）。
+生成器对缺项、多项或非布尔值直接失败，不再有默认 true。
 
 - `knowledge/`：快照读取、覆盖门禁、确定性求值与题句渲染（含所有原版物品标签类别）。
 - `round/`：投票、抽题、席位、提交、截止点、原子结算、计数、记录与结果。
