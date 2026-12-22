@@ -1146,6 +1146,41 @@ def main():
     structure_natural_blocks = {}
     structure_templates_used = {}
     structure_loot_items = {}
+
+    def structure_block_item_drops(block_id):
+        """Items dropped by wall-mounted / potted block variants found in templates."""
+        s = short(block_id)
+        out = set()
+        if s == "dragon_wall_head":
+            out.add("minecraft:dragon_head")
+        elif s.endswith("_wall_banner"):
+            out.add("minecraft:" + s[:-len("_wall_banner")] + "_banner")
+        elif s.endswith("_wall_hanging_sign"):
+            out.add("minecraft:" + s[:-len("_wall_hanging_sign")] + "_hanging_sign")
+        elif s.endswith("_wall_sign"):
+            out.add("minecraft:" + s[:-len("_wall_sign")] + "_sign")
+        elif s == "wall_torch":
+            out.add("minecraft:torch")
+        elif s.endswith("_wall_torch"):
+            out.add("minecraft:" + s[:-len("_wall_torch")] + "_torch")
+        elif s.endswith("_wall_coral_fan"):
+            out.add("minecraft:" + s[:-len("_wall_coral_fan")] + "_coral_fan")
+        elif s.endswith("_wall_head"):
+            out.add("minecraft:" + s[:-len("_wall_head")] + "_head")
+        elif s.endswith("_wall_skull"):
+            out.add("minecraft:" + s[:-len("_wall_skull")] + "_skull")
+        elif s.startswith("potted_"):
+            out.add("minecraft:" + s[len("potted_"):])
+        elif s == "redstone_wire":
+            out.add("minecraft:redstone")
+        elif s == "water_cauldron":
+            out.add("minecraft:cauldron")
+        elif s in ("melon_stem", "pumpkin_stem"):
+            out.add("minecraft:" + s[:-len("_stem")] + "_seeds")
+        elif s == "wheat":
+            out.update({"minecraft:wheat", "minecraft:wheat_seeds"})
+        return {i for i in out if i in item_ids}
+
     for sid, sjson in structure_json.items():
         tids = template_closure(sid, sjson)
         structure_templates_used[sid] = sorted(tids)
@@ -1168,6 +1203,12 @@ def main():
                     loot |= loot_resolve(tid)
         for lt in explicit_loot:
             loot |= loot_resolve(lt)
+        # Structure templates usually contain a wall variant (dragon_wall_head,
+        # magenta_wall_banner, potted flower, ...) while the collectible item uses
+        # the standing name. Count what those blocks drop so the item is found in
+        # the structure/biome/dimension that contains the block.
+        for block in structure_natural_blocks[sid]:
+            loot |= structure_block_item_drops(block)
         structure_loot_items[sid] = loot
     # Direct generated rewards that vanilla adds from Java after placing a template.
     for sid, extras in {"minecraft:end_city": ["minecraft:elytra"]}.items():

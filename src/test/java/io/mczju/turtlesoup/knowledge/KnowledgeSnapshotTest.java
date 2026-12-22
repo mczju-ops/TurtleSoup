@@ -181,6 +181,17 @@ class KnowledgeSnapshotTest {
         assertEquals(Boolean.FALSE, snapshot.booleanFact("minecraft:budding_amethyst", "location.dimension.the_nether"));
         assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:chorus_plant", "location.biome.end_highlands"));
         assertEquals(Boolean.FALSE, snapshot.booleanFact("minecraft:chorus_plant", "location.dimension.overworld"));
+        // End city templates contain dragon_wall_head (and magenta_wall_banner), whose
+        // drops are dragon_head (and magenta_banner). Those block variants must be
+        // mapped before propagating contents to structure -> biome -> dimension.
+        assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:dragon_head", "location.structure.end_city"));
+        assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:dragon_head", "location.biome.end_highlands"));
+        assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:dragon_head", "location.biome.end_midlands"));
+        assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:dragon_head", "location.dimension.the_end"));
+        assertEquals(Boolean.FALSE, snapshot.booleanFact("minecraft:dragon_head", "location.dimension.overworld"));
+        assertEquals(Boolean.FALSE, snapshot.booleanFact("minecraft:dragon_head", "location.dimension.the_nether"));
+        assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:magenta_banner", "location.structure.end_city"));
+        assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:white_banner", "location.structure.pillager_outpost"));
         JsonArray trialLoot = snapshot.locations().getAsJsonObject("structure")
                 .getAsJsonObject("minecraft:trial_chambers").getAsJsonArray("lootItems");
         assertTrue(trialLoot.toString().contains("minecraft:honeycomb"));

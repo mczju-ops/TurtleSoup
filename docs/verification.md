@@ -310,6 +310,24 @@ Paper 26.2 副本与 MCC 20260929-519；新 jar 需同时覆盖 `build/paper-liv
 - 测试新增 mace/heavy_core/breeze_rod/crafter 等 1.21 与真 1.20 对照、1.20/1.21 计数；
   `mvn test` 41 项通过。无玩法冒烟。
 
+### 第十五轮（2026-12-22，结构变体方块的掉落物传播到地点）
+
+- 用户问为什么龙首不能在末地找到。维度地点已含该维度所有结构的自然方块和容器内容；根因是
+  End City 模板里放的是 `minecraft:dragon_wall_head`（以及 `magenta_wall_banner`），而物品
+  的方块形态是 `dragon_head`（banner 是 `magenta_banner`），旧逻辑只比较 `block_of(item)`，
+  没把墙挂变体方块映射到它们破坏后掉落的物品。
+- 新增 `structure_block_item_drops`：`dragon_wall_head → dragon_head`；墙旗→对应旗帜；墙牌/
+  墙挂式告示牌→告示牌；墙火把/红石墙火把；墙珊瑚扇；墙头/墙骷髅；盆栽→对应植物；红石线→
+  红石；含水炼药锅→炼药锅；南瓜/西瓜茎→种子；小麦→小麦+种子。映射结果纳入结构的
+  `lootItems`，自然传播到 biome 与 dimension。
+- 结果 22 个物品的地点布尔有修正（只增不减）：`dragon_head` 的 end_city、end_highlands、
+  end_midlands、the_end 均为 true（overworld/the_nether 仍 false）；`magenta_banner` 同；
+  并补回白色旗帜/白墙旗、盆栽花卉、告示牌、墙火把、炼药锅、种子、红石等所在结构/群系/维度。
+- 新快照 contentHash `4179ede74831d7a2b744fc8ee1b02a4d321a6875d4e7942c1a00bcf6ce578bf5`，
+  SHA-256 `3d8bd34730264a6d13a4898bc72070ea2ac48b4c551e4439028336ccd29c50b3`。
+- `KnowledgeSnapshotTest.locationsAreDerivedFromWorldgenAndDirectRewards` 新增龙首
+  end_city/群系/维度及旗帜断言；`mvn test` 41 项通过。无玩法冒烟。
+
 ## Paper 26.2 实机快速验收
 
 环境：一次性副本 `build/paper-live`，Paper 26.2（本机缓存的 build 133；POM／API 为

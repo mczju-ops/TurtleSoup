@@ -102,6 +102,11 @@ breeze_rod/copper bulb/trial spawner 等 70 项）之前被 mcdex 的首次出�
 保留真正 1.20 新增的 29 项（如 armadillo/sniffer/wolf armor、1.20 陶片与纹饰）。
 生成器新增 `--first-version-audit` 并校验覆盖假设。
 
+第十五轮地点修正：End City 模板里的 `dragon_wall_head`（墙上的龙首）破坏掉落
+`dragon_head`，旧逻辑只看 `dragon_head` 方块本身。新增结构变体方块掉落映射（墙头/墙旗/
+墙牌/墙火把/盆栽/红石线/含水炼药锅/瓜茎/小麦等），并把掉落物并入结构可找到物品后传播到
+biome/dimension；龙首与品红色旗帜现在在末地、末地高地/中部及 End City 均为是。
+
 ## 显式审核层
 
 所有无法直接从官方数据读取的判定都在生成器顶部以具名规则表冻结，并在生成时校验：
