@@ -193,6 +193,19 @@ Paper 26.2 副本与 MCC 20260929-519；新 jar 需同时覆盖 `build/paper-liv
   情况；优先怀疑远端 MGC ≠ 1.7.0 或 ItemCreator ≠ 1.1.0（本地测试服为 1.7.0 / 1.1.0）。
 - 本轮 `mvn clean test` 40 项通过；无新增玩法冒烟。
 
+### 第八轮（2026-12-22，无日志环境的启动状态文件）
+
+- 远端只有插件列表可看，无法取 `latest.log`；MGC=1.7.0、ItemCreator=1.1.0 已确认；新 jar
+  只创建空 `plugins/TurtleSoup/`。旧 onEnable 只 `mkdirs` 不写文件，所以空目录本身不能说明
+  卡在哪一步。
+- 新增 `startup-status.txt` 检查点（STARTED + 环境版本、DATA_FOLDER_READY、SNAPSHOT_OK、
+  QUICK_ITEMS_OK、PLAYER_DATA_OK、COMMANDS_READY、REGISTERING、SUCCESS/FAILED+堆栈），
+  外层捕获整个 onEnable 的 Throwable 并持久化堆栈；新增 `/turtlesoup admin doctor`
+  （别名 diag/diagnose）输出相同状态。README 排查清单同步。
+- 提醒：rulebook.json／settings.json／aliases.json 只在规则上传、开／关冷却、别名操作时创建；
+  新 jar 启动后若目录仍完全为空，说明这份新 jar 没有被加载。
+- `mvn test` 40 项通过；本地测试服部署后按计划重启检查（无玩法冒烟）。
+
 ## Paper 26.2 实机快速验收
 
 环境：一次性副本 `build/paper-live`，Paper 26.2（本机缓存的 build 133；POM／API 为

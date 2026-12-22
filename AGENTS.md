@@ -24,6 +24,8 @@ TurtleSoup 是一个以 Minecraft 物品为谜底、1–20 人自由抢答的 Pa
 
 **2026-12-22 第七轮（远端 `/mgc join` 找不到游戏的诊断加固）：** 用户澄清 `E:\MCpaper` 是本机测试服、正式服在远端；远端 `/turtlesoup` 可补全但 `/mgc join` 与 `/mgc` 菜单都没有海龟汤，且 `plugins/TurtleSoup` 数据目录未创建。Paper 不会自动创建插件数据目录，所以缺目录本身不能证明未启用；已改为在 `onEnable` 最开头创建数据目录，作为明确的启用标记。新增启动环境检查日志（Minecraft、Paper、MGC、ItemCreator、TurtleSoup 版本）、前置门禁通过日志、注册后 `getRegisteredGameIds().contains("turtlesoup_game")` 校验；`registerGame` 改为捕获 `Throwable` 并打印完整堆栈，能暴露 `NoSuchMethodError`/`NoClassDefFoundError` 等版本不兼容。README 加远端排查清单。根因需远端 `latest.log` 的 `TurtleSoup` 行确认，优先怀疑远端 MGC/ItemCreator 版本与 1.7.0/1.1.0 不一致或存在旧/多个 TurtleSoup jar。
 
+**2026-12-22 第八轮（无日志环境的可见诊断）：** 远端只能看插件列表（无 `latest.log`），MGC=1.7.0、ItemCreator=1.1.0，新 jar 只创建了空 `plugins/TurtleSoup/`。旧代码 onEnable 只 mkdir 不写文件，所以空目录只能证明执行过开头，不能定位失败点。现每次启动依次把检查点写入 `plugins/TurtleSoup/startup-status.txt`（STARTED/环境版本 → DATA_FOLDER_READY → SNAPSHOT_OK → QUICK_ITEMS_OK → PLAYER_DATA_OK → COMMANDS_READY → REGISTERING → SUCCESS 或 FAILED+完整堆栈），整段 onEnable 外层捕获 Throwable 并写堆栈；管理员可在游戏内 `/turtlesoup admin doctor` 输出同样状态与 gameRegistered/Minecraft/MGC 版本。提醒：规则书/settings/aliases 文件只在对应操作时创建，空目录属正常；新构建启动后若仍没有文件，说明新 jar 没被实际加载。
+
 阶段门禁：
 
 1. 用户已认可方向、给出多轮补充，并已明确批准策划案 v0.3。

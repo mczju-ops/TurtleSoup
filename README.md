@@ -161,11 +161,17 @@ powershell -ExecutionPolicy Bypass -File tools/deploy.ps1
 **游戏注册表**里的条目。进服后执行 `/mgc join` 看不到 `turtlesoup_game` 时，请在服务器
 `logs/latest.log` 搜 `TurtleSoup`，按日志判断：
 
+0. 新版会在 `plugins/TurtleSoup/startup-status.txt` 写入逐步启动状态；无法看控制台时，
+   直接把这个文件发出来，或由管理员在游戏内执行 `/turtlesoup admin doctor` 查看同样内容。
+   数据目录里没有规则书／设置／别名文件是正常的（它们只在对应操作时创建）；新版的
+   `startup-status.txt` 是唯一会在启动时写入的诊断文件。
 1. 启动时应看到 `启动环境检查：Minecraft=26.2，Paper=...，MCZJUGameCore=1.7.0，
    MCZJUItemCreator=1.1.0，TurtleSoup=1.0`。若版本不符，先更新到对应版本。
 2. 依次应看到「已载入 26.2 知识快照」「前置门禁已通过」「已向 MCZJUGameCore 注册单一游戏
    类型 turtlesoup_game；注册表校验=true」。
-3. 若出现 `知识快照门禁失败`、`快捷物品门禁失败`、`MGC 玩家数据注册失败`、
+3. 状态文件最后停在 `DATA_FOLDER_READY`、`SNAPSHOT_OK`、`QUICK_ITEMS_OK`、
+   `PLAYER_DATA_OK`、`COMMANDS_READY`、`REGISTERING` 或 `SUCCESS`，即可判断卡在哪一步。
+   若出现 `知识快照门禁失败`、`快捷物品门禁失败`、`MGC 玩家数据注册失败`、
    `MGC 游戏注册失败`（现在会打印完整堆栈）或 Paper 的 `Error occurred while enabling
    TurtleSoup`，按对应报错处理；最典型的是正式服的 MGC 不是 1.7.0 / ItemCreator 不是 1.1.0。
 4. 插件只应从 `plugins/` **根目录**的 `TurtleSoup-1.0.jar` 加载；`plugins/TurtleSoup/` 是

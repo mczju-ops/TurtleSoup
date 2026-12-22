@@ -75,9 +75,27 @@ public final class TurtleSoupCommand implements CommandExecutor, TabCompleter {
         }
         if (args[1].equalsIgnoreCase("rule")) return adminRule(sender, args);
         if (args[1].equalsIgnoreCase("alias")) return adminAlias(sender, args);
+        if (args[1].equalsIgnoreCase("doctor") || args[1].equalsIgnoreCase("diag")
+                || args[1].equalsIgnoreCase("diagnose")) return adminDoctor(sender);
         if (args[1].equalsIgnoreCase("guess-assist") || args[1].equalsIgnoreCase("action-cooldown")
                 || args[1].equalsIgnoreCase("cooldown")) return adminGuessAssist(sender, args);
         sender.sendMessage(Component.text("未知管理子命令。"));
+        return true;
+    }
+
+    private boolean adminDoctor(CommandSender sender) {
+        sender.sendMessage(Component.text("TurtleSoup 启动诊断（同内容见 startup-status.txt）："));
+        String status = plugin.startupStatus();
+        if (status == null || status.isBlank()) {
+            sender.sendMessage(Component.text("没有启动状态记录：onEnable 可能尚未执行，"
+                    + "或插件 jar 不是带诊断的新构建。"));
+        } else {
+            for (String line : status.split("\\R")) sender.sendMessage(Component.text(line));
+        }
+        var mgc = org.bukkit.Bukkit.getPluginManager().getPlugin("MCZJUGameCore");
+        sender.sendMessage(Component.text("gameRegistered=" + plugin.isGameRegistered()
+                + "，Minecraft=" + org.bukkit.Bukkit.getMinecraftVersion()
+                + "，MCZJUGameCore=" + (mgc == null ? "缺失" : mgc.getPluginMeta().getVersion())));
         return true;
     }
 
@@ -201,7 +219,7 @@ public final class TurtleSoupCommand implements CommandExecutor, TabCompleter {
             return filter(List.of("普通", "困难", "专家"), args[1]);
         }
         if (args.length == 2 && args[0].equalsIgnoreCase("admin") && sender.hasPermission("turtlesoup.admin")) {
-            return filter(List.of("rule", "alias", "action-cooldown", "guess-assist"), args[1]);
+            return filter(List.of("rule", "alias", "action-cooldown", "guess-assist", "doctor"), args[1]);
         }
         if (args.length == 3 && args[0].equalsIgnoreCase("admin") && sender.hasPermission("turtlesoup.admin")) {
             if (args[1].equalsIgnoreCase("rule")) return filter(List.of("upload", "status", "clear"), args[2]);
