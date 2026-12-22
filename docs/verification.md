@@ -206,6 +206,21 @@ Paper 26.2 副本与 MCC 20260929-519；新 jar 需同时覆盖 `build/paper-liv
   新 jar 启动后若目录仍完全为空，说明这份新 jar 没有被加载。
 - `mvn test` 40 项通过；本地测试服部署后按计划重启检查（无玩法冒烟）。
 
+### 第九轮（2026-12-22，远端 useCooldown 门禁根因与兼容）
+
+- 用户提供的远端 `startup-status.txt`：`FAILED: 快捷物品门禁失败 question 模板缺少
+  ItemCreator 的 useCooldown 冷却组件`。远端 MGC/IC 版本列表均为 1.7.0/1.1.0，但其 IC
+  jar 对 YAML `useCooldown` 的解析结果与本地构建不同；本地同版本能写入。
+- 修复：`QuickItemService.load` 解析后为 question/guess 检查 `hasUseCooldown()`；缺失时
+  使用 ItemCreator 返回的模板，仅通过 Paper `DataComponentTypes.USE_COOLDOWN` +
+  `UseCooldown.useCooldown(5f).cooldownGroup(turtlesoup:action)` 补齐组件并 warning。
+  `validateTemplates` 继续检验补齐后的 Material/PDC/useCooldown/itemModel 等；不自拼物品。
+- `/turtlesoup admin doctor` 在快捷物品门禁失败时不可用，是因为命令执行器在门禁之后才
+  setExecutor；这正是截图只返回 plugin.yml usage 的原因。启动状态文件不依赖命令执行器。
+- 同轮补充：若旧 ItemCreator 解析器也忽略 `leave` 的 `itemModel`，由 Paper 模板补上
+  `barrier` 组件并 warning；Material／PDC／数量等仍由 `validateTemplates` 校验。
+- `mvn test` 40 项通过；本地测试服部署后重启检查（无玩法冒烟）。
+
 ## Paper 26.2 实机快速验收
 
 环境：一次性副本 `build/paper-live`，Paper 26.2（本机缓存的 build 133；POM／API 为

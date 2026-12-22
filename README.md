@@ -178,6 +178,12 @@ powershell -ExecutionPolicy Bypass -File tools/deploy.ps1
    数据目录（首次成功启用时现在会自动创建，空目录正常）。不要同时保留多个 `TurtleSoup-*.jar`。
 5. 若日志完全没有 `[TurtleSoup]` 启动行，说明 jar 没被放入正式服实际运行的 `plugins/` 目录，
    或 jar 被覆盖后没有重启；`/turtlesoup` 的命令补全可能来自旧的残留 jar，需检查 `plugins/`。
+6. 已知兼容性问题：部分远端 ItemCreator 1.1.0 构建解析 YAML 后没有真正写入
+   `useCooldown` 组件，旧版会在启动门禁报「question 模板缺少 ItemCreator 的 useCooldown
+   冷却组件」。新版检测到这种情况时仍使用 ItemCreator 返回的模板，只用 Paper
+   `USE_COOLDOWN` DataComponent 补齐 `turtlesoup:action` / 5 秒组件（日志会有一条 warning），
+   之后游戏正常注册；若同一旧构建也忽略了 `leave` 模板的 `itemModel`，会补上 barrier 图标
+   组件。这两项都是对 ItemCreator 模板的补齐，不在启动阶段自拼 Material 物品。
 
 ## 知识库与源码
 

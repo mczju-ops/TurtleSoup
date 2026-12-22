@@ -4,6 +4,8 @@ import com.github.mczjuops.mczjugamecore.player.PlayerExt;
 import io.mczju.mczjuitemcreator.api.ItemCreatorApi;
 import io.mczju.turtlesoup.data.RuleBookStore;
 import io.mczju.turtlesoup.knowledge.KnowledgeSnapshot;
+import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.UseCooldown;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -84,6 +86,39 @@ public final class QuickItemService {
                     return failed(plugin, snapshot, key, "ItemCreator 没有返回模板 " + id);
                 }
                 templates.put(kind, stack.clone());
+            }
+            // Some deployed ItemCreator 1.1.0 builds parse the item but do not apply
+            // the YAML useCooldown section. Keep using its template; only fill in the
+            // missing vanilla data component on the two action items.
+            boolean filledMissingCooldown = false;
+            NamespacedKey cooldownKey = NamespacedKey.fromString(ACTION_COOLDOWN_GROUP);
+            for (String kind : List.of(QUESTION, GUESS)) {
+                ItemStack stack = templates.get(kind);
+                ItemMeta meta = stack == null ? null : stack.getItemMeta();
+                if (meta == null || meta.hasUseCooldown()) continue;
+                if (cooldownKey == null) return failed(plugin, snapshot, key, "无效的冷却组 " + ACTION_COOLDOWN_GROUP);
+                stack.setData(DataComponentTypes.USE_COOLDOWN,
+                        UseCooldown.useCooldown(ACTION_COOLDOWN_SECONDS)
+                                .cooldownGroup(cooldownKey).build());
+                filledMissingCooldown = true;
+            }
+            if (filledMissingCooldown) {
+                plugin.getLogger().warning("当前 ItemCreator 没有为模板应用 useCooldown；"
+                        + "TurtleSoup 已用 Paper DataComponent 补上等价的共享 5 秒冷却（"
+                        + ACTION_COOLDOWN_GROUP + "）。");
+            }
+            // Likewise keep the intended clock/barrier icon if an older parser ignores
+            // the itemModel field. This is only the display component on its template.
+            ItemStack leaveStack = templates.get(LEAVE);
+            ItemMeta leaveMeta = leaveStack == null ? null : leaveStack.getItemMeta();
+            if (leaveStack != null && leaveMeta != null && !leaveMeta.hasItemModel()) {
+                NamespacedKey barrier = NamespacedKey.fromString("barrier");
+                if (barrier != null) {
+                    leaveMeta.setItemModel(barrier);
+                    leaveStack.setItemMeta(leaveMeta);
+                    plugin.getLogger().warning("当前 ItemCreator 没有为 leave 模板应用 itemModel；"
+                            + "TurtleSoup 已补上 barrier 图标组件。");
+                }
             }
             String problem = validateTemplates(templates, key);
             if (problem != null) return failed(plugin, snapshot, key, problem);

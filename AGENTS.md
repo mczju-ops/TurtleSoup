@@ -26,6 +26,10 @@ TurtleSoup 是一个以 Minecraft 物品为谜底、1–20 人自由抢答的 Pa
 
 **2026-12-22 第八轮（无日志环境的可见诊断）：** 远端只能看插件列表（无 `latest.log`），MGC=1.7.0、ItemCreator=1.1.0，新 jar 只创建了空 `plugins/TurtleSoup/`。旧代码 onEnable 只 mkdir 不写文件，所以空目录只能证明执行过开头，不能定位失败点。现每次启动依次把检查点写入 `plugins/TurtleSoup/startup-status.txt`（STARTED/环境版本 → DATA_FOLDER_READY → SNAPSHOT_OK → QUICK_ITEMS_OK → PLAYER_DATA_OK → COMMANDS_READY → REGISTERING → SUCCESS 或 FAILED+完整堆栈），整段 onEnable 外层捕获 Throwable 并写堆栈；管理员可在游戏内 `/turtlesoup admin doctor` 输出同样状态与 gameRegistered/Minecraft/MGC 版本。提醒：规则书/settings/aliases 文件只在对应操作时创建，空目录属正常；新构建启动后若仍没有文件，说明新 jar 没被实际加载。
 
+**2026-12-22 第九轮（远端启动门禁真实原因 + 兼容修复）：** 用户提供 `startup-status.txt`：`FAILED: 快捷物品门禁失败 question 模板缺少 ItemCreator 的 useCooldown 冷却组件`；因门禁在设置命令执行器之前返回，`/turtlesoup admin doctor` 当时只触发 plugin.yml usage，属预期顺序问题。远端 MGC=1.7.0、IC=1.1.0（列表版本）但该 IC 构建的 `parseYamlToItems` 没把 YAML 的 useCooldown 写入返回的 ItemStack（本地同版本 12/3 构建能写入）。修复：`QuickItemService.load` 在模板解析后，若 question/guess 缺 useCooldown，仍使用 ItemCreator 返回的模板，只用 Paper `USE_COOLDOWN` DataComponent 补上共享 `turtlesoup:action` / 5 秒，并记 warning；`validateTemplates` 仍校验补齐后的组件（不再启动自拼 Material）。这使远端可以越过门禁继续注册；后续若还有模板字段差异会由状态文件与日志继续显示。
+
+**同轮补充：** 对旧解析器可能同样忽略的 `leave` 模板 `itemModel`，若 Missing 则对 ItemCreator 返回的时钟模板补 `barrier` itemModel 组件并 warning；其余验证不变。
+
 阶段门禁：
 
 1. 用户已认可方向、给出多轮补充，并已明确批准策划案 v0.3。
