@@ -22,6 +22,8 @@ TurtleSoup 是一个以 Minecraft 物品为谜底、1–20 人自由抢答的 Pa
 
 **2026-12-22 第六轮调整（版本与元数据）：** 项目版本与 `plugin.yml` 版本均由 `0.1.0-SNAPSHOT` 升为 **`1.0`**（产物 `TurtleSoup-1.0.jar`）；MGC 游戏元数据作者改为 `_YamatoMaya_`，显示名称保持金色 `<gold>海龟汤</gold>`，简介改为「多人猜物品小游戏」；`tools/deploy.ps1` 改为部署 `TurtleSoup-1.0.jar`，并在部署前把 `plugins/` 根目录所有旧版 TurtleSoup jar 移入 `_jar-backup`，避免同时存在多个同名插件 jar。`target/TurtleSoup-1.0.0.jar` 是 10:24 旧快照 jar 的人工改名副本（内部 `plugin.yml` 仍是 `0.1.0-SNAPSHOT`，哈希与当时正式服 jar 相同），不代表 1.0 构建。
 
+**2026-12-22 第七轮（远端 `/mgc join` 找不到游戏的诊断加固）：** 用户澄清 `E:\MCpaper` 是本机测试服、正式服在远端；远端 `/turtlesoup` 可补全但 `/mgc join` 与 `/mgc` 菜单都没有海龟汤，且 `plugins/TurtleSoup` 数据目录未创建。Paper 不会自动创建插件数据目录，所以缺目录本身不能证明未启用；已改为在 `onEnable` 最开头创建数据目录，作为明确的启用标记。新增启动环境检查日志（Minecraft、Paper、MGC、ItemCreator、TurtleSoup 版本）、前置门禁通过日志、注册后 `getRegisteredGameIds().contains("turtlesoup_game")` 校验；`registerGame` 改为捕获 `Throwable` 并打印完整堆栈，能暴露 `NoSuchMethodError`/`NoClassDefFoundError` 等版本不兼容。README 加远端排查清单。根因需远端 `latest.log` 的 `TurtleSoup` 行确认，优先怀疑远端 MGC/ItemCreator 版本与 1.7.0/1.1.0 不一致或存在旧/多个 TurtleSoup jar。
+
 阶段门禁：
 
 1. 用户已认可方向、给出多轮补充，并已明确批准策划案 v0.3。

@@ -178,6 +178,21 @@ Paper 26.2 副本与 MCC 20260929-519；新 jar 需同时覆盖 `build/paper-liv
   `plugins/TurtleSoup/` 数据目录）、是否只有一份 TurtleSoup jar、以及启动日志是否出现注册行。
 - 本轮 `mvn clean test` 40 项通过；不做冒烟，部署后检查启动日志的版本号、注册行与 `Done (`。
 
+### 第七轮（2026-12-22，远端识别诊断）
+
+- 远端正式服现象：`/turtlesoup` 可自动补全，但 `/mgc join` 与 `/mgc` 菜单找不到海龟汤，
+  `plugins/TurtleSoup/` 数据目录未创建。`/turtlesoup` 来自 `plugin.yml` 命令声明，不能证明
+  `registerGame` 成功；Paper 不自动创建插件数据目录（只有 `saveDefaultConfig`/`mkdirs` 才会），
+  所以缺数据目录本身也不等于未启用。游戏只会在 `onEnable` 的 `registerGame` 成功并进入
+  MGC `getRegisteredGameIds()` 后出现在 `/mgc join` 补全与菜单。
+- 加固：`onEnable` 一开始 `mkdirs` 数据目录；启动日志加入 Minecraft/Paper/MGC/ItemCreator/
+  TurtleSoup 版本行；注册前打印「前置门禁已通过」；注册后校验 `getRegisteredGameIds()`；
+  `registerGame` 捕获 `Throwable` 并输出完整堆栈（旧代码只捕获 RuntimeException 且只打消息，
+  版本不兼容的 `NoSuchMethodError`/`NoClassDefFoundError` 会漏出）。README 增加排查步骤。
+- 根因尚未确认：需远端 `logs/latest.log` 的 `TurtleSoup` 启动行与 `plugins` 实际版本/多份 jar
+  情况；优先怀疑远端 MGC ≠ 1.7.0 或 ItemCreator ≠ 1.1.0（本地测试服为 1.7.0 / 1.1.0）。
+- 本轮 `mvn clean test` 40 项通过；无新增玩法冒烟。
+
 ## Paper 26.2 实机快速验收
 
 环境：一次性副本 `build/paper-live`，Paper 26.2（本机缓存的 build 133；POM／API 为

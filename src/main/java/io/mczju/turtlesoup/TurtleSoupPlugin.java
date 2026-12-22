@@ -21,6 +21,7 @@ import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.List;
+import java.util.logging.Level;
 
 /**
  * TurtleSoup Paper plugin entrypoint and hard startup gate.
@@ -38,6 +39,30 @@ public final class TurtleSoupPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         instance = this;
+        String mgcVersion = pluginVersion("MCZJUGameCore");
+        String itemCreatorVersion = pluginVersion("MCZJUItemCreator");
+        getLogger().info("启动环境检查：Minecraft=" + Bukkit.getMinecraftVersion()
+                + "，Paper=" + Bukkit.getVersion()
+                + "，MCZJUGameCore=" + mgcVersion
+                + "，MCZJUItemCreator=" + itemCreatorVersion
+                + "，TurtleSoup=" + getPluginMeta().getVersion());
+        if (mgcVersion != null && !"1.7.0".equals(mgcVersion)) {
+            getLogger().warning("TurtleSoup 1.0 针对 MCZJUGameCore 1.7.0 编译与验证；当前为 "
+                    + mgcVersion + "，若随后注册游戏失败请先更新 MGC。");
+        }
+        if (itemCreatorVersion != null && !"1.1.0".equals(itemCreatorVersion)) {
+            getLogger().warning("TurtleSoup 1.0 针对 MCZJUItemCreator 1.1.0 编译与验证；当前为 "
+                    + itemCreatorVersion + "。");
+        }
+        try {
+            // Paper does not create a plugin's data folder automatically. Create it at
+            // the very start of onEnable so its presence is also a clear enabled marker.
+            if (!getDataFolder().exists() && !getDataFolder().mkdirs()) {
+                getLogger().warning("无法创建插件数据目录: " + getDataFolder());
+            }
+        } catch (SecurityException ex) {
+            getLogger().warning("无法创建插件数据目录: " + getDataFolder() + " (" + ex.getMessage() + ")");
+        }
         if (!"26.2".equals(Bukkit.getMinecraftVersion())) {
             getLogger().severe("TurtleSoup 需要 Java 版 Minecraft 26.2；当前为 "
                     + Bukkit.getMinecraftVersion() + "，已禁用依赖知识库的游戏注册。");
@@ -83,14 +108,22 @@ public final class TurtleSoupPlugin extends JavaPlugin {
         } else {
             getLogger().severe("plugin.yml 缺少 turtlesoup 命令；管理命令不可用。");
         }
+        getLogger().info("前置门禁已通过，准备向 MCZJUGameCore 注册游戏类型 " + TurtleSoupGame.ID + "。");
         try {
             MCZJUGameCore.getGameManager().registerGame(TurtleSoupGame.class, TurtleSoupRoom.class);
             gameRegistered = true;
+            boolean listed = MCZJUGameCore.getGameManager().getRegisteredGameIds().contains(TurtleSoupGame.ID);
             getLogger().info("已向 MCZJUGameCore 注册单一游戏类型 " + TurtleSoupGame.ID
+                    + "；注册表校验=" + listed
                     + "；房间配置：timeLimitMinutes（默认 10，允许 5–20）、waitLocation、returnLocation。");
-        } catch (RuntimeException ex) {
-            getLogger().severe("MGC 游戏注册失败: " + ex.getMessage());
+            if (!listed) {
+                getLogger().severe("MGC 注册调用已返回，但 turtlesoup_game 不在已注册游戏列表中；"
+                        + "常见原因是同 ID 游戏已存在（重复插件 jar）或 MGC 版本不兼容。");
+            }
+        } catch (Throwable ex) {
             gameRegistered = false;
+            getLogger().log(Level.SEVERE, "MGC 游戏注册失败（MGC=" + mgcVersion
+                    + "，MCZJUItemCreator=" + itemCreatorVersion + "）: " + ex, ex);
         }
     }
 
@@ -146,4 +179,9 @@ public final class TurtleSoupPlugin extends JavaPlugin {
     public AliasStore aliases() { return aliases; }
     public GameSettingsStore gameSettings() { return gameSettings; }
     public boolean isGameRegistered() { return gameRegistered; }
+
+    private String pluginVersion(String pluginName) {
+        var plugin = Bukkit.getPluginManager().getPlugin(pluginName);
+        return plugin == null ? "缺失" : plugin.getPluginMeta().getVersion();
+    }
 }

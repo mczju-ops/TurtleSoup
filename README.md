@@ -155,6 +155,24 @@ powershell -ExecutionPolicy Bypass -File tools/deploy.ps1
 4. 局中重载规则书只影响后续新局；`/mgc leave` 与 8 号快捷物品离开会认输并离场。
 5. 关服／插件停用会中止进行中的对局并把在线玩家送回返回点；不会把旧对局恢复到重启后。
 
+### 排查 `/mgc join` 找不到 `turtlesoup_game`
+
+`/turtlesoup` 能补全只说明插件 jar 的命令被读取了；`/mgc join` 的补全与 `/mgc` 菜单只列出
+**游戏注册表**里的条目。进服后执行 `/mgc join` 看不到 `turtlesoup_game` 时，请在服务器
+`logs/latest.log` 搜 `TurtleSoup`，按日志判断：
+
+1. 启动时应看到 `启动环境检查：Minecraft=26.2，Paper=...，MCZJUGameCore=1.7.0，
+   MCZJUItemCreator=1.1.0，TurtleSoup=1.0`。若版本不符，先更新到对应版本。
+2. 依次应看到「已载入 26.2 知识快照」「前置门禁已通过」「已向 MCZJUGameCore 注册单一游戏
+   类型 turtlesoup_game；注册表校验=true」。
+3. 若出现 `知识快照门禁失败`、`快捷物品门禁失败`、`MGC 玩家数据注册失败`、
+   `MGC 游戏注册失败`（现在会打印完整堆栈）或 Paper 的 `Error occurred while enabling
+   TurtleSoup`，按对应报错处理；最典型的是正式服的 MGC 不是 1.7.0 / ItemCreator 不是 1.1.0。
+4. 插件只应从 `plugins/` **根目录**的 `TurtleSoup-1.0.jar` 加载；`plugins/TurtleSoup/` 是
+   数据目录（首次成功启用时现在会自动创建，空目录正常）。不要同时保留多个 `TurtleSoup-*.jar`。
+5. 若日志完全没有 `[TurtleSoup]` 启动行，说明 jar 没被放入正式服实际运行的 `plugins/` 目录，
+   或 jar 被覆盖后没有重启；`/turtlesoup` 的命令补全可能来自旧的残留 jar，需检查 `plugins/`。
+
 ## 知识库与源码
 
 知识快照位于 `src/main/resources/knowledge/`，生成与核验见
