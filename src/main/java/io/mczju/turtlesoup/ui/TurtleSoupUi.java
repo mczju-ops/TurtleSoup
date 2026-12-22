@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import io.mczju.turtlesoup.TurtleSoupPlugin;
 import io.mczju.turtlesoup.data.AliasStore;
 import io.mczju.turtlesoup.game.TurtleSoupGame;
+import io.mczju.turtlesoup.item.MenuIcons;
 import io.mczju.turtlesoup.round.Difficulty;
 import io.mczju.turtlesoup.round.RoundSession;
 import io.mczju.turtlesoup.search.ItemSearchService;
@@ -20,6 +21,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickCallback;
 import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryView;
@@ -53,6 +55,7 @@ import java.util.regex.PatternSyntaxException;
 public final class TurtleSoupUi {
     private final TurtleSoupPlugin plugin;
     private final AliasStore aliases;
+    private final MenuIcons icons;
     private final ExecutorService searchExecutor;
     private final Map<UUID, QuestionTreeMenu.Draft> treeDrafts = new HashMap<>();
     private final Map<UUID, Long> searchRequests = new ConcurrentHashMap<>();
@@ -61,6 +64,8 @@ public final class TurtleSoupUi {
     public TurtleSoupUi(TurtleSoupPlugin plugin, AliasStore aliases) {
         this.plugin = plugin;
         this.aliases = aliases;
+        this.icons = new MenuIcons(plugin.quickItems().api(), plugin.getLogger());
+        prewarmIcons();
         this.searchExecutor = Executors.newCachedThreadPool(r -> {
             Thread t = new Thread(r, "TurtleSoup-RegexSearch");
             t.setDaemon(true);
@@ -71,7 +76,35 @@ public final class TurtleSoupUi {
 
     public TurtleSoupPlugin plugin() { return plugin; }
     public AliasStore aliases() { return aliases; }
+    public MenuIcons icons() { return icons; }
     public Set<String> aliasesFor(String itemId) { return aliases.aliasesFor(itemId); }
+
+    /** The shared vanilla button click for opening/search menus and dialog buttons. */
+    public void playClick(Player player) {
+        if (player == null || !player.isOnline()) return;
+        player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 1.0F, 1.0F);
+    }
+
+    private void prewarmIcons() {
+        io.mczju.turtlesoup.knowledge.KnowledgeSnapshot snapshot = TurtleSoupPlugin.requireSnapshot();
+        java.util.Set<String> ids = new java.util.LinkedHashSet<>();
+        for (com.google.gson.JsonElement e : snapshot.leafCatalogValues()) {
+            com.google.gson.JsonObject leaf = e.getAsJsonObject();
+            if (leaf.has("icon")) ids.add(leaf.get("icon").getAsString());
+        }
+        collectNodeIcons(snapshot.treeRoot(), ids);
+        int ok = icons.prewarm(ids);
+        plugin.getLogger().info("已生成 " + ok + "/" + ids.size() + " 个 ItemCreator 菜单图标模板（钟基底）。");
+    }
+
+    private static void collectNodeIcons(com.google.gson.JsonObject node, Set<String> ids) {
+        if (node.has("icon")) ids.add(node.get("icon").getAsString());
+        if (node.has("children")) {
+            for (com.google.gson.JsonElement child : node.getAsJsonArray("children")) {
+                collectNodeIcons(child.getAsJsonObject(), ids);
+            }
+        }
+    }
 
     public void shutdown() {
         refreshTask.cancel();
@@ -86,6 +119,8 @@ public final class TurtleSoupUi {
         RoundSession round = game.round();
         if (game.getState() != com.github.mczjuops.mczjugamecore.game.GameState.RUNNING
                 || round == null || !round.isRunning() || !round.seat(player.getUniqueId()).map(s -> s.online()).orElse(false)) return;
+        if (blockedByCooldown(game, player)) return;
+        playClick(player);
         QuestionTreeMenu.Draft draft = treeDrafts.get(player.getUniqueId());
         if (draft == null || draft.roundId() != round.roundId()) {
             draft = new QuestionTreeMenu.Draft();
@@ -98,12 +133,26 @@ public final class TurtleSoupUi {
 
     public void openGuess(TurtleSoupGame game, Player player) {
         if (player == null || game == null || !player.isOnline() || game.round() == null || !game.round().isRunning()) return;
+        if (blockedByCooldown(game, player)) return;
+        playClick(player);
         ItemSearchMenu menu = new ItemSearchMenu(this, game, player, ItemSearchMenu.Mode.GUESS, null, null);
         player.openInventory(menu.getInventory());
     }
 
+    /** Both question and guess shortcuts are locked while the shared cooldown is active. */
+    private boolean blockedByCooldown(TurtleSoupGame game, Player player) {
+        long remaining = game.actionCooldownRemaining(player, System.currentTimeMillis());
+        if (remaining > 0) {
+            game.showActionBar(player, String.format("冷却中，还需 %.1f 秒", remaining / 1000.0), 1_500L);
+            return true;
+        }
+        if (!game.guessAssistEnabled()) game.clearActionItemCooldown(player);
+        return false;
+    }
+
     public void openRecord(TurtleSoupGame game, Player player, int page) {
         if (player == null || game == null || !player.isOnline() || game.round() == null || !game.round().isRunning()) return;
+        player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_WORK_LIBRARIAN, 1.0F, 1.0F);
         RecordMenu menu = new RecordMenu(this, game, player, page);
         player.openInventory(menu.getInventory());
     }
@@ -205,14 +254,14 @@ public final class TurtleSoupUi {
         if (player == null || !player.isOnline() || game == null) return;
         if (game.getState() != com.github.mczjuops.mczjugamecore.game.GameState.WAITING) return;
         List<DialogBody> body = List.of(DialogBody.plainMessage(Component.text(
-                "请选择本局难度（当前票数：普通 " + game.vote().count(Difficulty.NORMAL)
+                "请选择本局难度（当前选择：普通 " + game.vote().count(Difficulty.NORMAL)
                         + " / 困难 " + game.vote().count(Difficulty.HARD)
                         + " / 专家 " + game.vote().count(Difficulty.EXPERT)
-                        + "）。可以改票；全员已投后倒计时 5 秒。")));
+                        + "）。可以更改选择；全员选择后倒计时 5 秒自动开局。")));
         List<ActionButton> buttons = new ArrayList<>();
         for (Difficulty difficulty : Difficulty.values()) {
-            buttons.add(ActionButton.create(Component.text(difficulty.label() + " · " + game.vote().count(difficulty) + " 票"),
-                    Component.text("把这一票投给" + difficulty.label()), 120,
+            buttons.add(ActionButton.create(Component.text(difficulty.label() + " · " + game.vote().count(difficulty) + " 人选择"),
+                    Component.text("选择本局难度：" + difficulty.label()), 120,
                     action((response, voter) -> {
                         if (game.getState() != com.github.mczjuops.mczjugamecore.game.GameState.WAITING
                                 || !game.isCurrentRegisteredInstance()
@@ -220,8 +269,8 @@ public final class TurtleSoupUi {
                         game.castVote(voter, difficulty);
                     })));
         }
-        ActionButton close = ActionButton.create(Component.text("关闭"), Component.text("随时用 /turtlesoup vote 重开"), 80, noopAction());
-        showDialog(player, "海龟汤 · 难度投票", body, List.of(), DialogType.multiAction(buttons, close, 3));
+        ActionButton close = ActionButton.create(Component.text("关闭"), Component.text("随时用 /turtlesoup difficulty 重开"), 80, noopAction());
+        showDialog(player, "海龟汤 · 难度选择", body, List.of(), DialogType.multiAction(buttons, close, 3));
     }
 
     public void openOptionSearchDialog(QuestionTreeMenu menu) {
@@ -297,6 +346,14 @@ public final class TurtleSoupUi {
                 action((response, voter) -> {
                     if (!menu.stillValid() || menu.game().round() == null
                             || menu.game().round().roundId() != menu.roundId()) return;
+                    if (menu.game().guessAssistEnabled()) {
+                        long remaining = menu.game().actionCooldownRemaining(voter, System.currentTimeMillis());
+                        if (remaining > 0) {
+                            menu.game().showActionBar(voter, String.format("冷却中，还需 %.1f 秒",
+                                    remaining / 1000.0), 1_500L);
+                            return;
+                        }
+                    }
                     voter.closeInventory();
                     menu.game().submitGuess(voter, itemId);
                 }));
@@ -373,6 +430,7 @@ public final class TurtleSoupUi {
             if (!plugin.isEnabled()) return;
             Runnable task = () -> {
                 if (!player.isOnline() || !plugin.isEnabled()) return;
+                playClick(player);
                 callback.accept(response, player);
             };
             if (Bukkit.isPrimaryThread()) task.run();
@@ -388,7 +446,10 @@ public final class TurtleSoupUi {
             final String captured = text;
             if (!plugin.isEnabled()) return;
             Runnable task = () -> {
-                if (player.isOnline() && plugin.isEnabled()) callback.accept(player, captured);
+                if (player.isOnline() && plugin.isEnabled()) {
+                    playClick(player);
+                    callback.accept(player, captured);
+                }
             };
             if (Bukkit.isPrimaryThread()) task.run();
             else Bukkit.getScheduler().runTask(plugin, task);

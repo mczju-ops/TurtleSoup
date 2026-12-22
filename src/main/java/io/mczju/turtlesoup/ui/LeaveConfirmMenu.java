@@ -23,7 +23,7 @@ public final class LeaveConfirmMenu extends SoupMenu {
         if (!stillValid()) return;
         MenuItems.fill(inventory, Material.GRAY_STAINED_GLASS_PANE);
         inventory.setItem(11, MenuItems.named(Material.LIME_STAINED_GLASS_PANE, "取消",
-                List.of("回到对局；席位、计数与倒计时不变。")));
+                List.of("回到对局；席位、计数与截止时间不变。")));
         inventory.setItem(15, MenuItems.named(Material.RED_STAINED_GLASS_PANE, "确认离开（认输）",
                 List.of("立即记一负并永久移除本局席位。", "本局不能再加入；已有公开记录保留。")));
     }

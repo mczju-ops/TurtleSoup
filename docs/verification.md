@@ -33,19 +33,137 @@ mvn -B test
 mvn -B -DskipTests package
 ```
 
-结果（2026-12-22）：**33 tests, 0 failures, 0 errors, BUILD SUCCESS**；测试项：
+结果（2026-12-22 第三轮调整后，最终）：**40 tests, 0 failures, 0 errors, BUILD SUCCESS**；测试项：
 
-- `KnowledgeSnapshotTest`（11）：内置快照哈希／版本／难度池、生存池边界（基岩、紫水晶母岩
+- `KnowledgeSnapshotTest`（15）：内置快照哈希／版本／难度池、生存池边界（基岩、紫水晶母岩
   在内；调试棒、命令方块、屏障、生成蛋等在外）、特性部分语义与容器／燃料一致性、植物边界、
-  十六色与近似玻璃、地点（蜜脾—试炼密室回归）、反向配方标签与直接关系、工具采集、版本族
-  不泄漏未来版本。
-- `RoundSessionTest`（12）：无回合串行提交与唯一胜者、动态语境、截止点先结算与离线席、
+  十六色与近似玻璃、地点（蜜脾—试炼密室回归）、反向配方标签与直接关系、拆分后的加速／
+  掉落本体采集事实与按类合并的 6／8 项工具类、版本先于／在／晚于比较、全部题树节点与叶子
+  图标存在且可解析、版本族不泄漏未来版本、全部 224 个原版物品标签类别（含带 `/` 的
+  `enchantable/weapon`）、空手图标为 barrier 且文案无陶罐、「常用类别」分支名、
+  「能被玩家使用」不是仅放置（涂蜡铜格栅/泥土/木板/睡莲/蛙卵/告示牌为否，苹果/雪球/胸甲/
+  望远镜/斧/船/指南针为是）。
+- `RoundSessionTest`（15）：无回合串行提交与唯一胜者、动态语境、截止点先结算与离线席、
   全员离线保活、认输／清空中止、管理中止不造结果、名字快照、数值／原料／属性／采集题、
-  无效输入不计数、失败入场回滚、20 席满员时离线保留席仍占容量。
+  无效输入不计数、失败入场回滚、20 席满员时离线保留席仍占容量、重复可见问题拒绝且不计数／
+  不入历史（同一文本经两个不同羊毛类别叶子也算重复）、每席 5 秒冷却与关闭冷却的入参、
+  提问与猜测共享同一冷却（提问后立即猜测被拒，猜测后立即提问被拒）。
 - `DifficultyVoteTest`（4）、`TurtleSoupPlayerDataTest`（1）、`ItemSearchServiceTest`（3）、
   `QuestionTreeLayoutTest`（2）。
-- 知识生成器门禁：1434 个生存可遇见物品（注册表 1537 个物品），难度池均非空；190 个布尔
-  叶全量覆盖，`unresolved=0`；当前快照内容哈希见快照根与 `.sha256`。
+- 知识生成器门禁：1434 个生存可遇见物品（注册表 1537 个物品），难度池均非空；389 个布尔
+  谓词全量覆盖，`unresolved=0`；当前快照 523 个叶子（布尔 263、版本 72、采集 14 等），
+  248 个类别（常用 13、创造栏 11、原版标签 224），内容哈希
+  `e854ae1ff90a89aff18770c025f2680c173674fd342602d0b99cdc79375e3c44`，
+  文件 SHA-256 `2b46a9c88eb3a848ffbb0735d71944ed3e7f64432d6eb6fc23b32529170b8ee9`。
+
+第一轮实机调整（2026-12-22，见 `docs/design.md` 顶部）已同步到代码、快照生成器与上述测试：
+
+- 问答记录容器与快捷物品书只叫「问答记录」，记录条目只显示内容、最后一级叶图标与回答；
+  图标由 ItemCreator 生成（CLOCK + `itemModel`），问题条目取该叶图标，猜测条目取所猜物品图标。
+- 题树容器标题「提问」；全部唯一图标（叶子与分支）都有代表物品，启动时一次批量
+  `parseYamlToItems` 生成钟基底模板（第一轮 211/211；第二轮随全部标签加入为 303/303）；
+  矿石→金矿石、26.2→硫磺等均实际可见。
+- 原料搜索（「选择原料」）槽位 45 补「返回上一级」；点击回到来源题树当前层（保留草稿），
+  题树自身返回按钮随后可继续回到根，两步均不计提交。
+- 「工具采集」拆成「由什么工具加速挖掘」（剑／镐／铲／斧／锄／剪刀，6 项）与
+  「由什么工具采集」（再加精准采集工具、空手，8 项）。生成器依据 26.2 战利品表
+  与工具规则计算掉落本体：石头被镐加速但只有精准采集掉石头本体、锄加速树叶但掉落本体为否、
+  剪刀或精准采集为是、空手可获泥土等方块本体；旧的 38 个具体材质工具分支已移除。
+- 「难度选择」文案（自动 Dialog 实际抓到「难度选择」且不含「难度投票」）；命令保留
+  `/turtlesoup vote`，新增 `/turtlesoup difficulty`（及 `难度`）与 `admin action-cooldown on|off`
+  （别名 `guess-assist`）。
+- 版本题改为每个版本族下的「先于／在／晚于 X 被加入」三层；实测 26.2 节点图标为硫磺、
+  三个关系选项分别为回收指南针／硫磺／望远镜，提交「在 26.2 被加入」进入记录与回答。
+- 第一轮的“猜测独占冷却／不广播”已经被第二轮的共享冷却和始终广播取代，见下节；
+  重复问题与换大盏的结果保持。
+- 重复问题：同一路径再次提交「矿石」类别问题后，聊天中该问题仍只有 1 条（未再回答／未计数）；
+  客户端日志不记录 actionbar 文本，actionbar 的肉眼验收仍属真实客户端人工项。
+- 4 号「换大盏」后 5 号实际变 MilkBucket（音效调用已接入 `ENTITY_COW_MILK`，但 MCC 无音频
+  通道，未作听感验收）。
+
+实机证据：`build/live-round1.log`、`build/live-round1b.log`、`build/live-round1-evidence2/`、
+`build/live-round1-evidence3/`；服务端日志 `build/paper-live/stdout-round1.log`。实机用一次性
+Paper 26.2 副本与 MCC 20260929-519；新 jar 需同时覆盖 `build/paper-live/plugins/` 根下实际被加载的
+`TurtleSoup-0.1.0-SNAPSHOT.jar`（不是只看子目录中的同名副本）。
+
+### 第二轮实机调整（2026-12-22）
+
+实机日志：`build/live-round2.log`、`build/live-round2-evidence/`、`build/paper-live/stdout-round2.log`。
+
+- 启动：快照 sha `0a310b06…` 载入成功；ItemCreator 外部 YAML 成功解析 7 个快捷物品 + 303 个
+  菜单图标模板，TurtleSoup 报告 `已生成 303/303 个 ItemCreator 菜单图标模板`，无异常。
+- ItemCreator `useCooldown` 实际写入 0/1 号快捷物品（MCC 读取 NBT）：两者都是
+  `minecraft:use_cooldown = {Seconds: 5, HasCooldownGroup: true, CooldownGroup: "turtlesoup:action"}`；
+  启动门禁校验两端同组同秒。
+- 共享冷却：提交「矿石」问题后聊天仍出现 `#1 AliceTest：它属于「矿石」类别吗？ → 不是`，
+  题树随即关闭；立刻点 0 号道具不打开，等 5.2 秒后可正常打开。随后提交猜测「沉重核心」，
+  **自己与其他玩家**聊天栏都收到 `猜 沉重核心 → 不是`；猜测界面关闭；冷却中点击 0 号与
+  1 号道具均不打开。RCON `turtlesoup admin action-cooldown off` 后立刻点击 0 号可打开
+  （遮罩/限制清除），执行 `on` 恢复。
+- 类别树线上读取：「常用类别」「创造模式物品栏」「原版标签」三组；点进「原版标签」
+  第一页出现 28 个 Clock 选项（另有 1 个底栏 Clock 状态物），证实 224 个标签已接入分页。
+- `空手` 叶子已无陶罐文案、图标模型为 barrier（快照断言）；未单独实机点开该叶子。
+
+### 第三轮调整（2026-12-22，音效与「被使用」修复；用户要求不再冒烟）
+
+- 代码层新增音效（本轮按用户要求只编译/单元测试后部署，未启动 MCC 实机监听）：
+  - 提问/搜索菜单打开与按钮点击播 `minecraft:ui.button.click`（含 Dialog 确认/取消按钮）；
+    题树选项 Lore 已移除 `ID: ...`；打开问答记录播 `minecraft:entity.villager.work_librarian`。
+  - 回答「是」：`entity.arrow.hitplayer` + `entity.villager.yes`；回答「不是」：
+    `entity.villager.no` + 在 0、2 tick 各一次 `block.note_block.didgeridoo`；
+    「无法回答」未指定音效，暂不播放。
+  - 猜对：`entity.player.levelup`，20 tick 后 Title「获胜者：…／答案是 …」，吉他
+    `block.note_block.guitar` 按 B4 A4 #F4 #C5 B4 A4 #F4 E4 #C4 B3 A3 #F3 A3 B3 C4 #C4 E4 F4 #F4
+    演奏，间隔从 2 tick 起每两个音 +1 tick（2,2,3,3,4,4…）；
+    猜错：`block.note_block.trumpet` F4 E4 #D4 D4，间隔 10 tick（0/10/20/30 tick）。
+    音效/Title 只发当前局在线席位；延迟任务在局结束后不泄漏到其他局（胜利演出除外，演出捕获
+    结算时在线席位 UUID 并在 1 秒后仅对仍在线者显示）。
+  - 另对导航菜单的分页点击和离开确认等共用 Dialog 按钮也复用 `ui.button.click`。
+- 「能被玩家使用」修复：`VanillaProbe.itemUseOverrides` 原先的 `declaresMethod` 沿继承链走到
+  `Item`，命中所有物品默认的 `Item.use`/`Item.useOn`，并把 `BlockItem.useOn` 的普通放置变体
+  当作使用，导致 1434 个入池物全部 `action.use=true`（所以涂蜡铜格栅也显示“是”）。现在只统计
+  `Item`/`BlockItem` 以下的真实行为重写，且 BlockItem 的 placement-only 变体不算使用；再与
+  eat/drink/throw/wear 合并。重跑探针和生成器后 1434 个物品中 199 个为是：`waxed_copper_grate`、
+  `dirt`、`oak_planks`、`lily_pad`、`frogspawn`、`oak_sign` 为否，`apple`、`snowball`、
+  `diamond_chestplate`、`spyglass`、`iron_axe`、`oak_boat`、`compass`、`bucket`、`bow` 为是。
+  快照内容哈希 `e854ae1f…`、文件 SHA-256 `2b46a9c8…`。
+
+### 第四轮调整（2026-12-22，MGC 集成与开场流程；仍按用户要求不做冒烟）
+
+- 胜利演出音色改为 `minecraft:block.note_block.pling`；前 11 个音符间隔 2 tick，从第 12 个
+  音符起每两个音 +1 tick（3,3,4,4,5,5…）渐慢。节奏/曲谱映射由代码常量确定，未实机听验。
+- 语音：`TurtleSoupGame` 通过 `VoiceGroupUtil.createGroup("TurtleSoup-<room>-公共", onlineMembers)`
+  维护全房公共语音组；成员变化时先 `removeGroup` 旧组再建新组，`onGameInit`/cleanup/最后离场
+  都会移除；组创建抛 RuntimeException 时只告警不阻断游戏。`plugin.yml` 增加
+  `softdepend: [voicechat]`。主服当前 `plugins/` 没有 Simple Voice Chat，`VoiceGroupUtil` 为空
+  操作路径，因此真实语音连通/隔离未验证，需要安装 voicechat（及客户端 voice mod）后人工确认。
+- party：`TurtleSoupWaitStrategy.onPartyJoin` 保留；`onWaitingParty` 对整队每个成员做与单人
+  加入相同的记录位置、传送等待大厅、打开难度选择；`syncVoiceGroup` 使用 MGC 已加入的
+  `getPlayers()`（不重复加人数），超员仍由 MGC 的 `joinGame` 回滚整队。无真实 party 冒烟。
+- 房间出生/返回点：`TurtleSoupRoom` 新增 `waitLocation`、`returnLocation` Location 字段；
+  `TurtleSoupRoom.teleportWait` 解析 waitLocation→MGC 游戏大厅→主大厅，`teleportReturn` 解析
+  returnLocation→waitLocation→入局前位置→MGC 游戏大厅→主大厅，找不到可用坐标仅告警跳过。
+  加入/整队/中途/重连传送到等待点；正常结束/中止/取消/主动退出/等待离场按回退链返回。
+- 开局流程：删除 5 秒自动倒计时及任务字段；`onWaitingChanged` 只广播选择进度，全员已选时提示
+  `/mgc start`。`TurtleSoupWaitStrategy.tryStart()` 调用 `tryStartFromWait()`：校验全员已选与
+  规则书后锁定难度、抽谜底并调用 `MCZJUGameCore.getGameManager().startGame(this)`；未全员选择
+  只警告不开始。MGC 的 `/mgc start` 是唯一自动/手动开局入口（不再在投票回调中直接调用）。
+- 以上第四轮只做编译与 40 项单测（全部通过），按用户「部署就行不用冒烟」未做 Paper/MCC 实机
+  冒烟；语音、传送与 `/mgc start` 的真实运行待现场人工验证。
+
+### 第五轮修正（2026-12-22，开场顺序回正、README/gitignore/说明书）
+
+- 开场顺序改正：`/mgc start` 由 party 队长或最先加入房间的玩家发起；**发起后**才向全体参与者
+  打开难度选择，**全员选择后恢复 5 秒倒计时**，倒计时归零由 MGC `startGame` 正式开局。
+  加入房间时不再自动弹难度选择，只提示等待发起者；非发起者 `/mgc start` 被拒绝；发起者离开
+  时按最早加入剩余成员（若在 party 中取其队长）接任。`TurtleSoupStartCommandListener`
+  监听 `PlayerCommandPreprocessEvent` 捕获发起人；事件不可见时 fail-open 允许发起。
+- 新增/更新 `.gitignore`（构建、本机测试服、日志、IDE、Python 缓存、本地环境与临时文件）；
+- 重写 `README.md`：覆盖玩法规则、快捷物品、指令权限、开局流程、房间出生/返回点、语音/party、
+  规则书与别名、开关配置、构建与部署运维。
+- 主服 `plugins/TurtleSoup/rulebook.json` 更新为 6 页：第 2 页同步 `/mgc start`→选难度→5 秒
+  倒计时流程，第 5 页快捷栏速查，**最后一页只有「祝游玩快乐」**（BOM 保留）。
+- 本轮 `mvn test` 40 项通过；按用户要求不做冒烟，只部署并确认启动日志无异常。
 
 ## Paper 26.2 实机快速验收
 

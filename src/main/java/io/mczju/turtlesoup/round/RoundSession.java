@@ -6,6 +6,8 @@ import io.mczju.turtlesoup.knowledge.KnowledgeSnapshot;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -24,6 +26,7 @@ import java.util.UUID;
  */
 public final class RoundSession {
     public static final int MAX_SEATS = 20;
+    public static final long ACTION_COOLDOWN_MILLIS = 5_000L;
 
     private final long roundId;
     private final KnowledgeSnapshot snapshot;
@@ -36,6 +39,8 @@ public final class RoundSession {
     private final Map<UUID, Seat> seats = new LinkedHashMap<>();
     private final Set<UUID> leftPlayers = new LinkedHashSet<>();
     private final List<ActionEntry> history = new ArrayList<>();
+    private final Set<String> askedQuestions = new HashSet<>();
+    private final Map<UUID, Long> actionCooldownUntil = new HashMap<>();
     private long nextSequence = 1;
     private RoundState state = RoundState.RUNNING;
     private RoundSettlement settlement;
@@ -165,6 +170,7 @@ public final class RoundSession {
         PlayerResult loss = new PlayerResult(playerId, seat.name(), PlayerResult.Outcome.LOSS, context);
         seats.remove(playerId);
         leftPlayers.add(playerId);
+        actionCooldownUntil.remove(playerId);
         if (seats.isEmpty()) {
             state = RoundState.EMPTY;
             return new LeaveResult(LeaveResult.Status.APPLIED, loss, null, true);
@@ -189,6 +195,11 @@ public final class RoundSession {
 
     public Submission submitQuestion(UUID playerId, String name, JsonObject leaf, Integer number,
                                      String ingredientId, long nowMillis) {
+        return submitQuestion(playerId, name, leaf, number, ingredientId, nowMillis, ACTION_COOLDOWN_MILLIS);
+    }
+
+    public Submission submitQuestion(UUID playerId, String name, JsonObject leaf, Integer number,
+                                     String ingredientId, long nowMillis, long cooldownMillis) {
         Optional<RoundSettlement> timeout = expireIfDue(nowMillis);
         if (timeout.isPresent()) {
             return new Submission(Submission.Status.TIMED_OUT, null, timeout.get(), timeout.get().context());
@@ -197,6 +208,12 @@ public final class RoundSession {
         Seat seat = seats.get(playerId);
         if (seat == null) return new Submission(Submission.Status.NOT_SEATED, null, null, null);
         if (!seat.online()) return new Submission(Submission.Status.OFFLINE, null, null, null);
+        if (cooldownMillis > 0) {
+            Long allowedAt = actionCooldownUntil.get(playerId);
+            if (allowedAt != null && nowMillis < allowedAt) {
+                return new Submission(Submission.Status.COOLDOWN, null, null, null);
+            }
+        }
         if (name != null && !name.isBlank()) seat.rename(name);
         if (leaf == null) return new Submission(Submission.Status.INVALID_QUESTION, null, null, null);
         AnswerEvaluator.Answer answer;
@@ -207,15 +224,30 @@ public final class RoundSession {
         } catch (IllegalArgumentException ex) {
             return new Submission(Submission.Status.INVALID_QUESTION, null, null, null);
         }
+        String questionKey = content.trim();
+        if (askedQuestions.contains(questionKey)) {
+            return new Submission(Submission.Status.ALREADY_ASKED, null, null, null);
+        }
         PlayerContext context = PlayerContext.ofSeatCount(seats.size());
         seat.incrementQuestions();
+        String iconItemId = leaf.has("icon") && leaf.get("icon").isJsonPrimitive()
+                ? leaf.get("icon").getAsString() : "minecraft:compass";
         ActionEntry entry = new ActionEntry(nextSequence++, playerId, seat.name(), nowMillis,
-                ActionEntry.ActionKind.QUESTION, content, answer, false, context);
+                ActionEntry.ActionKind.QUESTION, content, answer, false, context, iconItemId);
         history.add(entry);
+        askedQuestions.add(questionKey);
+        if (cooldownMillis > 0) {
+            actionCooldownUntil.put(playerId, Math.addExact(nowMillis, cooldownMillis));
+        }
         return new Submission(Submission.Status.ACCEPTED, entry, null, context);
     }
 
     public Submission submitGuess(UUID playerId, String name, String guessedItemId, long nowMillis) {
+        return submitGuess(playerId, name, guessedItemId, nowMillis, ACTION_COOLDOWN_MILLIS);
+    }
+
+    public Submission submitGuess(UUID playerId, String name, String guessedItemId, long nowMillis,
+                                  long cooldownMillis) {
         Optional<RoundSettlement> timeout = expireIfDue(nowMillis);
         if (timeout.isPresent()) {
             return new Submission(Submission.Status.TIMED_OUT, null, timeout.get(), timeout.get().context());
@@ -224,18 +256,35 @@ public final class RoundSession {
         Seat seat = seats.get(playerId);
         if (seat == null) return new Submission(Submission.Status.NOT_SEATED, null, null, null);
         if (!seat.online()) return new Submission(Submission.Status.OFFLINE, null, null, null);
+        if (cooldownMillis > 0) {
+            Long allowedAt = actionCooldownUntil.get(playerId);
+            if (allowedAt != null && nowMillis < allowedAt) {
+                return new Submission(Submission.Status.COOLDOWN, null, null, null);
+            }
+        }
         if (guessedItemId == null || !snapshot.hasItem(guessedItemId)) {
             return new Submission(Submission.Status.INVALID_ITEM, null, null, null);
         }
         PlayerContext context = PlayerContext.ofSeatCount(seats.size());
         seat.incrementGuesses();
+        if (cooldownMillis > 0) {
+            actionCooldownUntil.put(playerId, Math.addExact(nowMillis, cooldownMillis));
+        }
         boolean correct = secretItemId.equals(guessedItemId);
         ActionEntry entry = new ActionEntry(nextSequence++, playerId, seat.name(), nowMillis,
                 ActionEntry.ActionKind.GUESS, "猜 " + snapshot.zhName(guessedItemId),
-                correct ? AnswerEvaluator.Answer.YES : AnswerEvaluator.Answer.NO, correct, context);
+                correct ? AnswerEvaluator.Answer.YES : AnswerEvaluator.Answer.NO, correct, context,
+                guessedItemId);
         history.add(entry);
         RoundSettlement result = correct ? settleCorrectGuess(playerId, nowMillis) : null;
         return new Submission(Submission.Status.ACCEPTED, entry, result, context);
+    }
+
+    /** Remaining per-seat action cooldown (question and guess share it); zero means ready. */
+    public long actionCooldownRemaining(UUID playerId, long nowMillis) {
+        Long allowedAt = actionCooldownUntil.get(playerId);
+        if (allowedAt == null) return 0L;
+        return Math.max(0L, allowedAt - nowMillis);
     }
 
     private RoundSettlement settleCorrectGuess(UUID winnerId, long nowMillis) {

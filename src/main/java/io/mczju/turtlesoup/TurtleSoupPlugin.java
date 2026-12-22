@@ -5,11 +5,13 @@ import com.github.mczjuops.mczjugamecore.game.AbstractGame;
 import com.github.mczjuops.mczjugamecore.game.GameState;
 import io.mczju.turtlesoup.command.TurtleSoupCommand;
 import io.mczju.turtlesoup.data.AliasStore;
+import io.mczju.turtlesoup.data.GameSettingsStore;
 import io.mczju.turtlesoup.data.RuleBookStore;
 import io.mczju.turtlesoup.data.TurtleSoupDataService;
 import io.mczju.turtlesoup.game.TurtleSoupGame;
 import io.mczju.turtlesoup.game.TurtleSoupRoom;
 import io.mczju.turtlesoup.game.TurtleSoupRuntime;
+import io.mczju.turtlesoup.game.TurtleSoupStartCommandListener;
 import io.mczju.turtlesoup.item.QuickItemProtectionListener;
 import io.mczju.turtlesoup.item.QuickItemService;
 import io.mczju.turtlesoup.knowledge.KnowledgeSnapshot;
@@ -28,6 +30,7 @@ public final class TurtleSoupPlugin extends JavaPlugin {
     private KnowledgeSnapshot snapshot;
     private RuleBookStore ruleBooks;
     private AliasStore aliases;
+    private GameSettingsStore gameSettings;
     private QuickItemService quickItems;
     private TurtleSoupUi ui;
     private boolean gameRegistered;
@@ -55,6 +58,7 @@ public final class TurtleSoupPlugin extends JavaPlugin {
         }
         ruleBooks = new RuleBookStore(this);
         aliases = new AliasStore(this, snapshot);
+        gameSettings = new GameSettingsStore(this);
         quickItems = QuickItemService.load(this, snapshot);
         if (!quickItems.isReady()) {
             getLogger().severe("快捷物品门禁失败，未注册游戏: " + quickItems.failure());
@@ -70,6 +74,7 @@ public final class TurtleSoupPlugin extends JavaPlugin {
             return;
         }
         Bukkit.getPluginManager().registerEvents(new QuickItemProtectionListener(this), this);
+        Bukkit.getPluginManager().registerEvents(new TurtleSoupStartCommandListener(), this);
         PluginCommand command = getCommand("turtlesoup");
         if (command != null) {
             TurtleSoupCommand executor = new TurtleSoupCommand(this);
@@ -117,6 +122,7 @@ public final class TurtleSoupPlugin extends JavaPlugin {
         ui = null;
         quickItems = null;
         aliases = null;
+        gameSettings = null;
         ruleBooks = null;
         snapshot = null;
         gameRegistered = false;
@@ -138,5 +144,6 @@ public final class TurtleSoupPlugin extends JavaPlugin {
     public QuickItemService quickItems() { return quickItems; }
     public RuleBookStore ruleBooks() { return ruleBooks; }
     public AliasStore aliases() { return aliases; }
+    public GameSettingsStore gameSettings() { return gameSettings; }
     public boolean isGameRegistered() { return gameRegistered; }
 }

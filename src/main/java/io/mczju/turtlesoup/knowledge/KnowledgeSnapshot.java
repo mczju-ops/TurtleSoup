@@ -296,6 +296,35 @@ public final class KnowledgeSnapshot {
             }
         }
 
+        // Tool facts are grouped by the audited question family and tool class.
+        // Every true entry must be a block-form item; non-blocks answer "无法回答".
+        JsonObject harvestFacts = root.getAsJsonObject("harvest");
+        if (harvestFacts == null) {
+            errors.add("知识快照缺少工具采集事实");
+        } else {
+            for (String mode : List.of("speed", "drop")) {
+                JsonObject group = harvestFacts.getAsJsonObject(mode);
+                if (group == null) {
+                    errors.add("工具采集事实缺少分组: " + mode);
+                    continue;
+                }
+                for (Map.Entry<String, JsonElement> tool : group.entrySet()) {
+                    if (!tool.getValue().isJsonArray()) {
+                        errors.add("工具采集事实不是数组: " + mode + "/" + tool.getKey());
+                        continue;
+                    }
+                    for (JsonElement value : tool.getValue().getAsJsonArray()) {
+                        String id = value.getAsString();
+                        JsonObject item = items.get(id);
+                        if (item == null) errors.add("工具采集事实含未知物品: " + id);
+                        else if (!item.get("hasBlockForm").getAsBoolean()) {
+                            errors.add("工具采集事实含非方块物品: " + id);
+                        }
+                    }
+                }
+            }
+        }
+
         if (!errors.isEmpty()) {
             throw new SnapshotException("知识快照门禁失败（" + errors.size() + " 项）:\n - " + String.join("\n - ", errors));
         }

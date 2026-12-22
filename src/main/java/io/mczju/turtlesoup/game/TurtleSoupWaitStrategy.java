@@ -7,9 +7,10 @@ import com.github.mczjuops.mczjugamecore.player.PlayerExt;
 import com.github.mczjuops.mczjugamecore.player.party.Party;
 
 /**
- * Unified 1–20 seat admission plus the all-voted five-second start gate.
- * The countdown itself is owned by {@link TurtleSoupGame} and is cancelled and
- * recomputed on every join, vote change, or waiting-room leave.
+ * Unified 1–20 seat admission plus the waiting-room flow. Joining teleports to
+ * the room/lobby spawn. The party leader / earliest member runs {@code /mgc start}
+ * (MGC calls {@link #tryStart()}); only then does everyone choose a difficulty,
+ * followed by the all-voted five-second countdown into MGC start.
  */
 public final class TurtleSoupWaitStrategy extends GameWaitStrategy {
     public static final int MAX_SEATS = TurtleSoupGame.MAX_SEATS;
@@ -51,7 +52,7 @@ public final class TurtleSoupWaitStrategy extends GameWaitStrategy {
     @Override
     public void tryStart() {
         if (game.getState() == GameState.WAITING) {
-            game.sender().warn("需等待当前所有参与者都已投票，倒计时归零后才会自动开局。");
+            soupGame.tryStartFromWait();
         }
     }
 }

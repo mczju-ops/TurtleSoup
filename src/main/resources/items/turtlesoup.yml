@@ -12,6 +12,9 @@
     - key: turtlesoup:kind
       type: STRING
       value: "question"
+  useCooldown:
+    cooldownGroup: "turtlesoup:action"
+    seconds: 5
 'turtlesoup:guess':
   material: COMPASS
   customName: "<aqua>搜索并猜测</aqua>"
@@ -22,9 +25,12 @@
     - key: turtlesoup:kind
       type: STRING
       value: "guess"
+  useCooldown:
+    cooldownGroup: "turtlesoup:action"
+    seconds: 5
 'turtlesoup:record':
   material: BOOK
-  customName: "<yellow>公开问答记录</yellow>"
+  customName: "<yellow>问答记录</yellow>"
   lore:
     - "<gray>右键打开本局从开局起的全部公开问答</gray>"
     - "<gray>离线与已离开玩家的条目也会保留。</gray>"

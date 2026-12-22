@@ -30,12 +30,13 @@ public final class TurtleSoupCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage(Component.text("用法：/turtlesoup vote 或 /turtlesoup admin <rule|alias> ..."));
+            sender.sendMessage(Component.text("用法：/turtlesoup difficulty 或 /turtlesoup admin <rule|alias|action-cooldown> ..."));
             return true;
         }
-        if (args[0].equalsIgnoreCase("vote")) {
+        if (args[0].equalsIgnoreCase("vote") || args[0].equalsIgnoreCase("difficulty")
+                || args[0].equalsIgnoreCase("难度")) {
             if (!(sender instanceof Player player)) {
-                sender.sendMessage(Component.text("只有玩家可以打开难度投票。"));
+                sender.sendMessage(Component.text("只有玩家可以打开难度选择。"));
                 return true;
             }
             AbstractGame game = MCZJUGameCore.getPlayerManager().getPlayerGame(new PlayerExt(player));
@@ -51,7 +52,7 @@ public final class TurtleSoupCommand implements CommandExecutor, TabCompleter {
                     default -> null;
                 };
                 if (difficulty == null) {
-                    player.sendMessage(Component.text("用法：/turtlesoup vote [普通|困难|专家]（省略难度则打开投票界面）"));
+                    player.sendMessage(Component.text("用法：/turtlesoup difficulty [普通|困难|专家]（省略难度则打开难度选择界面）"));
                     return true;
                 }
                 soup.castVote(player, difficulty);
@@ -61,7 +62,7 @@ public final class TurtleSoupCommand implements CommandExecutor, TabCompleter {
             return true;
         }
         if (!args[0].equalsIgnoreCase("admin")) {
-            sender.sendMessage(Component.text("未知子命令。用法：/turtlesoup vote 或 /turtlesoup admin ..."));
+            sender.sendMessage(Component.text("未知子命令。用法：/turtlesoup difficulty 或 /turtlesoup admin ..."));
             return true;
         }
         if (!sender.hasPermission("turtlesoup.admin")) {
@@ -69,12 +70,45 @@ public final class TurtleSoupCommand implements CommandExecutor, TabCompleter {
             return true;
         }
         if (args.length < 2) {
-            sender.sendMessage(Component.text("用法：/turtlesoup admin <rule|alias> ..."));
+            sender.sendMessage(Component.text("用法：/turtlesoup admin <rule|alias|action-cooldown> ..."));
             return true;
         }
         if (args[1].equalsIgnoreCase("rule")) return adminRule(sender, args);
         if (args[1].equalsIgnoreCase("alias")) return adminAlias(sender, args);
+        if (args[1].equalsIgnoreCase("guess-assist") || args[1].equalsIgnoreCase("action-cooldown")
+                || args[1].equalsIgnoreCase("cooldown")) return adminGuessAssist(sender, args);
         sender.sendMessage(Component.text("未知管理子命令。"));
+        return true;
+    }
+
+    private boolean adminGuessAssist(CommandSender sender, String[] args) {
+        if (args.length < 3) {
+            sender.sendMessage(Component.text("用法：/turtlesoup admin action-cooldown <on|off>"));
+            return true;
+        }
+        boolean enabled;
+        switch (args[2].toLowerCase(java.util.Locale.ROOT)) {
+            case "on", "true", "enable", "开启" -> enabled = true;
+            case "off", "false", "disable", "关闭" -> enabled = false;
+            default -> {
+                sender.sendMessage(Component.text("用法：/turtlesoup admin action-cooldown <on|off>"));
+                return true;
+            }
+        }
+        if (!plugin.gameSettings().setGuessAssistEnabled(enabled)) {
+            sender.sendMessage(Component.text("提问/猜测冷却设置保存失败，保留原设置。"));
+            return true;
+        }
+        if (!enabled) {
+            for (AbstractGame game : MCZJUGameCore.getGameManager().getAllGames()) {
+                if (game instanceof TurtleSoupGame soup) soup.clearActionCooldownOverlaysForMembers();
+            }
+        }
+        if (enabled) {
+            sender.sendMessage(Component.text("已开启提问/猜测冷却：每次提问或猜测后共享 5 秒冷却，提问与猜测道具显示冷却遮罩；冷却期间不能打开这两个道具。猜测仍会在聊天栏广播。"));
+        } else {
+            sender.sendMessage(Component.text("已关闭提问/猜测冷却：提问与猜测不再受限，并清除提问/猜测道具上的冷却遮罩。"));
+        }
         return true;
     }
 
@@ -104,11 +138,11 @@ public final class TurtleSoupCommand implements CommandExecutor, TabCompleter {
                 int waiting = 0;
                 for (AbstractGame game : MCZJUGameCore.getGameManager().getAllGames()) {
                     if (game instanceof TurtleSoupGame soup) {
-                        soup.refreshWaitingCountdown();
+                        soup.refreshWaitingStatus();
                         waiting++;
                     }
                 }
-                player.sendMessage(Component.text("已刷新 " + waiting + " 个等待房间的规则门禁/倒计时。"));
+                player.sendMessage(Component.text("已刷新 " + waiting + " 个等待房间的规则门禁/等待状态。"));
             }
             case "status" -> {
                 var current = plugin.ruleBooks().current();
@@ -161,16 +195,19 @@ public final class TurtleSoupCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
-        if (args.length == 1) return filter(List.of("vote", "admin"), args[0]);
-        if (args.length == 2 && args[0].equalsIgnoreCase("vote")) {
+        if (args.length == 1) return filter(List.of("difficulty", "vote", "难度", "admin"), args[0]);
+        if (args.length == 2 && (args[0].equalsIgnoreCase("vote") || args[0].equalsIgnoreCase("difficulty")
+                || args[0].equalsIgnoreCase("难度"))) {
             return filter(List.of("普通", "困难", "专家"), args[1]);
         }
         if (args.length == 2 && args[0].equalsIgnoreCase("admin") && sender.hasPermission("turtlesoup.admin")) {
-            return filter(List.of("rule", "alias"), args[1]);
+            return filter(List.of("rule", "alias", "action-cooldown", "guess-assist"), args[1]);
         }
         if (args.length == 3 && args[0].equalsIgnoreCase("admin") && sender.hasPermission("turtlesoup.admin")) {
             if (args[1].equalsIgnoreCase("rule")) return filter(List.of("upload", "status", "clear"), args[2]);
             if (args[1].equalsIgnoreCase("alias")) return filter(List.of("add", "remove", "list"), args[2]);
+            if (args[1].equalsIgnoreCase("guess-assist") || args[1].equalsIgnoreCase("action-cooldown")
+                    || args[1].equalsIgnoreCase("cooldown")) return filter(List.of("on", "off"), args[2]);
         }
         if (args.length == 4 && args[0].equalsIgnoreCase("admin") && sender.hasPermission("turtlesoup.admin")
                 && args[1].equalsIgnoreCase("alias")) {

@@ -11,6 +11,7 @@ import com.github.mczjuops.mczjugamecore.game.strategy.wait.GameWaitStrategy;
 import com.github.mczjuops.mczjugamecore.player.PlayerExt;
 import com.github.mczjuops.mczjugamecore.player.strategy.AbstractPlayerQuitStrategy;
 import com.github.mczjuops.mczjugamecore.player.strategy.PlayerQuitReason;
+import com.github.mczjuops.mczjugamecore.utils.VoiceGroupUtil;
 import io.mczju.turtlesoup.TurtleSoupPlugin;
 import io.mczju.turtlesoup.data.RuleBookStore;
 import io.mczju.turtlesoup.data.TurtleSoupDataService;
@@ -24,14 +25,21 @@ import io.mczju.turtlesoup.round.RoundSession;
 import io.mczju.turtlesoup.round.RoundSettlement;
 import io.mczju.turtlesoup.round.Submission;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -45,15 +53,29 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
     public static final String ID = "turtlesoup_game";
     public static final int MAX_SEATS = 20;
     public static final long VOTE_COUNTDOWN_TICKS = 100L;
+    /** 0 = F#3 ... 24 = F#5, the vanilla note-block pitch indices. */
+    private static final int[] VICTORY_GUITAR_NOTES = {
+            17, 15, 12, 19, 17, 15, 12, 10, 7, 5, 3, 0, 3, 5, 6, 7, 10, 11, 12
+    };
+    private static final int[] WRONG_GUESS_TRUMPET_NOTES = {11, 10, 9, 8}; // F4 E4 D#4 D4
 
     private final TurtleSoupWaitStrategy waitStrategy = new TurtleSoupWaitStrategy(this);
     private final DifficultyVote vote = new DifficultyVote();
-    private KnowledgeSnapshot snapshot;
-    private boolean initialised;
+    private final LinkedHashMap<UUID, Long> joinOrder = new LinkedHashMap<>();
+    private long joinCounter;
+    private UUID hostId;
+    private boolean selectionOpen;
+    private UUID pendingStartRequester;
     private BukkitTask countdownTask;
     private BukkitTask countdownBarTask;
     private long countdownEndsAtMillis;
     private int countdownGeneration;
+    /** Pre-join locations for the return fallback chain; cleared when the game is cleaned up. */
+    private final Map<UUID, Location> joinLocations = new HashMap<>();
+    private UUID commonVoiceGroupId;
+    private final Set<UUID> commonVoiceMembers = new HashSet<>();
+    private KnowledgeSnapshot snapshot;
+    private boolean initialised;
     private Difficulty lockedDifficulty;
     private String preselectedSecret;
     private RoundSession round;
@@ -62,6 +84,11 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
     private boolean lastMinuteAnnounced;
     private boolean settlementHandled;
     private RuleBookStore.RuleBook activeRuleBook;
+    /** Short-lived ActionBar messages that must survive the one-second status refresh. */
+    private final Map<UUID, ActionBarNotice> actionBarNotices = new HashMap<>();
+
+    private record ActionBarNotice(String text, long untilMillis) {
+    }
 
     /** Required by MGC reflection. */
     public TurtleSoupGame() {
@@ -103,10 +130,18 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
         vote.clear();
         cancelCountdown();
         cancelRoundTasks();
+        removeVoiceGroup();
+        joinLocations.clear();
+        joinOrder.clear();
+        joinCounter = 0L;
+        hostId = null;
+        selectionOpen = false;
+        pendingStartRequester = null;
         round = null;
         lockedDifficulty = null;
         preselectedSecret = null;
         settlementHandled = false;
+        actionBarNotices.clear();
         initialised = true;
         // Init only validates/prepares; no player inventory or profile changes here.
         return true;
@@ -124,7 +159,7 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
         if (lockedDifficulty == null || preselectedSecret == null) {
             List<UUID> ids = participantIds();
             if (ids.isEmpty() || !vote.allVoted(ids)) {
-                abortFromStart("尚无有效难度票或谜底，未开始对局");
+                abortFromStart("尚无有效难度选择或谜底，未开始对局");
                 return;
             }
             DifficultyVote.RandomSource rng = bound -> ThreadLocalRandom.current().nextInt(bound);
@@ -144,6 +179,7 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
             round.joinOrReconnect(member.getUniqueId(), member.getName());
         }
         cancelCountdown();
+        syncVoiceGroup();
         TurtleSoupPlugin plugin = TurtleSoupPlugin.getInstance();
         if (plugin == null) return;
         boolean loadoutOk = true;
@@ -203,6 +239,8 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
     private void cleanup() {
         cancelCountdown();
         cancelRoundTasks();
+        returnPlayersToLobby();
+        removeVoiceGroup();
         if (round != null && round.isRunning()) {
             round.abort();
         }
@@ -212,9 +250,74 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
         lockedDifficulty = null;
         preselectedSecret = null;
         activeRuleBook = null;
+        actionBarNotices.clear();
         vote.clear();
+        joinLocations.clear();
+        joinOrder.clear();
+        joinCounter = 0L;
+        hostId = null;
+        selectionOpen = false;
+        pendingStartRequester = null;
         initialised = false;
         settlementHandled = false;
+    }
+
+    private void rememberJoinLocation(Player player) {
+        if (player != null) joinLocations.putIfAbsent(player.getUniqueId(), player.getLocation());
+    }
+
+    /** End/abort/cancel: every still-registered online member goes to the return chain. */
+    private void returnPlayersToLobby() {
+        for (PlayerExt member : getPlayers()) {
+            if (member.getGame() != this) continue;
+            Player player = member.player();
+            if (player != null && player.isOnline()) {
+                TurtleSoupRoom.teleportReturn(this, player, joinLocations.get(player.getUniqueId()));
+            }
+        }
+    }
+
+    /**
+     * One shared public voice group for the whole waiting/running room, using MGC's
+     * VoiceGroupUtil. It is a graceful no-op when Simple Voice Chat is unavailable;
+     * the group is re-created whenever the online member set changes and removed on cleanup.
+     */
+    private void syncVoiceGroup() {
+        List<PlayerExt> online = new ArrayList<>();
+        Set<UUID> ids = new HashSet<>();
+        for (PlayerExt member : getPlayers()) {
+            if (member.getGame() != this) continue;
+            Player player = member.player();
+            if (player == null || !player.isOnline()) continue;
+            online.add(member);
+            ids.add(member.getUniqueId());
+        }
+        if (ids.equals(commonVoiceMembers)) return;
+        removeVoiceGroup();
+        if (online.isEmpty()) return;
+        String roomName = getGameRoom() != null && getGameRoom().getRoomName() != null
+                ? getGameRoom().getRoomName() : "default";
+        try {
+            commonVoiceGroupId = VoiceGroupUtil.createGroup("TurtleSoup-" + roomName + "-公共", online).orElse(null);
+        } catch (RuntimeException ex) {
+            commonVoiceGroupId = null;
+            TurtleSoupPlugin plugin = TurtleSoupPlugin.getInstance();
+            if (plugin != null) plugin.getLogger().warning("创建公共语音组失败: " + ex.getMessage());
+        }
+        commonVoiceMembers.addAll(ids);
+    }
+
+    private void removeVoiceGroup() {
+        if (commonVoiceGroupId != null) {
+            try {
+                VoiceGroupUtil.removeGroup(commonVoiceGroupId);
+            } catch (RuntimeException ex) {
+                TurtleSoupPlugin plugin = TurtleSoupPlugin.getInstance();
+                if (plugin != null) plugin.getLogger().warning("清理公共语音组失败: " + ex.getMessage());
+            }
+            commonVoiceGroupId = null;
+        }
+        commonVoiceMembers.clear();
     }
 
     @Override
@@ -233,40 +336,134 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
             return false;
         }
         if (status == RoundSession.JoinStatus.NEW) {
-            player.sender().success("已在剩余容量内中途加入。你的本局计数从零开始，难度和倒计时不会重抽/重置。");
+            player.sender().success("已在剩余容量内中途加入。你的本局计数从零开始，难度和截止时间不会重抽/重置。");
         } else {
             player.sender().success("已重连回原席位，计数与截止时间保持不变。");
         }
+        if (status == RoundSession.JoinStatus.NEW) rememberJoinLocation(player.player());
+        else joinLocations.putIfAbsent(player.getUniqueId(), player.player().getLocation());
+        TurtleSoupRoom.teleportWait(this, player.player());
+        syncVoiceGroup();
         plugin.ui().onJoinedRound(this, player);
         return true;
+    }
+
+    private void recordJoinOrder(UUID playerId) {
+        if (playerId != null) joinOrder.putIfAbsent(playerId, ++joinCounter);
+    }
+
+    /** If the earliest joined member is in a party, that party's leader is the host. */
+    private UUID effectiveHost(UUID candidateId) {
+        if (candidateId == null) return null;
+        for (PlayerExt member : getPlayers()) {
+            if (member.getGame() != this || !member.getUniqueId().equals(candidateId)) continue;
+            if (member.isInParty()) {
+                var party = member.getParty();
+                if (party != null && party.getLeader() != null
+                        && party.getLeader().getGame() == this
+                        && participantIds().contains(party.getLeader().getUniqueId())) {
+                    return party.getLeader().getUniqueId();
+                }
+            }
+        }
+        return candidateId;
+    }
+
+    private void ensureHost(UUID candidateId) {
+        if (hostId == null && candidateId != null) hostId = effectiveHost(candidateId);
+    }
+
+    private void promoteHostIfNeeded() {
+        Set<UUID> ids = new HashSet<>(participantIds());
+        if (hostId != null && ids.contains(hostId)) return;
+        hostId = null;
+        UUID earliest = null;
+        long best = Long.MAX_VALUE;
+        for (PlayerExt member : getPlayers()) {
+            if (member.getGame() != this) continue;
+            Long seq = joinOrder.get(member.getUniqueId());
+            if (seq != null && seq < best) {
+                best = seq;
+                earliest = member.getUniqueId();
+            }
+        }
+        if (earliest != null) hostId = effectiveHost(earliest);
+    }
+
+    public UUID hostId() {
+        return hostId;
+    }
+
+    /** Captured by a PlayerCommandPreprocessEvent listener right before MGC's /mgc start runs. */
+    public void recordStartRequester(UUID playerId) {
+        if (getState() == GameState.WAITING) pendingStartRequester = playerId;
     }
 
     /** Waiting-room side of MGC's onPlayerJoin (the member is already in getPlayers()). */
     void onWaitingJoin(PlayerExt player) {
         if (getState() != GameState.WAITING || player == null || player.getGame() != this) return;
-        cancelCountdown();
+        recordJoinOrder(player.getUniqueId());
+        ensureHost(player.getUniqueId());
+        rememberJoinLocation(player.player());
+        TurtleSoupRoom.teleportWait(this, player.player());
         TurtleSoupPlugin plugin = TurtleSoupPlugin.getInstance();
-        if (plugin != null) plugin.ui().openVote(this, player.player());
-        onWaitingChanged();
+        if (selectionOpen) {
+            if (plugin != null) plugin.ui().openVote(this, player.player());
+            onWaitingChanged();
+        } else {
+            player.sender().info("等待队长或最先加入房间的玩家输入 /mgc start 后，所有人再选择难度。");
+        }
+        syncVoiceGroup();
     }
 
     void onWaitingParty(List<PlayerExt> newPlayers) {
-        if (getState() != GameState.WAITING) return;
-        cancelCountdown();
+        if (getState() != GameState.WAITING || newPlayers == null || newPlayers.isEmpty()) return;
+        List<PlayerExt> accepted = new ArrayList<>();
+        for (PlayerExt player : newPlayers) {
+            if (player == null || player.getGame() != this) continue;
+            accepted.add(player);
+            recordJoinOrder(player.getUniqueId());
+        }
+        if (hostId == null && !accepted.isEmpty()) {
+            UUID candidate = accepted.get(0).getUniqueId();
+            for (PlayerExt player : accepted) {
+                if (player.isPartyLeader()) {
+                    candidate = player.getUniqueId();
+                    break;
+                }
+            }
+            ensureHost(candidate);
+        }
         TurtleSoupPlugin plugin = TurtleSoupPlugin.getInstance();
-        if (plugin != null) {
-            for (PlayerExt player : newPlayers) {
-                if (player.getGame() == this) plugin.ui().openVote(this, player.player());
+        for (PlayerExt player : accepted) {
+            rememberJoinLocation(player.player());
+            TurtleSoupRoom.teleportWait(this, player.player());
+            if (selectionOpen && plugin != null) plugin.ui().openVote(this, player.player());
+        }
+        if (!selectionOpen) {
+            for (PlayerExt player : accepted) {
+                player.sender().info("等待队长或最先加入房间的玩家输入 /mgc start 后，所有人再选择难度。");
             }
         }
-        onWaitingChanged();
+        syncVoiceGroup();
+        if (selectionOpen) onWaitingChanged();
     }
 
     void onWaitingLeave(PlayerExt player) {
         if (player == null) return;
-        vote.remove(player.getUniqueId());
-        cancelCountdown();
-        if (getState() == GameState.WAITING) onWaitingChanged();
+        UUID playerId = player.getUniqueId();
+        vote.remove(playerId);
+        joinOrder.remove(playerId);
+        promoteHostIfNeeded();
+        if (getState() == GameState.WAITING) {
+            if (player.player() != null && player.player().isOnline()) {
+                TurtleSoupRoom.teleportReturn(this, player.player(), joinLocations.remove(playerId));
+            }
+            syncVoiceGroup();
+            if (selectionOpen) onWaitingChanged();
+        } else {
+            joinLocations.remove(playerId);
+        }
     }
 
     void onWaitingChanged() {
@@ -274,22 +471,22 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
         List<UUID> ids = participantIds();
         vote.retainAll(ids);
         cancelCountdown();
-        if (ids.isEmpty()) return;
+        if (!selectionOpen || ids.isEmpty()) return;
         int voted = (int) ids.stream().filter(vote::hasVoted).count();
         if (vote.allVoted(ids)) {
             TurtleSoupPlugin plugin = TurtleSoupPlugin.getInstance();
             if (plugin == null || plugin.ruleBooks().current().isEmpty()) {
-                broadcastVoteStatus("已投票 " + voted + "/" + ids.size()
+                broadcastVoteStatus("已选择 " + voted + "/" + ids.size()
                         + "，但管理员尚未上传规则书，暂时不会开始。上传后将自动继续倒计时。");
                 return;
             }
             scheduleCountdown();
-            broadcastVoteStatus("已投票 " + voted + "/" + ids.size() + "，"
+            broadcastVoteStatus("全员已选择难度（" + voted + "/" + ids.size() + "），"
                     + (VOTE_COUNTDOWN_TICKS / 20) + " 秒后开始。");
         } else {
-            broadcastVoteStatus("已投票 " + voted + "/" + ids.size() + "（普通 "
+            broadcastVoteStatus("难度选择中：已选择 " + voted + "/" + ids.size() + "（普通 "
                     + vote.count(Difficulty.NORMAL) + " / 困难 " + vote.count(Difficulty.HARD)
-                    + " / 专家 " + vote.count(Difficulty.EXPERT) + "）。");
+                    + " / 专家 " + vote.count(Difficulty.EXPERT) + "）。所有人选择后 5 秒自动开始。");
         }
     }
 
@@ -297,8 +494,12 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
         if (getState() != GameState.WAITING || !initialised || player == null
                 || player.getGame() != this || difficulty == null) return false;
         if (!participantIds().contains(player.getUniqueId())) return false;
+        if (!selectionOpen) {
+            player.sender().warn("尚未开始难度选择：请等待队长或最先加入的玩家输入 /mgc start。");
+            return false;
+        }
         vote.vote(player.getUniqueId(), difficulty);
-        player.sender().success("已投票给难度：" + difficulty.label() + "。全员已投后进入 5 秒倒计时。");
+        player.sender().success("已选择难度：" + difficulty.label() + "。");
         onWaitingChanged();
         return true;
     }
@@ -320,9 +521,10 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
         countdownEndsAtMillis = System.currentTimeMillis() + VOTE_COUNTDOWN_TICKS * 50L;
         countdownTask = Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (generation != countdownGeneration || getState() != GameState.WAITING || !initialised) return;
+            if (!selectionOpen) return;
             List<UUID> ids = participantIds();
             if (ids.isEmpty() || !vote.allVoted(ids) || !isCurrentRegisteredInstance()) return;
-            if (plugin.ruleBooks().current().isEmpty()) return;
+            if (plugin.ruleBooks().current().isEmpty() || snapshot == null) return;
             DifficultyVote.RandomSource rng = bound -> ThreadLocalRandom.current().nextInt(bound);
             lockedDifficulty = vote.winner(rng);
             preselectedSecret = RoundDrawer.draw(snapshot, lockedDifficulty, rng);
@@ -335,7 +537,7 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
             for (PlayerExt member : getPlayers()) {
                 if (member.getGame() == this) {
                     member.player().sendActionBar(net.kyori.adventure.text.Component.text(
-                            "全员已投票，倒计时 " + seconds + " 秒"));
+                            "全员已选择难度，倒计时 " + seconds + " 秒"));
                 }
             }
         }, 1L, 20L);
@@ -354,12 +556,48 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
         countdownEndsAtMillis = 0;
     }
 
+    /**
+     * {@code /mgc start} gate: the party leader or earliest room member opens the
+     * difficulty phase; after that every participant chooses a difficulty and the
+     * all-voted five-second countdown asks MGC to start. We never call onGameStart directly.
+     */
+    public boolean tryStartFromWait() {
+        if (getState() != GameState.WAITING || !initialised || !isCurrentRegisteredInstance()) return false;
+        List<UUID> ids = participantIds();
+        if (ids.isEmpty()) {
+            sender.warn("房间内没有玩家，无法开始。");
+            return false;
+        }
+        UUID requester = pendingStartRequester;
+        pendingStartRequester = null;
+        if (selectionOpen) {
+            sender.info("难度选择已经开始，请等待全员选择后自动开局。");
+            return false;
+        }
+        promoteHostIfNeeded();
+        if (requester != null && hostId != null && !hostId.equals(requester)) {
+            sender.warn("只有队长或最先加入房间的玩家可以输入 /mgc start 发起难度选择。");
+            return false;
+        }
+        selectionOpen = true;
+        vote.clear();
+        TurtleSoupPlugin plugin = TurtleSoupPlugin.getInstance();
+        if (plugin != null) {
+            for (PlayerExt member : getPlayers()) {
+                if (member.getGame() == this) plugin.ui().openVote(this, member.player());
+            }
+        }
+        sender.info("开始难度选择：请所有参与者选择难度；全员选择后 5 秒自动开始。");
+        onWaitingChanged();
+        return true;
+    }
+
     private void broadcastVoteStatus(String text) {
         if (getState() == GameState.WAITING) sender.info(text);
     }
 
-    /** Admin rule-book upload can unblock waiting rooms without changing any locked round. */
-    public void refreshWaitingCountdown() {
+    /** Admin rule-book upload refreshes waiting-room status without changing any locked round. */
+    public void refreshWaitingStatus() {
         if (getState() == GameState.WAITING && initialised) onWaitingChanged();
     }
 
@@ -379,7 +617,6 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
     public RoundSession round() { return round; }
     public KnowledgeSnapshot snapshot() { return snapshot; }
     public Difficulty lockedDifficulty() { return lockedDifficulty; }
-    public long countdownEndsAtMillis() { return countdownEndsAtMillis; }
     public RuleBookStore.RuleBook activeRuleBook() { return activeRuleBook; }
 
     /** Submission entry point used by server-thread menu/dialog callbacks. */
@@ -391,8 +628,9 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
                 || new PlayerExt(player).getGame() != this) {
             return new Submission(Submission.Status.ROUND_OVER, null, null, null);
         }
+        long cooldown = guessAssistEnabled() ? RoundSession.ACTION_COOLDOWN_MILLIS : 0L;
         Submission submission = round.submitQuestion(player.getUniqueId(), player.getName(), leaf, number,
-                ingredientId, System.currentTimeMillis());
+                ingredientId, System.currentTimeMillis(), cooldown);
         handleSubmission(player, submission);
         return submission;
     }
@@ -404,16 +642,72 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
                 || new PlayerExt(player).getGame() != this) {
             return new Submission(Submission.Status.ROUND_OVER, null, null, null);
         }
+        long cooldown = guessAssistEnabled() ? RoundSession.ACTION_COOLDOWN_MILLIS : 0L;
         Submission submission = round.submitGuess(player.getUniqueId(), player.getName(), guessedItemId,
-                System.currentTimeMillis());
+                System.currentTimeMillis(), cooldown);
         handleSubmission(player, submission);
         return submission;
+    }
+
+    /** Toggle for the shared 5s question/guess cooldown and compact guess feedback (admin command). */
+    public boolean guessAssistEnabled() {
+        TurtleSoupPlugin plugin = TurtleSoupPlugin.getInstance();
+        return plugin != null && plugin.gameSettings().guessAssistEnabled();
+    }
+
+    public long actionCooldownRemaining(Player player, long nowMillis) {
+        if (!guessAssistEnabled() || player == null || round == null) return 0L;
+        return round.actionCooldownRemaining(player.getUniqueId(), nowMillis);
+    }
+
+    /** Apply the shared cooldown group to both the question and guess quick items. */
+    private void applyActionItemCooldown(Player player) {
+        if (player == null || !player.isOnline()) return;
+        int ticks = (int) Math.max(1L, (RoundSession.ACTION_COOLDOWN_MILLIS + 49L) / 50L);
+        ItemStack question = player.getInventory().getItem(0);
+        ItemStack guess = player.getInventory().getItem(1);
+        if (question != null && !question.getType().isAir()) player.setCooldown(question, ticks);
+        if (guess != null && !guess.getType().isAir()) player.setCooldown(guess, ticks);
+    }
+
+    public void clearActionItemCooldown(Player player) {
+        if (player == null || !player.isOnline()) return;
+        ItemStack question = player.getInventory().getItem(0);
+        ItemStack guess = player.getInventory().getItem(1);
+        if (question != null && !question.getType().isAir()) player.setCooldown(question, 0);
+        if (guess != null && !guess.getType().isAir()) player.setCooldown(guess, 0);
+    }
+
+    /** Admin turned the feature off: clear any already-visible item cooldown overlays too. */
+    public void clearActionCooldownOverlaysForMembers() {
+        for (PlayerExt member : getPlayers()) {
+            if (member.getGame() == this && member.player().isOnline()) {
+                clearActionItemCooldown(member.player());
+            }
+        }
+    }
+
+    /** Show a short ActionBar notice and keep the timer loop from overwriting it. */
+    public void showActionBar(Player player, String text, long durationMillis) {
+        if (player == null || !player.isOnline()) return;
+        long until = System.currentTimeMillis() + Math.max(1L, durationMillis);
+        actionBarNotices.put(player.getUniqueId(), new ActionBarNotice(text, until));
+        player.sendActionBar(net.kyori.adventure.text.Component.text(text));
     }
 
     private void handleSubmission(Player player, Submission submission) {
         if (submission == null) return;
         if (submission.status() == Submission.Status.TIMED_OUT) {
             handleSettlement(submission.settlement());
+            return;
+        }
+        if (submission.status() == Submission.Status.COOLDOWN) {
+            long remaining = round == null ? 0L : round.actionCooldownRemaining(player.getUniqueId(), System.currentTimeMillis());
+            showActionBar(player, String.format("冷却中，还需 %.1f 秒", remaining / 1000.0), 1_500L);
+            return;
+        }
+        if (submission.status() == Submission.Status.ALREADY_ASKED) {
+            showActionBar(player, "这个问题已经被回答过了", 2_500L);
             return;
         }
         if (submission.status() != Submission.Status.ACCEPTED) {
@@ -427,17 +721,118 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
             }
             return;
         }
+        if (guessAssistEnabled()) applyActionItemCooldown(player);
         var action = submission.action();
-        if (action.kind() == io.mczju.turtlesoup.round.ActionEntry.ActionKind.QUESTION) {
-            TurtleSoupDataService.recordQuestion(action.playerId(), action.context());
-        } else {
-            TurtleSoupDataService.recordGuess(action.playerId(), action.context());
-        }
         String answer = action.answer().chinese();
         sender.info("<white>#" + action.sequence() + " " + action.playerName() + "："
                 + action.content() + " <gray>→</gray> <yellow>" + answer + "</yellow>");
+        if (action.kind() == io.mczju.turtlesoup.round.ActionEntry.ActionKind.QUESTION) {
+            TurtleSoupDataService.recordQuestion(action.playerId(), action.context());
+            playQuestionAnswerSounds(action.answer());
+        } else {
+            TurtleSoupDataService.recordGuess(action.playerId(), action.context());
+            if (!action.correct()) playWrongGuessSounds();
+            if (guessAssistEnabled()) {
+                // Keep the guess shortcut experience, but always broadcast the guess in chat too.
+                player.closeInventory();
+                showActionBar(player, "猜测结果：" + action.content() + " → " + action.answer().chinese(), 2_500L);
+            }
+        }
         if (submission.settlement() != null) {
             handleSettlement(submission.settlement());
+        }
+    }
+
+    private List<UUID> onlineSeatIds(RoundSession session) {
+        List<UUID> ids = new ArrayList<>();
+        if (session == null) return ids;
+        for (var seat : session.seatsView()) {
+            if (!seat.online()) continue;
+            Player player = Bukkit.getPlayer(seat.playerId());
+            if (player != null && player.isOnline()) ids.add(seat.playerId());
+        }
+        return ids;
+    }
+
+    private void playToUuids(Collection<UUID> playerIds, Sound sound, float pitch) {
+        for (UUID id : playerIds) {
+            Player player = Bukkit.getPlayer(id);
+            if (player == null || !player.isOnline()) continue;
+            player.playSound(player.getLocation(), sound, 1.0F, pitch);
+        }
+    }
+
+    /** Delayed round-bound sound: do not leak it to the lobby if the round has ended. */
+    private void scheduleRoundSound(RoundSession expected, Collection<UUID> playerIds,
+                                    long delayTicks, Sound sound, float pitch) {
+        TurtleSoupPlugin plugin = TurtleSoupPlugin.getInstance();
+        if (plugin == null) return;
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (round != expected || !expected.isRunning()) return;
+            playToUuids(playerIds, sound, pitch);
+        }, delayTicks);
+    }
+
+    private static float notePitch(int noteIndex) {
+        return (float) Math.pow(2.0, (noteIndex - 12) / 12.0);
+    }
+
+    private void playQuestionAnswerSounds(io.mczju.turtlesoup.knowledge.AnswerEvaluator.Answer answer) {
+        RoundSession session = round;
+        if (session == null || !session.isRunning()) return;
+        List<UUID> ids = onlineSeatIds(session);
+        if (ids.isEmpty()) return;
+        if (answer == io.mczju.turtlesoup.knowledge.AnswerEvaluator.Answer.YES) {
+            playToUuids(ids, Sound.ENTITY_ARROW_HIT_PLAYER, 1.0F);
+            playToUuids(ids, Sound.ENTITY_VILLAGER_YES, 1.0F);
+        } else if (answer == io.mczju.turtlesoup.knowledge.AnswerEvaluator.Answer.NO) {
+            playToUuids(ids, Sound.ENTITY_VILLAGER_NO, 1.0F);
+            playToUuids(ids, Sound.BLOCK_NOTE_BLOCK_DIDGERIDOO, 1.0F);
+            scheduleRoundSound(session, ids, 2L, Sound.BLOCK_NOTE_BLOCK_DIDGERIDOO, 1.0F);
+        }
+    }
+
+    private void playWrongGuessSounds() {
+        RoundSession session = round;
+        if (session == null || !session.isRunning()) return;
+        List<UUID> ids = onlineSeatIds(session);
+        if (ids.isEmpty()) return;
+        for (int i = 0; i < WRONG_GUESS_TRUMPET_NOTES.length; i++) {
+            long delay = i * 10L;
+            float pitch = notePitch(WRONG_GUESS_TRUMPET_NOTES[i]);
+            if (delay == 0L) playToUuids(ids, Sound.BLOCK_NOTE_BLOCK_TRUMPET, pitch);
+            else scheduleRoundSound(session, ids, delay, Sound.BLOCK_NOTE_BLOCK_TRUMPET, pitch);
+        }
+    }
+
+    /** One-second delay: winner title + pling melody; gaps stay 2 ticks through note 11, then slow from note 12. */
+    private void scheduleVictoryCeremony(TurtleSoupPlugin plugin, List<UUID> audience,
+                                         RoundSettlement settlement) {
+        String winnerName = settlement.results().stream()
+                .filter(result -> result.outcome() == PlayerResult.Outcome.WIN)
+                .map(PlayerResult::nameSnapshot).findFirst().orElse("未知玩家");
+        String secret = snapshot.zhName(settlement.secretItemId()) + "（" + settlement.secretItemId() + "）";
+        long at = 20L;
+        for (int i = 0; i < VICTORY_GUITAR_NOTES.length; i++) {
+            final int note = VICTORY_GUITAR_NOTES[i];
+            final boolean first = i == 0;
+            long when = at;
+            Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                if (!plugin.isEnabled()) return;
+                if (first) {
+                    for (UUID id : audience) {
+                        Player player = Bukkit.getPlayer(id);
+                        if (player == null || !player.isOnline()) continue;
+                        player.showTitle(net.kyori.adventure.title.Title.title(
+                                net.kyori.adventure.text.Component.text("获胜者：" + winnerName),
+                                net.kyori.adventure.text.Component.text("答案是 " + secret)));
+                    }
+                }
+                playToUuids(audience, Sound.BLOCK_NOTE_BLOCK_PLING, notePitch(note));
+            }, when);
+            // First 11 gaps are 2 ticks; from the 12th note (index 11) on, every two
+            // notes add one tick: 3,3,4,4,5,5... (ritardando starts at note 12).
+            at += i < 11 ? 2L : 3L + ((i - 11) / 2);
         }
     }
 
@@ -477,6 +872,7 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
         actionBarTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
             if (round != expected || getState() != GameState.RUNNING) return;
             long now = System.currentTimeMillis();
+            actionBarNotices.entrySet().removeIf(entry -> entry.getValue().untilMillis() <= now);
             if (now >= expected.deadlineMillis()) {
                 checkDeadline(expected);
                 return;
@@ -492,8 +888,10 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
                 if (member.getGame() != this) continue;
                 var seat = expected.seat(member.getUniqueId()).orElse(null);
                 if (seat == null || !seat.online()) continue;
-                member.player().sendActionBar(net.kyori.adventure.text.Component.text(
-                        "剩余 " + time + " ｜ 已提问 " + seat.questions() + " ｜ 已猜测 " + seat.guesses()));
+                ActionBarNotice notice = actionBarNotices.get(member.getUniqueId());
+                String text = notice != null ? notice.text()
+                        : "剩余 " + time + " ｜ 已提问 " + seat.questions() + " ｜ 已猜测 " + seat.guesses();
+                member.player().sendActionBar(net.kyori.adventure.text.Component.text(text));
             }
         }, 1L, 20L);
     }
@@ -522,9 +920,11 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
         if (settlement.roundId() != round.roundId() || !isCurrentRegisteredInstance()) return;
         settlementHandled = true;
         cancelRoundTasks();
+        List<UUID> audience = onlineSeatIds(round);
         String secret = snapshot.zhName(settlement.secretItemId()) + "（" + settlement.secretItemId() + "）";
         if (settlement.reason() == RoundSettlement.Reason.CORRECT_GUESS) {
             sender.success("猜中了！答案就是 <gold>" + secret + "</gold>。");
+            playToUuids(audience, Sound.ENTITY_PLAYER_LEVELUP, 1.0F);
         } else {
             sender.warn("时间到！谜底是 <gold>" + secret + "</gold>。没有胜者，所有仍持有席位的玩家判负。");
         }
@@ -534,6 +934,9 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
         TurtleSoupPlugin plugin = TurtleSoupPlugin.getInstance();
         if (plugin != null) plugin.ui().onRoundEnded(this);
         MCZJUGameCore.getGameManager().endGame(this);
+        if (plugin != null && settlement.reason() == RoundSettlement.Reason.CORRECT_GUESS) {
+            scheduleVictoryCeremony(plugin, audience, settlement);
+        }
     }
 
     private void reportResult(PlayerResult result) {
@@ -551,8 +954,10 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
         UUID playerId = player.getUniqueId();
         if (reason == PlayerQuitReason.DISCONNECT) {
             if (current.isRunning() && current.disconnect(playerId)) {
+                actionBarNotices.remove(playerId);
                 sender.info("<yellow>" + player.getName() + "</yellow> 断线：保留席位、计数与截止时间，不记负。");
                 plugin.ui().onDisconnected(this, playerId);
+                syncVoiceGroup();
             }
             return;
         }
@@ -561,6 +966,7 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
             switch (result.status()) {
                 case APPLIED -> {
                     reportResult(result.loss());
+                    actionBarNotices.remove(playerId);
                     plugin.ui().onLeft(this, playerId);
                     if (result.endedEmpty()) {
                         sender.warn("所有席位已主动离开，对局中止；此前认输者已各自记负。");
@@ -574,6 +980,10 @@ public class TurtleSoupGame extends AbstractGame implements AutoReconnect, MidGa
                 case ROUND_OVER, NOT_SEATED -> {
                     plugin.ui().onLeft(this, playerId);
                 }
+            }
+            syncVoiceGroup();
+            if (player.player() != null && player.player().isOnline()) {
+                TurtleSoupRoom.teleportReturn(this, player.player(), joinLocations.remove(playerId));
             }
         }
     }

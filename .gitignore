@@ -4,18 +4,38 @@ build/
 out/
 .gradle/
 *.class
-__pycache__/
-*.pyc
+*.tmp
+*.pending
+*.old
+*.bak
+*.bak-*
 
-# Local Minecraft test servers and runtime files
+# Local Minecraft servers, logs and runtime files
 run/
+server/
+paper-live/
 logs/
+.paper/
 *.log
+
+# Python tooling caches / local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
 
 # IDE and local workspace settings
 .idea/
 *.iml
 .vscode/
+*.swp
+*~
+*.orig
+*.rej
+
+# Local secrets / env
+.env
+.env.*
 
 # OS files
 .DS_Store

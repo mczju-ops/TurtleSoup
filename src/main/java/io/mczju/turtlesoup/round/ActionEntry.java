@@ -14,7 +14,8 @@ public record ActionEntry(
         String content,
         AnswerEvaluator.Answer answer,
         boolean correct,
-        PlayerContext context
+        PlayerContext context,
+        String iconItemId
 ) {
     public enum ActionKind { QUESTION, GUESS }
 }

@@ -30,6 +30,8 @@ import java.util.Optional;
  * templates parsing and carrying their expected identity.
  */
 public final class QuickItemService {
+    public static final String ACTION_COOLDOWN_GROUP = "turtlesoup:action";
+    public static final float ACTION_COOLDOWN_SECONDS = 5.0F;
     public static final String QUESTION = "question";
     public static final String GUESS = "guess";
     public static final String RECORD = "record";
@@ -126,6 +128,17 @@ public final class QuickItemService {
                 if (!meta.hasItemModel() || meta.getItemModel() == null
                         || !meta.getItemModel().getKey().equals("barrier")) {
                     return "8 号时钟模板必须使用屏障 itemModel";
+                }
+            }
+            if (kind.equals(QUESTION) || kind.equals(GUESS)) {
+                if (!meta.hasUseCooldown()) {
+                    return kind + " 模板缺少 ItemCreator 的 useCooldown 冷却组件";
+                }
+                var cooldown = meta.getUseCooldown();
+                if (cooldown.getCooldownSeconds() != ACTION_COOLDOWN_SECONDS
+                        || cooldown.getCooldownGroup() == null
+                        || !cooldown.getCooldownGroup().equals(NamespacedKey.fromString(ACTION_COOLDOWN_GROUP))) {
+                    return kind + " 模板的 useCooldown 必须是共享的 turtlesoup:action / 5 秒";
                 }
             }
         }

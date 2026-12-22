@@ -37,6 +37,12 @@ class RoundSessionTest {
         return leaf;
     }
 
+    /** Rule tests unrelated to cooldown explicitly opt out of the 5 second action gate. */
+    private Submission askLegacy(RoundSession round, UUID playerId, String name, JsonObject leaf,
+                                 Integer number, String ingredientId, long nowMillis) {
+        return round.submitQuestion(playerId, name, leaf, number, ingredientId, nowMillis, 0L);
+    }
+
     @Test
     void questionsAndGuessesAreSerialAndFirstCorrectGuessLocksOneWinner() {
         RoundSession round = session("minecraft:dirt");
@@ -44,16 +50,19 @@ class RoundSessionTest {
         assertEquals(RoundSession.JoinStatus.NEW, round.joinOrReconnect(alice, "Alice"));
         assertEquals(RoundSession.JoinStatus.NEW, round.joinOrReconnect(bob, "Bob"));
 
-        Submission q1 = round.submitQuestion(alice, "Alice", leaf("feature.stackable"), null, null, START + 1);
-        Submission q2 = round.submitQuestion(alice, "Alice", leaf("feature.stackable"), null, null, START + 1);
+        Submission q1 = askLegacy(round, alice, "Alice", leaf("feature.stackable"), null, null, START + 1);
+        Submission q2 = askLegacy(round, alice, "Alice", leaf("action.eat"), null, null, START + 1);
         Submission wrong = round.submitGuess(bob, "Bob", "minecraft:stone", START + 2);
-        Submission win = round.submitGuess(bob, "Bob", "minecraft:dirt", START + 2);
-        Submission late = round.submitGuess(alice, "Alice", "minecraft:dirt", START + 2);
+        Submission cooldown = round.submitGuess(bob, "Bob", "minecraft:dirt", START + 1_000);
+        Submission win = round.submitGuess(bob, "Bob", "minecraft:dirt", START + 5_002);
+        Submission late = round.submitGuess(alice, "Alice", "minecraft:dirt", START + 5_002);
 
         assertEquals(Submission.Status.ACCEPTED, q1.status());
         assertEquals(AnswerEvaluator.Answer.YES, q1.action().answer());
         assertEquals(1L, q1.action().sequence());
         assertEquals(2L, q2.action().sequence());
+        assertEquals(AnswerEvaluator.Answer.NO, q2.action().answer());
+        assertEquals(Submission.Status.COOLDOWN, cooldown.status());
         assertEquals(AnswerEvaluator.Answer.NO, wrong.action().answer());
         assertEquals(3L, wrong.action().sequence());
         assertEquals(Submission.Status.ACCEPTED, win.status());
@@ -84,7 +93,7 @@ class RoundSessionTest {
         RoundSession round = session("minecraft:dirt");
         UUID alice = UUID.randomUUID(), bob = UUID.randomUUID();
         round.joinOrReconnect(alice, "Alice");
-        Submission single = round.submitQuestion(alice, "Alice", leaf("feature.container"), null, null, START + 10);
+        Submission single = askLegacy(round, alice, "Alice", leaf("feature.container"), null, null, START + 10);
         assertEquals(PlayerContext.SINGLE, single.context());
         assertEquals(Submission.Status.ACCEPTED, single.status());
 
@@ -104,7 +113,7 @@ class RoundSessionTest {
         assertEquals("Alice2", round.seat(alice).orElseThrow().name());
         assertEquals(1, round.seat(alice).orElseThrow().guesses(), "wrong guess before disconnect keeps its count");
         assertEquals(1, round.seat(alice).orElseThrow().questions());
-        assertEquals(PlayerContext.MULTI, round.submitQuestion(bob, "Bob", leaf("action.use"), null, null, START + 40).context());
+        assertEquals(PlayerContext.MULTI, askLegacy(round, bob, "Bob", leaf("action.use"), null, null, START + 40).context());
     }
 
     @Test
@@ -115,9 +124,9 @@ class RoundSessionTest {
         round.joinOrReconnect(bob, "Bob");
         round.disconnect(bob);
 
-        Submission edge = round.submitQuestion(alice, "Alice", leaf("action.use"), null, null, DEADLINE - 1);
+        Submission edge = askLegacy(round, alice, "Alice", leaf("action.use"), null, null, DEADLINE - 1);
         assertEquals(Submission.Status.ACCEPTED, edge.status());
-        Submission past = round.submitQuestion(alice, "Alice", leaf("action.use"), null, null, DEADLINE);
+        Submission past = askLegacy(round, alice, "Alice", leaf("action.use"), null, null, DEADLINE);
         assertEquals(Submission.Status.TIMED_OUT, past.status());
         assertNotNull(past.settlement());
         assertEquals(RoundSettlement.Reason.TIMEOUT, past.settlement().reason());
@@ -156,7 +165,7 @@ class RoundSessionTest {
         UUID a = UUID.randomUUID(), b = UUID.randomUUID();
         round.joinOrReconnect(a, "A");
         round.joinOrReconnect(b, "B");
-        round.submitQuestion(a, "A", leaf("action.use"), null, null, START + 5);
+        askLegacy(round, a, "A", leaf("action.use"), null, null, START + 5);
         LeaveResult leftA = round.voluntaryLeave(a, START + 6);
         assertEquals(LeaveResult.Status.APPLIED, leftA.status());
         assertEquals(PlayerContext.MULTI, leftA.loss().context());
@@ -164,7 +173,7 @@ class RoundSessionTest {
         assertTrue(round.seat(b).isPresent());
         assertEquals(RoundSession.JoinStatus.REJECTED, round.joinOrReconnect(a, "A"));
         assertEquals(LeaveResult.Status.NOT_SEATED, round.voluntaryLeave(a, START + 7).status());
-        assertEquals(Submission.Status.NOT_SEATED, round.submitQuestion(a, "A", leaf("action.use"), null, null, START + 7).status());
+        assertEquals(Submission.Status.NOT_SEATED, askLegacy(round, a, "A", leaf("action.use"), null, null, START + 7).status());
         assertEquals(1, round.history().size(), "left player's history stays");
         assertEquals("已离开", round.statusLabel(a));
 
@@ -195,13 +204,13 @@ class RoundSessionTest {
         RoundSession round = session("minecraft:dirt");
         UUID a = UUID.randomUUID();
         round.joinOrReconnect(a, "OldName");
-        Submission q = round.submitQuestion(a, "OldName", leaf("action.use"), null, null, START + 1);
+        Submission q = askLegacy(round, a, "OldName", leaf("action.use"), null, null, START + 1);
         assertEquals("OldName", q.action().playerName());
         round.disconnect(a);
         assertEquals("已离线（席位保留）", round.statusLabel(a));
         assertEquals(RoundSession.JoinStatus.RECONNECTED, round.joinOrReconnect(a, "NewName"));
         assertEquals("OldName", round.history().get(0).playerName());
-        assertEquals("NewName", round.submitQuestion(a, "NewName", leaf("action.use"), null, null, START + 2).action().playerName());
+        assertEquals("NewName", askLegacy(round, a, "NewName", leaf("action.eat"), null, null, START + 2).action().playerName());
         round.voluntaryLeave(a, START + 3);
         assertEquals("已离开", round.statusLabel(a));
         assertEquals(2, round.history().size());
@@ -215,33 +224,33 @@ class RoundSessionTest {
         round.joinOrReconnect(a, "A");
 
         JsonObject eq = snapshot.leafCatalog("number.stack.eq");
-        Submission num = round.submitQuestion(a, "A", eq, 64, null, START + 1);
+        Submission num = askLegacy(round, a, "A", eq, 64, null, START + 1);
         assertEquals(Submission.Status.ACCEPTED, num.status());
         assertEquals(AnswerEvaluator.Answer.YES, num.action().answer());
         assertEquals("它的堆叠上限等于64吗？", num.action().content());
         assertEquals(AnswerEvaluator.Answer.NO,
-                round.submitQuestion(a, "A", eq, 63, null, START + 2).action().answer());
+                askLegacy(round, a, "A", eq, 63, null, START + 2).action().answer());
 
-        Submission ingredientYes = round.submitQuestion(a, "A", snapshot.leafCatalog("ingredient.crafting"),
+        Submission ingredientYes = askLegacy(round, a, "A", snapshot.leafCatalog("ingredient.crafting"),
                 null, "minecraft:oak_log", START + 3);
         assertEquals(AnswerEvaluator.Answer.YES, ingredientYes.action().answer());
-        Submission ingredientNo = round.submitQuestion(a, "A", snapshot.leafCatalog("ingredient.crafting"),
+        Submission ingredientNo = askLegacy(round, a, "A", snapshot.leafCatalog("ingredient.crafting"),
                 null, "minecraft:dirt", START + 4);
         assertEquals(AnswerEvaluator.Answer.NO, ingredientNo.action().answer());
         assertTrue(ingredientYes.action().content().contains("橡木原木"));
 
-        Submission attr = round.submitQuestion(a, "A", snapshot.leafCatalog("attribute.color.blue"), null, null, START + 5);
+        Submission attr = askLegacy(round, a, "A", snapshot.leafCatalog("attribute.color.blue"), null, null, START + 5);
         assertEquals(AnswerEvaluator.Answer.UNAVAILABLE, attr.action().answer());
-        Submission numberUnavailable = round.submitQuestion(a, "A",
+        Submission numberUnavailable = askLegacy(round, a, "A",
                 snapshot.leafCatalog("number.durability.eq"), 10, null, START + 6);
         assertEquals(AnswerEvaluator.Answer.UNAVAILABLE, numberUnavailable.action().answer());
-        Submission harvestYes = round.submitQuestion(a, "A",
-                snapshot.leafCatalog("harvest.faster.iron_axe"), null, null, START + 7);
+        Submission harvestYes = askLegacy(round, a, "A",
+                snapshot.leafCatalog("harvest.speed.axe"), null, null, START + 7);
         assertNotNull(harvestYes);
         assertEquals(AnswerEvaluator.Answer.YES, harvestYes.action().answer());
-        Submission harvestUnavailable = round.submitQuestion(a, "A",
-                snapshot.leafCatalog("harvest.faster.iron_pickaxe"), null, null, START + 8);
-        assertEquals(AnswerEvaluator.Answer.NO, harvestUnavailable.action().answer());
+        Submission harvestNo = askLegacy(round, a, "A",
+                snapshot.leafCatalog("harvest.speed.pickaxe"), null, null, START + 8);
+        assertEquals(AnswerEvaluator.Answer.NO, harvestNo.action().answer());
     }
 
     @Test
@@ -254,9 +263,9 @@ class RoundSessionTest {
         assertEquals(Submission.Status.INVALID_ITEM,
                 round.submitGuess(a, "A", "minecraft:command_block", START + 1).status());
         assertEquals(Submission.Status.INVALID_QUESTION,
-                round.submitQuestion(a, "A", snapshot.leafCatalog("ingredient.crafting"), null, null, START + 2).status());
+                askLegacy(round, a, "A", snapshot.leafCatalog("ingredient.crafting"), null, null, START + 2).status());
         assertEquals(Submission.Status.INVALID_QUESTION,
-                round.submitQuestion(a, "A", snapshot.leafCatalog("number.stack.eq"), null, null, START + 3).status());
+                askLegacy(round, a, "A", snapshot.leafCatalog("number.stack.eq"), null, null, START + 3).status());
         assertEquals(0, round.history().size());
         assertEquals(0, round.seat(a).orElseThrow().guesses());
         assertEquals(0, round.seat(a).orElseThrow().questions());
@@ -318,5 +327,86 @@ class RoundSessionTest {
         assertEquals(RoundSession.JoinStatus.NEW, round.joinOrReconnect(twentyFirst, "Extra"));
         assertEquals(RoundSession.JoinStatus.REJECTED, round.joinOrReconnect(first, "P0"),
                 "voluntary leaver cannot rejoin this round");
+    }
+
+    @Test
+    void repeatedVisibleQuestionsAreRejectedWithoutAnswerCountOrHistory() {
+        RoundSession round = session("minecraft:dirt");
+        UUID a = UUID.randomUUID(), b = UUID.randomUUID();
+        round.joinOrReconnect(a, "A");
+        round.joinOrReconnect(b, "B");
+        Submission first = askLegacy(round, a, "A", leaf("feature.stackable"), null, null, START + 1);
+        assertEquals(Submission.Status.ACCEPTED, first.status());
+        assertEquals("minecraft:iron_ingot", first.action().iconItemId());
+        Submission duplicate = askLegacy(round, b, "B", leaf("feature.stackable"), null, null, START + 2);
+        assertEquals(Submission.Status.ALREADY_ASKED, duplicate.status());
+        assertNull(duplicate.action());
+        assertNull(duplicate.settlement());
+        assertEquals(1, round.history().size());
+        assertEquals(0, round.seat(b).orElseThrow().questions());
+        assertEquals(1, round.seat(a).orElseThrow().questions());
+
+        // Two category leaves can render the same sentence ("羊毛"); the visible
+        // question is what has been answered, so the second one is also rejected.
+        Submission woolSubject = askLegacy(round, a, "A", leaf("category.subject.wool"), null, null, START + 3);
+        assertEquals(Submission.Status.ACCEPTED, woolSubject.status());
+        assertEquals("minecraft:white_wool", woolSubject.action().iconItemId());
+        Submission woolTag = askLegacy(round, b, "B", leaf("category.tag.wool"), null, null, START + 4);
+        assertEquals(Submission.Status.ALREADY_ASKED, woolTag.status());
+        assertEquals(2, round.history().size());
+    }
+
+    @Test
+    void actionCooldownIsFiveSecondsPerSeatAndCanBeDisabled() {
+        RoundSession round = session("minecraft:dirt");
+        UUID a = UUID.randomUUID(), b = UUID.randomUUID();
+        round.joinOrReconnect(a, "A");
+        round.joinOrReconnect(b, "B");
+        Submission first = round.submitGuess(a, "A", "minecraft:stone", START + 1);
+        assertEquals(Submission.Status.ACCEPTED, first.status());
+        assertEquals("minecraft:stone", first.action().iconItemId());
+        assertEquals(5_000L, round.actionCooldownRemaining(a, START + 1));
+        assertEquals(4_000L, round.actionCooldownRemaining(a, START + 1_001));
+        Submission early = round.submitGuess(a, "A", "minecraft:stone", START + 4_999);
+        assertEquals(Submission.Status.COOLDOWN, early.status());
+        assertEquals(1, round.seat(a).orElseThrow().guesses());
+        assertEquals(1, round.history().size());
+        assertEquals(0L, round.actionCooldownRemaining(b, START + 2), "cooldown is per seat");
+        Submission allowed = round.submitGuess(a, "A", "minecraft:stone", START + 5_001);
+        assertEquals(Submission.Status.ACCEPTED, allowed.status());
+        assertEquals(2, round.seat(a).orElseThrow().guesses());
+
+        // A zero cooldown argument is the admin-disabled path.
+        Submission offOne = round.submitGuess(b, "B", "minecraft:stone", START + 6_000, 0L);
+        Submission offTwo = round.submitGuess(b, "B", "minecraft:stone", START + 6_001, 0L);
+        assertEquals(Submission.Status.ACCEPTED, offOne.status());
+        assertEquals(Submission.Status.ACCEPTED, offTwo.status());
+        assertEquals(2, round.seat(b).orElseThrow().guesses());
+    }
+
+    @Test
+    void questionAndGuessShareOneActionCooldown() {
+        RoundSession round = session("minecraft:dirt");
+        UUID a = UUID.randomUUID();
+        round.joinOrReconnect(a, "A");
+        Submission q1 = round.submitQuestion(a, "A", leaf("feature.stackable"), null, null,
+                START + 1, RoundSession.ACTION_COOLDOWN_MILLIS);
+        assertEquals(Submission.Status.ACCEPTED, q1.status());
+        assertEquals(5_000L, round.actionCooldownRemaining(a, START + 1));
+        Submission q2 = round.submitQuestion(a, "A", leaf("action.eat"), null, null,
+                START + 1_000, RoundSession.ACTION_COOLDOWN_MILLIS);
+        assertEquals(Submission.Status.COOLDOWN, q2.status());
+        Submission g1 = round.submitGuess(a, "A", "minecraft:stone", START + 1_000);
+        assertEquals(Submission.Status.COOLDOWN, g1.status(), "guess is blocked by an accepted question");
+        assertEquals(1, round.history().size());
+        assertEquals(1, round.seat(a).orElseThrow().questions());
+        assertEquals(0, round.seat(a).orElseThrow().guesses());
+
+        Submission g2 = round.submitGuess(a, "A", "minecraft:stone", START + 5_001);
+        assertEquals(Submission.Status.ACCEPTED, g2.status());
+        Submission q3 = round.submitQuestion(a, "A", leaf("feature.renewable"), null, null,
+                START + 6_000, RoundSession.ACTION_COOLDOWN_MILLIS);
+        assertEquals(Submission.Status.COOLDOWN, q3.status(), "question is blocked by an accepted guess");
+        assertEquals(2, round.history().size());
     }
 }

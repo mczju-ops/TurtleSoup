@@ -8,6 +8,7 @@ public record Submission(
         PlayerContext context
 ) {
     public enum Status {
-        ACCEPTED, TIMED_OUT, ROUND_OVER, NOT_SEATED, OFFLINE, INVALID_ITEM, INVALID_QUESTION
+        ACCEPTED, TIMED_OUT, ROUND_OVER, NOT_SEATED, OFFLINE, INVALID_ITEM, INVALID_QUESTION,
+        COOLDOWN, ALREADY_ASKED
     }
 }

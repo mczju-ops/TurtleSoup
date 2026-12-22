@@ -692,6 +692,201 @@ def compute_first_versions(item_ids, history_ids, releases, legacy_113, mcdex_fi
     return first
 
 
+HARVEST_SPEED_CLASSES = ("sword", "pickaxe", "shovel", "axe", "hoe", "shears")
+HARVEST_DROP_CLASSES = ("sword", "pickaxe", "shovel", "axe", "hoe", "shears", "silk_touch", "hand")
+HARVEST_DROP_REPRESENTATIVES = {
+    "sword": "minecraft:netherite_sword",
+    "pickaxe": "minecraft:netherite_pickaxe",
+    "shovel": "minecraft:netherite_shovel",
+    "axe": "minecraft:netherite_axe",
+    "hoe": "minecraft:netherite_hoe",
+    "shears": "minecraft:shears",
+}
+
+
+def harvest_tool_class(tool_id: str):
+    """Collapse material tiers into the six audited tool classes."""
+    name = short(tool_id)
+    for cls in ("pickaxe", "shovel", "axe", "hoe", "sword"):
+        if name.endswith("_" + cls):
+            return cls
+    if name == "shears":
+        return "shears"
+    return None
+
+
+def _loot_condition_holds(condition, ctx, item_tags):
+    kind = condition.get("condition", "").removeprefix("minecraft:")
+    if kind == "survives_explosion":
+        return True
+    if kind == "block_state_property":
+        if norm(condition.get("block", "")) != ctx["block"]:
+            return False
+        for key, expected in condition.get("properties", {}).items():
+            if str(ctx["state"].get(key)) != str(expected):
+                return False
+        return True
+    if kind == "match_tool":
+        predicate = condition.get("predicate", {})
+        wanted_items = predicate.get("items")
+        if wanted_items is not None:
+            values = wanted_items if isinstance(wanted_items, list) else [wanted_items]
+            matched = False
+            for value in values:
+                if not isinstance(value, str):
+                    continue
+                if value.startswith("#"):
+                    if ctx["tool"] is not None and ctx["tool"] in item_tags.get(norm(value[1:]), set()):
+                        matched = True
+                elif ctx["tool"] is not None and norm(value) == ctx["tool"]:
+                    matched = True
+            if not matched:
+                return False
+        for key, value in predicate.get("predicates", {}).items():
+            if key not in ("minecraft:enchantments", "enchantments"):
+                return False
+            entries = value if isinstance(value, list) else [value]
+            for entry in entries:
+                if not isinstance(entry, dict):
+                    return False
+                ench = norm(entry.get("enchantments", entry.get("enchantment", "")))
+                levels = entry.get("levels", {})
+                min_level = levels.get("min", 1) if isinstance(levels, dict) else 1
+                max_level = levels.get("max", 255) if isinstance(levels, dict) else 255
+                if ench == "minecraft:silk_touch":
+                    if not ctx["silk"] or not (min_level <= 1 <= max_level):
+                        return False
+                else:
+                    # The evaluator models only the unenchanted tools and Silk Touch.
+                    return False
+        return True
+    if kind == "any_of":
+        return any(_loot_condition_holds(term, ctx, item_tags) for term in condition.get("terms", []))
+    if kind == "all_of":
+        return all(_loot_condition_holds(term, ctx, item_tags) for term in condition.get("terms", []))
+    if kind == "inverted":
+        return not _loot_condition_holds(condition.get("term", {}), ctx, item_tags)
+    if kind == "table_bonus":
+        chances = condition.get("chances", [])
+        return bool(chances) and chances[0] > 0  # no Fortune in any audited context
+    if kind == "random_chance":
+        return condition.get("chance", 0) > 0
+    if kind in ("location_check", "entity_properties"):
+        # The only uses are tall-plant half checks (the default lower half is
+        # placed next to its upper half) and empty entity predicates.
+        return True
+    return False
+
+
+def _loot_entry_yields(entry, self_id, ctx, item_tags):
+    if not all(_loot_condition_holds(c, ctx, item_tags) for c in entry.get("conditions", [])):
+        return False
+    typ = entry.get("type")
+    if typ == "minecraft:item":
+        if norm(entry.get("name", "")) != self_id:
+            return False
+        for function in entry.get("functions", []):
+            name = function.get("function")
+            if name == "minecraft:set_count":
+                count = function.get("count", 1)
+                if isinstance(count, (int, float)) and count <= 0:
+                    return False
+                if isinstance(count, dict) and count.get("min", 1) <= 0 and count.get("max", 1) <= 0:
+                    return False
+            if name == "minecraft:limit_count":
+                limit = function.get("limit", {})
+                if isinstance(limit, dict) and limit.get("max") is not None and limit.get("max") <= 0:
+                    return False
+        return True
+    if typ == "minecraft:alternatives":
+        for child in entry.get("children", []):
+            # An alternatives entry selects the first child whose conditions hold.
+            if all(_loot_condition_holds(c, ctx, item_tags) for c in child.get("conditions", [])):
+                return _loot_entry_yields(child, self_id, ctx, item_tags)
+        return False
+    if typ == "minecraft:tag":
+        return self_id in item_tags.get(norm(entry.get("name", "").lstrip("#")), set())
+    return False
+
+
+def loot_table_yields_self(table, self_id, ctx, item_tags):
+    if table is None:
+        return False
+    for pool in table.get("pools", []):
+        if not all(_loot_condition_holds(c, ctx, item_tags) for c in pool.get("conditions", [])):
+            continue
+        rolls = pool.get("rolls", 1)
+        if isinstance(rolls, (int, float)) and rolls <= 0:
+            continue
+        if isinstance(rolls, dict) and rolls.get("min", 1) <= 0 and rolls.get("max", 1) <= 0:
+            continue
+        for entry in pool.get("entries", []):
+            if _loot_entry_yields(entry, self_id, ctx, item_tags):
+                return True
+    return False
+
+
+def compute_harvest_v2(harvest_tools, harvest_faster, harvest_required, block_form_candidates,
+                       runtime_block_items, block_flags, default_states, loot_dir, item_tags):
+    """Two audited questions:
+    * speed: the tool class is faster than breaking by hand (drop irrelevant);
+    * drop:  breaking with that tool class/context yields the block item itself.
+
+    Tool tiers collapse to classes; netherite is the representative tier for
+    is-correct-tool checks and Silk Touch uses the corresponding max-tier class.
+    """
+    speed = {cls: set() for cls in HARVEST_SPEED_CLASSES}
+    for tool in harvest_tools:
+        cls = harvest_tool_class(tool)
+        if cls in speed:
+            speed[cls] |= (harvest_faster.get(tool, set()) & block_form_candidates)
+
+    drop = {cls: set() for cls in HARVEST_DROP_CLASSES}
+    tables = {}
+    for item in sorted(block_form_candidates):
+        block = norm(runtime_block_items.get(item, ""))
+        if not block:
+            continue
+        state = default_states.get(block, {})
+        requires_tool = bool(block_flags.get(block, {}).get("requiresCorrectToolForDrops", False))
+        if block not in tables:
+            path = loot_dir / (short(block) + ".json")
+            tables[block] = read_json(path) if path.exists() else None
+        table = tables[block]
+
+        def tool_is_correct(tool_id):
+            if tool_id is None:
+                return not requires_tool
+            if not requires_tool:
+                return True
+            return item in harvest_required.get(tool_id, set())
+
+        for cls in ("sword", "pickaxe", "shovel", "axe", "hoe", "shears"):
+            tool = HARVEST_DROP_REPRESENTATIVES[cls]
+            ctx = {"block": block, "state": state, "tool": tool, "silk": False}
+            if tool_is_correct(tool) and loot_table_yields_self(table, item, ctx, item_tags):
+                drop[cls].add(item)
+        hand_ctx = {"block": block, "state": state, "tool": None, "silk": False}
+        if tool_is_correct(None) and loot_table_yields_self(table, item, hand_ctx, item_tags):
+            drop["hand"].add(item)
+        silk_tool = None
+        if not requires_tool:
+            silk_tool = HARVEST_DROP_REPRESENTATIVES["pickaxe"]
+        else:
+            for candidate in ("minecraft:netherite_pickaxe", "minecraft:netherite_axe",
+                              "minecraft:netherite_shovel", "minecraft:netherite_hoe"):
+                if item in harvest_required.get(candidate, set()):
+                    silk_tool = candidate
+                    break
+        if silk_tool is not None:
+            silk_ctx = {"block": block, "state": state, "tool": silk_tool, "silk": True}
+            if loot_table_yields_self(table, item, silk_ctx, item_tags):
+                drop["silk_touch"].add(item)
+
+    return ({cls: sorted(values) for cls, values in speed.items()},
+            {cls: sorted(values) for cls, values in drop.items()})
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--generated", default="build/mojang-generated")
@@ -709,6 +904,12 @@ def main():
     root = generated / "data" / "minecraft"
     reports = generated / "reports"
     runtime = read_json(ROOT / args.runtime_json if not Path(args.runtime_json).is_absolute() else Path(args.runtime_json))
+    blocks_report = read_json(reports / "blocks.json")
+    block_state_defaults = {}
+    for bname, binfo in blocks_report.items():
+        states = binfo.get("states", [])
+        chosen = next((s for s in states if s.get("default")), states[0] if states else {})
+        block_state_defaults[norm(bname)] = chosen.get("properties", {})
 
     registries = read_json(reports / "registries.json")
     item_ids = {norm(x) for x in registries["minecraft:item"]["entries"]}
@@ -1085,11 +1286,12 @@ def main():
                   "tools_and_utilities": "工具与实用", "combat": "战斗", "food_and_drinks": "食物与饮品",
                   "ingredients": "原材料", "spawn_eggs": "生成蛋", "op_blocks": "管理员方块"}
         add_cat("creative." + name, "creative", labels.get(name, name), members)
-    # Reviewed vanilla item tags.
-    for tag, label in TAG_CATEGORY_ALLOWLIST:
-        full = "minecraft:" + tag
-        if full in item_tags:
-            add_cat("tag." + tag, "tag", label, item_tags[full])
+    # Every vanilla #minecraft item tag is a searchable category; search makes
+    # the full tag set usable without hand-curating a small allowlist.
+    TAG_LABELS = {tag: label for tag, label in TAG_CATEGORY_ALLOWLIST}
+    for full_tag in sorted(item_tags):
+        tag = short(full_tag)
+        add_cat("tag." + tag, "tag", TAG_LABELS.get(tag, tag), item_tags[full_tag])
 
     # Location label maps.
     location_defs = {"structure": {}, "biome": {}, "dimension": {}}
@@ -1452,19 +1654,242 @@ def main():
         for value, text in ((True, "是"), (False, "不是")):
             leaf_catalog.append({"id": f"attribute.{metric}.{str(value).lower()}", "type": "attribute", "metric": metric,
                                  "value": value, "label": f"{label}：{text}", "questionTemplate": f"它{label}吗？"})
-    for tool in harvest_tools:
-        hlabel = translated_name(tool, components, zh) if tool in candidates else short(tool)
-        for mode, label, q in (("faster", "更快", f"用「{hlabel}」采集它是否更快？"),
-                               ("required", "必须", f"用「{hlabel}」采集它是否必须使用该工具才掉落？")):
-            leaf_catalog.append({"id": f"harvest.{mode}.{short(tool)}", "type": "harvest", "mode": mode, "tool": tool,
-                                 "label": f"用{hlabel}{label}采集", "question": q})
+    harvest_leaf_order = (
+        ("speed", "sword", "剑", "用「剑」加速挖掘它是否更快？", "只判断速度，不判断是否掉落本体。"),
+        ("speed", "pickaxe", "镐", "用「镐」加速挖掘它是否更快？", "只判断速度，不判断是否掉落本体。"),
+        ("speed", "shovel", "铲", "用「铲」加速挖掘它是否更快？", "只判断速度，不判断是否掉落本体。"),
+        ("speed", "axe", "斧", "用「斧」加速挖掘它是否更快？", "只判断速度，不判断是否掉落本体。"),
+        ("speed", "hoe", "锄", "用「锄」加速挖掘它是否更快？", "只判断速度，不判断是否掉落本体。"),
+        ("speed", "shears", "剪刀", "用「剪刀」加速挖掘它是否更快？", "只判断速度，不判断是否掉落本体。"),
+        ("drop", "sword", "剑", "用「剑」采集它能否掉落本体？", "判断能否掉落方块本体，不只看速度。"),
+        ("drop", "pickaxe", "镐", "用「镐」采集它能否掉落本体？", "判断能否掉落方块本体，不只看速度。"),
+        ("drop", "shovel", "铲", "用「铲」采集它能否掉落本体？", "判断能否掉落方块本体，不只看速度。"),
+        ("drop", "axe", "斧", "用「斧」采集它能否掉落本体？", "判断能否掉落方块本体，不只看速度。"),
+        ("drop", "hoe", "锄", "用「锄」采集它能否掉落本体？", "判断能否掉落方块本体，不只看速度。"),
+        ("drop", "shears", "剪刀", "用「剪刀」采集它能否掉落本体？", "判断能否掉落方块本体，不只看速度。"),
+        ("drop", "silk_touch", "精准采集工具", "用「精准采集工具」采集它能否掉落本体？", "判断能否掉落方块本体，不只看速度。"),
+        ("drop", "hand", "空手", "空手采集它能否掉落本体？", "判断能否掉落方块本体，不只看速度。"),
+    )
+    for mode, tool, glabel, question_text, description in harvest_leaf_order:
+        leaf_catalog.append({"id": f"harvest.{mode}.{tool}", "type": "harvest", "mode": mode, "tool": tool,
+                             "label": glabel, "question": question_text, "description": description})
     for proc, label in (("crafting", "合成"), ("furnace", "熔炉熔炼"), ("blasting", "高炉"), ("smoking", "烟熏炉"),
                         ("campfire", "营火烹饪"), ("stonecutting", "切石"), ("smithing", "锻造"), ("brewing", "酿造")):
         leaf_catalog.append({"id": "ingredient." + proc, "type": "ingredient", "process": proc,
                              "label": label, "questionTemplate": f"它能由〔X〕作为原料，通过「{label}」获得吗？"})
     for family in version_families:
-        leaf_catalog.append({"id": "version." + family, "type": "version", "value": family,
-                             "label": family, "questionTemplate": f"它首次加入 Java 版的版本族是「{family}」吗？"})
+        for comparison, glabel, question_text in (
+                ("before", "先于", f"它首次加入 Java 版的版本先于「{family}」吗？"),
+                ("equal", "在", f"它首次加入 Java 版的版本是「{family}」吗？"),
+                ("after", "晚于", f"它首次加入 Java 版的版本晚于「{family}」吗？")):
+            leaf_catalog.append({"id": f"version.{comparison}.{family}", "type": "version", "value": family,
+                                 "comparison": comparison, "label": f"{glabel} {family} 被加入",
+                                 "question": question_text})
+
+    # Presentation icons: every option and every final leaf has an icon item id.
+    # These are display-only item models (rendered on a clock base by ItemCreator)
+    # and never change any fact or answer.
+    CATEGORY_ICONS = {
+        "subject.plant": "minecraft:oak_sapling", "subject.ore": "minecraft:gold_ore",
+        "subject.potion": "minecraft:potion", "subject.enchanted_book": "minecraft:enchanted_book",
+        "subject.wool": "minecraft:white_wool", "subject.dye": "minecraft:red_dye",
+        "subject.terracotta": "minecraft:terracotta",
+        "subject.smithing_template": "minecraft:netherite_upgrade_smithing_template",
+        "subject.banner_pattern": "minecraft:creeper_banner_pattern",
+        "subject.food": "minecraft:bread", "subject.equipment": "minecraft:diamond_chestplate",
+        "subject.container": "minecraft:chest", "subject.fuel": "minecraft:coal",
+        "creative.building_blocks": "minecraft:bricks",
+        "creative.colored_blocks": "minecraft:cyan_concrete",
+        "creative.natural_blocks": "minecraft:grass_block",
+        "creative.functional_blocks": "minecraft:crafting_table",
+        "creative.redstone_blocks": "minecraft:redstone",
+        "creative.tools_and_utilities": "minecraft:iron_pickaxe",
+        "creative.combat": "minecraft:diamond_sword",
+        "creative.food_and_drinks": "minecraft:golden_apple",
+        "creative.ingredients": "minecraft:iron_ingot",
+        "creative.spawn_eggs": "minecraft:spawner",
+        "creative.op_blocks": "minecraft:painting",
+        "tag.logs": "minecraft:oak_log", "tag.planks": "minecraft:oak_planks",
+        "tag.leaves": "minecraft:oak_leaves", "tag.saplings": "minecraft:oak_sapling",
+        "tag.flowers": "minecraft:poppy", "tag.small_flowers": "minecraft:dandelion",
+        "tag.wool": "minecraft:white_wool", "tag.wool_carpets": "minecraft:white_carpet",
+        "tag.glazed_terracotta": "minecraft:white_glazed_terracotta",
+        "tag.banners": "minecraft:white_banner", "tag.beds": "minecraft:red_bed",
+        "tag.signs": "minecraft:oak_sign", "tag.hanging_signs": "minecraft:oak_hanging_sign",
+        "tag.buttons": "minecraft:oak_button", "tag.doors": "minecraft:oak_door",
+        "tag.trapdoors": "minecraft:oak_trapdoor", "tag.fences": "minecraft:oak_fence",
+        "tag.fence_gates": "minecraft:oak_fence_gate", "tag.slabs": "minecraft:stone_slab",
+        "tag.stairs": "minecraft:stone_stairs", "tag.walls": "minecraft:cobblestone_wall",
+        "tag.boats": "minecraft:oak_boat", "tag.shulker_boxes": "minecraft:shulker_box",
+        "tag.coals": "minecraft:coal", "tag.fishes": "minecraft:cod", "tag.arrows": "minecraft:arrow",
+    }
+    VERSION_ICONS = {
+        "1.0": "minecraft:dragon_egg", "1.1": "minecraft:zombie_spawn_egg",
+        "1.2": "minecraft:jungle_sapling", "1.3": "minecraft:emerald",
+        "1.4": "minecraft:beacon", "1.5": "minecraft:hopper",
+        "1.6": "minecraft:saddle", "1.7": "minecraft:terracotta",
+        "1.8": "minecraft:slime_block", "1.9": "minecraft:elytra",
+        "1.10": "minecraft:magma_block", "1.11": "minecraft:shulker_box",
+        "1.12": "minecraft:white_concrete", "1.13": "minecraft:trident",
+        "1.14": "minecraft:bamboo", "1.15": "minecraft:honey_bottle",
+        "1.16": "minecraft:netherite_ingot", "1.17": "minecraft:copper_ingot",
+        "1.18": "minecraft:music_disc_otherside", "1.19": "minecraft:echo_shard",
+        "1.20": "minecraft:cherry_sapling", "1.21": "minecraft:mace",
+        "26.1": "minecraft:golden_dandelion", "26.2": "minecraft:sulfur",
+    }
+    PROCESS_ICONS = {
+        "crafting": "minecraft:crafting_table", "furnace": "minecraft:furnace",
+        "blasting": "minecraft:blast_furnace", "smoking": "minecraft:smoker",
+        "campfire": "minecraft:campfire", "stonecutting": "minecraft:stonecutter",
+        "smithing": "minecraft:smithing_table", "brewing": "minecraft:brewing_stand",
+        "villager_buy": "minecraft:emerald", "villager_sell": "minecraft:emerald_block",
+        "piglin_barter": "minecraft:gold_ingot", "mob_drop": "minecraft:rotten_flesh",
+        "fishing": "minecraft:fishing_rod", "archaeology": "minecraft:brush",
+    }
+    ACTION_ICONS = {
+        "use": "minecraft:oak_button", "eat": "minecraft:bread", "drink": "minecraft:milk_bucket",
+        "place_block": "minecraft:grass_block", "throw": "minecraft:snowball",
+        "wear": "minecraft:diamond_chestplate",
+    }
+    FEATURE_ICONS = {
+        "ignitable": "minecraft:flint_and_steel", "fuel": "minecraft:coal",
+        "renewable": "minecraft:bone_meal", "oxidizable": "minecraft:copper_block",
+        "container": "minecraft:chest", "transparent": "minecraft:glass",
+        "powerable": "minecraft:redstone_torch", "stackable": "minecraft:iron_ingot",
+        "gravity": "minecraft:sand",
+    }
+    HARVEST_ICONS = {
+        "speed.sword": "minecraft:iron_sword", "speed.pickaxe": "minecraft:iron_pickaxe",
+        "speed.shovel": "minecraft:iron_shovel", "speed.axe": "minecraft:iron_axe",
+        "speed.hoe": "minecraft:iron_hoe", "speed.shears": "minecraft:shears",
+        "drop.sword": "minecraft:diamond_sword", "drop.pickaxe": "minecraft:diamond_pickaxe",
+        "drop.shovel": "minecraft:diamond_shovel", "drop.axe": "minecraft:diamond_axe",
+        "drop.hoe": "minecraft:diamond_hoe", "drop.shears": "minecraft:shears",
+        "drop.silk_touch": "minecraft:enchanted_book", "drop.hand": "minecraft:barrier",
+    }
+    NUMBER_ICONS = {
+        "stack.eq": "minecraft:chest", "stack.lt": "minecraft:barrel", "stack.gt": "minecraft:shulker_box",
+        "durability.eq": "minecraft:anvil", "durability.lt": "minecraft:grindstone",
+        "durability.gt": "minecraft:smithing_table",
+        "attack_damage.eq": "minecraft:iron_sword", "attack_damage.lt": "minecraft:wooden_sword",
+        "attack_damage.gt": "minecraft:diamond_sword",
+    }
+    MATERIAL_ICONS = {
+        "wood": "minecraft:oak_planks", "stone": "minecraft:stone", "copper": "minecraft:copper_ingot",
+        "iron": "minecraft:iron_ingot", "gold": "minecraft:gold_ingot", "diamond": "minecraft:diamond",
+        "netherite": "minecraft:netherite_ingot", "leather": "minecraft:leather",
+        "chainmail": "minecraft:iron_chain", "turtle_scute": "minecraft:turtle_scute",
+        "armadillo_scute": "minecraft:armadillo_scute",
+    }
+    STRUCTURE_ICONS = {
+        "ancient_city": "minecraft:sculk_catalyst", "bastion_remnant": "minecraft:gilded_blackstone",
+        "buried_treasure": "minecraft:heart_of_the_sea", "desert_pyramid": "minecraft:sandstone",
+        "end_city": "minecraft:purpur_block", "fortress": "minecraft:nether_bricks",
+        "igloo": "minecraft:snow_block", "jungle_pyramid": "minecraft:mossy_cobblestone",
+        "mansion": "minecraft:dark_oak_planks", "mineshaft": "minecraft:rail",
+        "mineshaft_mesa": "minecraft:rail", "monument": "minecraft:prismarine",
+        "nether_fossil": "minecraft:bone_block", "ocean_ruin_cold": "minecraft:prismarine_bricks",
+        "ocean_ruin_warm": "minecraft:sandstone", "pillager_outpost": "minecraft:crossbow",
+        "shipwreck": "minecraft:oak_boat", "shipwreck_beached": "minecraft:spruce_boat",
+        "stronghold": "minecraft:stone_bricks", "swamp_hut": "minecraft:cauldron",
+        "trail_ruins": "minecraft:brush", "trial_chambers": "minecraft:trial_key",
+        "village_plains": "minecraft:hay_block", "village_desert": "minecraft:sandstone",
+        "village_savanna": "minecraft:acacia_planks", "village_snowy": "minecraft:snow_block",
+        "village_taiga": "minecraft:spruce_planks", "ruined_portal": "minecraft:crying_obsidian",
+        "ruined_portal_desert": "minecraft:crying_obsidian", "ruined_portal_jungle": "minecraft:crying_obsidian",
+        "ruined_portal_mountain": "minecraft:crying_obsidian", "ruined_portal_nether": "minecraft:crying_obsidian",
+        "ruined_portal_ocean": "minecraft:crying_obsidian", "ruined_portal_swamp": "minecraft:crying_obsidian",
+    }
+    STRUCTURE_PALETTE = [
+        "minecraft:cobblestone", "minecraft:mossy_stone_bricks", "minecraft:deepslate_bricks",
+        "minecraft:end_stone_bricks", "minecraft:quartz_block", "minecraft:red_sandstone",
+        "minecraft:polished_blackstone_bricks", "minecraft:prismarine_bricks", "minecraft:oak_planks",
+        "minecraft:spruce_planks", "minecraft:birch_planks", "minecraft:jungle_planks",
+        "minecraft:acacia_planks", "minecraft:dark_oak_planks", "minecraft:mangrove_planks",
+        "minecraft:cherry_planks", "minecraft:bamboo_planks", "minecraft:crimson_planks",
+        "minecraft:warped_planks", "minecraft:copper_block", "minecraft:iron_block",
+        "minecraft:gold_block", "minecraft:diamond_block", "minecraft:emerald_block",
+        "minecraft:lapis_block", "minecraft:redstone_block", "minecraft:coal_block",
+        "minecraft:amethyst_block", "minecraft:obsidian", "minecraft:sponge",
+        "minecraft:hay_block", "minecraft:brick_block", "minecraft:stone",
+        "minecraft:granite", "minecraft:diorite", "minecraft:andesite",
+    ]
+    BIOME_PALETTE = [
+        "minecraft:grass_block", "minecraft:dirt", "minecraft:coarse_dirt", "minecraft:podzol",
+        "minecraft:rooted_dirt", "minecraft:mycelium", "minecraft:sand", "minecraft:red_sand",
+        "minecraft:gravel", "minecraft:clay", "minecraft:ice", "minecraft:packed_ice",
+        "minecraft:blue_ice", "minecraft:snow_block", "minecraft:powder_snow_bucket", "minecraft:mud",
+        "minecraft:moss_block", "minecraft:stone", "minecraft:granite", "minecraft:diorite",
+        "minecraft:andesite", "minecraft:deepslate", "minecraft:tuff", "minecraft:calcite",
+        "minecraft:dripstone_block", "minecraft:amethyst_block", "minecraft:budding_amethyst",
+        "minecraft:sculk", "minecraft:sculk_catalyst", "minecraft:netherrack", "minecraft:soul_sand",
+        "minecraft:basalt", "minecraft:blackstone", "minecraft:magma_block", "minecraft:glowstone",
+        "minecraft:shroomlight", "minecraft:end_stone", "minecraft:purpur_block",
+        "minecraft:chorus_plant", "minecraft:oak_log", "minecraft:spruce_log", "minecraft:birch_log",
+        "minecraft:jungle_log", "minecraft:acacia_log", "minecraft:dark_oak_log",
+        "minecraft:mangrove_log", "minecraft:cherry_log", "minecraft:pale_oak_log",
+        "minecraft:bamboo_block", "minecraft:crimson_stem", "minecraft:warped_stem",
+        "minecraft:cactus", "minecraft:sugar_cane", "minecraft:bamboo", "minecraft:kelp",
+        "minecraft:seagrass", "minecraft:dead_bush", "minecraft:lily_pad", "minecraft:vine",
+        "minecraft:terracotta", "minecraft:snow", "minecraft:moss_carpet", "minecraft:brown_mushroom",
+        "minecraft:red_mushroom", "minecraft:oak_leaves", "minecraft:spruce_leaves",
+    ]
+    STRUCTURE_IDS = [norm(sid) for sid in tree_locations["structure"]]
+    BIOME_IDS = [norm(bid) for bid in tree_locations["biome"]]
+    structure_fallback = {sid: STRUCTURE_PALETTE[i % len(STRUCTURE_PALETTE)] for i, sid in enumerate(STRUCTURE_IDS)}
+    biome_fallback = {bid: BIOME_PALETTE[i % len(BIOME_PALETTE)] for i, bid in enumerate(BIOME_IDS)}
+    DIMENSION_ICONS = {"minecraft:overworld": "minecraft:grass_block",
+                       "minecraft:the_end": "minecraft:end_stone",
+                       "minecraft:the_nether": "minecraft:netherrack"}
+
+    def icon_for_leaf(leaf_id):
+        if leaf_id.startswith("category."):
+            category_id = leaf_id[len("category."):]
+            if category_id in CATEGORY_ICONS:
+                return CATEGORY_ICONS[category_id]
+            members = cats.get(category_id, {}).get("members", [])
+            return members[0] if members else "minecraft:compass"
+        if leaf_id.startswith("action."):
+            return ACTION_ICONS[leaf_id[len("action."):]]
+        if leaf_id.startswith("feature."):
+            return FEATURE_ICONS[leaf_id[len("feature."):]]
+        if leaf_id.startswith("harvest."):
+            return HARVEST_ICONS[leaf_id[len("harvest."):]]
+        if leaf_id.startswith("number."):
+            return NUMBER_ICONS[leaf_id[len("number."):]]
+        if leaf_id.startswith("ingredient."):
+            return PROCESS_ICONS[leaf_id[len("ingredient."):]]
+        if leaf_id.startswith("version."):
+            parts = leaf_id.split(".", 2)
+            comparison, family = parts[1], parts[2]
+            if comparison == "before":
+                return "minecraft:recovery_compass"
+            if comparison == "after":
+                return "minecraft:spyglass"
+            return VERSION_ICONS[family]
+        if leaf_id.startswith("location.dimension."):
+            return DIMENSION_ICONS.get("minecraft:" + leaf_id[len("location.dimension."):], "minecraft:compass")
+        if leaf_id.startswith("location.structure."):
+            return STRUCTURE_ICONS.get(leaf_id[len("location.structure."):],
+                                       structure_fallback.get("minecraft:" + leaf_id[len("location.structure."):], "minecraft:compass"))
+        if leaf_id.startswith("location.biome."):
+            return biome_fallback.get("minecraft:" + leaf_id[len("location.biome."):], "minecraft:compass")
+        if leaf_id.startswith("process.input."):
+            return PROCESS_ICONS.get(leaf_id[len("process.input."):], "minecraft:crafting_table")
+        if leaf_id.startswith("process.obtain."):
+            return PROCESS_ICONS.get(leaf_id[len("process.obtain."):], "minecraft:chest")
+        if leaf_id.startswith("attribute.material."):
+            return MATERIAL_ICONS.get(leaf_id[len("attribute.material."):], "minecraft:iron_ingot")
+        if leaf_id.startswith("attribute.color."):
+            return "minecraft:" + leaf_id[len("attribute.color."):] + "_dye"
+        if leaf_id.startswith("attribute.waxed."):
+            return "minecraft:honeycomb" if leaf_id.endswith(".true") else "minecraft:copper_block"
+        if leaf_id.startswith("attribute.stripped."):
+            return "minecraft:stripped_oak_log" if leaf_id.endswith(".true") else "minecraft:oak_log"
+        return "minecraft:compass"
+
+    for leaf_entry in leaf_catalog:
+        leaf_entry["icon"] = icon_for_leaf(leaf_entry["id"])
 
     # Coverage gate: every item x boolean leaf explicit, except audited block-only
     # availability which must be exactly the block-form item set.
@@ -1510,18 +1935,18 @@ def main():
     for d in ("NORMAL", "HARD", "EXPERT"):
         assert difficulty_counts[d] > 0, f"empty difficulty pool {d}"
 
-    # Harvest coverage: true sets restricted to block form, false is complement over
-    # all block-form items for each tool.
+    # Harvest coverage: only block-form items are applicable; false is the
+    # complement for every tool class in both audited question families.
     block_form_candidates = {i for i in candidates if i in block_form_items}
-    harvest_snapshot = {"faster": {}, "required": {}, "tools": [t for t in harvest_tools if t in candidates]}
-    for tool in harvest_tools:
-        if tool not in candidates:
-            continue
-        f = sorted((harvest_faster.get(tool, set()) & block_form_candidates))
-        r = sorted((harvest_required.get(tool, set()) & block_form_candidates))
-        assert set(f) <= block_form_candidates and set(r) <= block_form_candidates
-        harvest_snapshot["faster"][tool] = f
-        harvest_snapshot["required"][tool] = r
+    harvest_speed, harvest_drop = compute_harvest_v2(
+        harvest_tools, harvest_faster, harvest_required, block_form_candidates,
+        runtime_block_items, runtime.get("blockFlags", {}), block_state_defaults,
+        root / "loot_table" / "blocks", item_tags)
+    for values in list(harvest_speed.values()) + list(harvest_drop.values()):
+        assert set(values) <= block_form_candidates
+    assert set(harvest_speed) == set(HARVEST_SPEED_CLASSES)
+    assert set(harvest_drop) == set(HARVEST_DROP_CLASSES)
+    harvest_snapshot = {"speed": harvest_speed, "drop": harvest_drop}
 
     # Location fact coverage: ensure location definitions cover every location leaf.
     for kind, defs in location_defs.items():
@@ -1555,7 +1980,7 @@ def main():
                        ("action.place_block", "作为方块放置"), ("action.throw", "掷出"), ("action.wear", "穿戴")):
         action_children.append(leaf("actions:" + key.split(".", 1)[1], key))
     category_groups = []
-    for kind, label in (("subject", "题材类别"), ("creative", "创造模式物品栏"), ("tag", "原版标签")):
+    for kind, label in (("subject", "常用类别"), ("creative", "创造模式物品栏"), ("tag", "原版标签")):
         cs = [c for c in cats.values() if c["kind"] == kind]
         if cs:
             category_groups.append(branch("categories:" + kind, label,
@@ -1567,13 +1992,12 @@ def main():
                        ("feature.powerable", "可被充能"), ("feature.stackable", "可堆叠"),
                        ("feature.gravity", "方块受重力影响")):
         feature_children.append(leaf("features:" + key.split(".", 1)[1], key))
-    harvest_groups = []
-    for tool in harvest_snapshot["tools"]:
-        hlabel = translated_name(tool, components, zh) if tool in candidates else short(tool)
-        harvest_groups.append(branch("harvest:" + short(tool), "工具：" + hlabel,
-            [leaf("harvest:" + short(tool) + ":faster", "harvest.faster." + short(tool)),
-             leaf("harvest:" + short(tool) + ":required", "harvest.required." + short(tool))]))
-    feature_children.append(branch("features:harvest", "工具采集", harvest_groups))
+    speed_children = [leaf("harvest:mine_speed:" + tool, "harvest.speed." + tool)
+                      for mode, tool, _, _, _ in harvest_leaf_order if mode == "speed"]
+    drop_children = [leaf("harvest:mine_drop:" + tool, "harvest.drop." + tool)
+                     for mode, tool, _, _, _ in harvest_leaf_order if mode == "drop"]
+    feature_children.append(branch("features:mine_speed", "由什么工具加速挖掘", speed_children))
+    feature_children.append(branch("features:mine_drop", "由什么工具采集", drop_children))
     attribute_children = []
     for key, label in (("stack", "堆叠上限"), ("durability", "耐久"), ("attack_damage", "攻击伤害")):
         attribute_children.append(branch("attributes:" + key, label,
@@ -1596,7 +2020,13 @@ def main():
         branch("processes:obtain", "通过过程获得", [leaf("processes:obtain:" + p, "process.obtain." + p) for p in OUTPUT_PROCESSES]),
     ]
     ingredient_children = [leaf("ingredients:" + p, "ingredient." + p) for p in ("crafting", "furnace", "blasting", "smoking", "campfire", "stonecutting", "smithing", "brewing")]
-    version_children = [leaf("versions:" + f, "version." + f) for f in version_families]
+    version_children = [
+        branch("versions:" + f, f, [
+            leaf("versions:" + f + ":before", "version.before." + f),
+            leaf("versions:" + f + ":equal", "version.equal." + f),
+            leaf("versions:" + f + ":after", "version.after." + f),
+        ]) for f in version_families
+    ]
     tree = branch("root", "请选择问题", [
         branch("root:actions", "能被玩家怎样操作", action_children),
         branch("root:categories", "属于什么类别", category_groups),
@@ -1607,6 +2037,45 @@ def main():
         branch("root:ingredients", "可由什么原料获得", ingredient_children),
         branch("root:versions", "加入版本是什么", version_children),
     ])
+    NODE_ICONS = {
+        "root": "minecraft:spyglass",
+        "root:actions": "minecraft:oak_button", "root:categories": "minecraft:chest",
+        "root:features": "minecraft:diamond_pickaxe", "root:attributes": "minecraft:anvil",
+        "root:locations": "minecraft:filled_map", "root:processes": "minecraft:furnace",
+        "root:ingredients": "minecraft:crafting_table", "root:versions": "minecraft:bookshelf",
+        "categories:subject": "minecraft:poppy", "categories:creative": "minecraft:glowstone",
+        "categories:tag": "minecraft:name_tag",
+        "features:mine_speed": "minecraft:golden_pickaxe", "features:mine_drop": "minecraft:diamond_pickaxe",
+        "attributes:stack": "minecraft:chest", "attributes:durability": "minecraft:anvil",
+        "attributes:attack_damage": "minecraft:iron_sword", "attributes:material": "minecraft:iron_ingot",
+        "attributes:color": "minecraft:red_dye", "attributes:waxed": "minecraft:honeycomb",
+        "attributes:stripped": "minecraft:stripped_oak_log",
+        "locations:structure": "minecraft:chiseled_stone_bricks", "locations:biome": "minecraft:grass_block",
+        "locations:dimension": "minecraft:ender_eye",
+        "processes:input": "minecraft:crafting_table", "processes:obtain": "minecraft:hopper",
+    }
+
+    def assign_branch_icons(node):
+        if "children" not in node:
+            return
+        nid = node["id"]
+        if nid.startswith("versions:"):
+            node["icon"] = VERSION_ICONS[nid.split(":", 1)[1]]
+        else:
+            node["icon"] = NODE_ICONS.get(nid, "minecraft:compass")
+        for child in node["children"]:
+            assign_branch_icons(child)
+
+    assign_branch_icons(tree)
+    icon_ids = {entry["icon"] for entry in leaf_catalog}
+    def collect_icons(node, out):
+        if "icon" in node:
+            out.add(node["icon"])
+        for child in node.get("children", []):
+            collect_icons(child, out)
+    collect_icons(tree, icon_ids)
+    unknown_icons = icon_ids - item_ids
+    assert not unknown_icons, f"tree icons reference unknown items: {sorted(unknown_icons)}"
 
     # Coverage report numbers for auditability.
     report = {

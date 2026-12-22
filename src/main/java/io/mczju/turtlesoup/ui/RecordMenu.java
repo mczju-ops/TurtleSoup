@@ -2,7 +2,6 @@ package io.mczju.turtlesoup.ui;
 
 import io.mczju.turtlesoup.game.TurtleSoupGame;
 import io.mczju.turtlesoup.round.ActionEntry;
-import io.mczju.turtlesoup.round.PlayerContext;
 import io.mczju.turtlesoup.round.RoundSession;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
@@ -11,7 +10,7 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 
 import java.util.List;
 
-/** Complete public action history, read only from round-owned name snapshots. */
+/** Complete public action history; each entry shows only its content and answer. */
 public final class RecordMenu extends SoupMenu {
     private static final int PAGE_SIZE = 28;
     private static final Material FILLER = Material.GRAY_STAINED_GLASS_PANE;
@@ -25,10 +24,13 @@ public final class RecordMenu extends SoupMenu {
     private int pageCount = 1;
 
     public RecordMenu(TurtleSoupUi ui, TurtleSoupGame game, Player player, int initialPage) {
-        super(ui.plugin(), game, player.getUniqueId(), 6, Component.text("海龟汤 · 公开问答记录"));
+        super(ui.plugin(), game, player.getUniqueId(), 6, Component.text("问答记录"));
+        this.ui = ui;
         this.page = Math.max(0, initialPage);
         refresh();
     }
+
+    private final TurtleSoupUi ui;
 
     @Override
     public void refresh() {
@@ -51,17 +53,9 @@ public final class RecordMenu extends SoupMenu {
         int end = Math.min(history.size(), start + PAGE_SIZE);
         for (int i = start; i < end; i++) {
             ActionEntry entry = history.get(i);
-            Material icon = entry.kind() == ActionEntry.ActionKind.QUESTION ? Material.PAPER : Material.NAME_TAG;
             String answer = entry.answer().chinese();
-            String context = entry.context() == PlayerContext.MULTI ? "多人" : "单人";
-            String status = round.statusLabel(entry.playerId());
-            inventory.setItem(SLOTS[i - start], MenuItems.named(icon,
-                    "#" + entry.sequence() + " " + entry.playerName(),
-                    List.of("内容：" + entry.content(),
-                            "回答：" + answer,
-                            "提交时语境：" + context,
-                            "提交时名字快照：" + entry.playerName(),
-                            "当前状态：" + status)));
+            inventory.setItem(SLOTS[i - start], ui.icons().render(entry.iconItemId(), entry.content(),
+                    List.of("回答：" + answer)));
         }
     }
 
@@ -71,9 +65,11 @@ public final class RecordMenu extends SoupMenu {
         if (!stillValid() || event.getClickedInventory() != inventory) return;
         int slot = event.getRawSlot();
         if (slot == 0 && page > 0) {
+            ui.playClick(onlinePlayer());
             page--;
             refresh();
         } else if (slot == 8 && page + 1 < pageCount) {
+            ui.playClick(onlinePlayer());
             page++;
             refresh();
         }

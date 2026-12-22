@@ -175,13 +175,29 @@ class KnowledgeSnapshotTest {
     @Test
     void harvestFactsAreToolAndBlockSpecific() {
         JsonObject harvest = snapshot.harvest();
-        Set<String> faster = stringSet(harvest.getAsJsonObject("faster").getAsJsonArray("minecraft:iron_pickaxe"));
-        Set<String> required = stringSet(harvest.getAsJsonObject("required").getAsJsonArray("minecraft:iron_pickaxe"));
-        assertTrue(faster.contains("minecraft:stone"));
-        assertTrue(required.contains("minecraft:stone"));
-        assertFalse(faster.contains("minecraft:dirt"));
-        assertFalse(required.contains("minecraft:dirt"));
-        assertFalse(faster.contains("minecraft:diamond"));
+        JsonObject speed = harvest.getAsJsonObject("speed");
+        JsonObject drop = harvest.getAsJsonObject("drop");
+        Set<String> speedPickaxe = stringSet(speed.getAsJsonArray("pickaxe"));
+        Set<String> dropPickaxe = stringSet(drop.getAsJsonArray("pickaxe"));
+        Set<String> dropSilk = stringSet(drop.getAsJsonArray("silk_touch"));
+        Set<String> speedHoe = stringSet(speed.getAsJsonArray("hoe"));
+        Set<String> dropHoe = stringSet(drop.getAsJsonArray("hoe"));
+        Set<String> dropShears = stringSet(drop.getAsJsonArray("shears"));
+        Set<String> dropHand = stringSet(drop.getAsJsonArray("hand"));
+        assertTrue(speedPickaxe.contains("minecraft:stone"));
+        // Pickaxe speeds stone up, but only Silk Touch drops the stone block itself.
+        assertFalse(dropPickaxe.contains("minecraft:stone"));
+        assertTrue(dropSilk.contains("minecraft:stone"));
+        assertFalse(dropHand.contains("minecraft:stone"));
+        assertFalse(speedPickaxe.contains("minecraft:dirt"));
+        assertTrue(speedHoe.contains("minecraft:oak_leaves"));
+        assertFalse(dropHoe.contains("minecraft:oak_leaves"));
+        assertTrue(dropShears.contains("minecraft:oak_leaves"));
+        assertTrue(dropSilk.contains("minecraft:oak_leaves"));
+        assertTrue(dropHand.contains("minecraft:dirt"));
+        assertTrue(dropHand.contains("minecraft:decorated_pot"));
+        assertEquals(Set.of("sword", "pickaxe", "shovel", "axe", "hoe", "shears"), speed.keySet());
+        assertEquals(Set.of("sword", "pickaxe", "shovel", "axe", "hoe", "shears", "silk_touch", "hand"), drop.keySet());
         assertTrue(snapshot.booleanFact("minecraft:stone", "feature.stackable"));
         assertTrue(snapshot.numberFact("minecraft:stone", "max_stack") == 64);
         assertEquals(Integer.valueOf(250), snapshot.numberFact("minecraft:iron_sword", "durability"));
@@ -200,6 +216,110 @@ class KnowledgeSnapshotTest {
         assertEquals("1.0", snapshot.firstVersion("minecraft:oak_planks"));
         assertEquals("1.0", snapshot.firstVersion("minecraft:stone"));
         assertEquals("1.14", snapshot.firstVersion("minecraft:bamboo"));
+    }
+
+    @Test
+    void versionQuestionsSupportBeforeEqualAndAfterComparisons() {
+        JsonObject before = snapshot.leafCatalog("version.before.1.20");
+        JsonObject equal = snapshot.leafCatalog("version.equal.1.20");
+        JsonObject after = snapshot.leafCatalog("version.after.1.20");
+        assertNotNull(before);
+        assertNotNull(equal);
+        assertNotNull(after);
+        assertEquals(AnswerEvaluator.Answer.YES,
+                AnswerEvaluator.evaluate(snapshot, "minecraft:bamboo", before, null, null));
+        assertEquals(AnswerEvaluator.Answer.NO,
+                AnswerEvaluator.evaluate(snapshot, "minecraft:bamboo", equal, null, null));
+        assertEquals(AnswerEvaluator.Answer.NO,
+                AnswerEvaluator.evaluate(snapshot, "minecraft:bamboo", after, null, null));
+        assertEquals(AnswerEvaluator.Answer.YES,
+                AnswerEvaluator.evaluate(snapshot, "minecraft:sulfur", after, null, null));
+        assertEquals("先于 1.20 被加入", before.get("label").getAsString());
+        assertTrue(AnswerEvaluator.compareVersions("1.9", "1.10") < 0);
+        assertTrue(AnswerEvaluator.compareVersions("26.1", "26.2") < 0);
+        assertTrue(AnswerEvaluator.compareVersions("1.20", "1.20") == 0);
+    }
+
+    @Test
+    void everyOptionAndLeafCarriesAResolvableIcon() {
+        Set<String> icons = new HashSet<>();
+        java.util.ArrayDeque<JsonObject> queue = new java.util.ArrayDeque<>();
+        queue.add(snapshot.treeRoot());
+        while (!queue.isEmpty()) {
+            JsonObject node = queue.removeFirst();
+            assertTrue(node.has("icon"), "missing icon: " + node.get("id"));
+            String icon = node.get("icon").getAsString();
+            assertTrue(icon.matches("minecraft:[a-z0-9_]+"), icon);
+            if (!Set.of("minecraft:zombie_spawn_egg", "minecraft:barrier").contains(icon)) {
+                assertTrue(snapshot.hasItem(icon), icon);
+            }
+            icons.add(icon);
+            for (JsonElement child : node.has("children") ? node.getAsJsonArray("children") : new JsonArray()) {
+                queue.addLast(child.getAsJsonObject());
+            }
+        }
+        for (JsonElement leaf : snapshot.leafCatalogValues()) {
+            String icon = leaf.getAsJsonObject().get("icon").getAsString();
+            assertTrue(icon.matches("minecraft:[a-z0-9_]+"), icon);
+            if (!Set.of("minecraft:zombie_spawn_egg", "minecraft:barrier").contains(icon)) {
+                assertTrue(snapshot.hasItem(icon), icon);
+            }
+            icons.add(icon);
+        }
+        assertTrue(icons.size() > 200, "icons should vary instead of reusing chest/paper");
+        assertEquals("minecraft:gold_ore", snapshot.node("categories:subject.ore").get("icon").getAsString());
+        assertEquals("minecraft:sulfur", snapshot.node("versions:26.2").get("icon").getAsString());
+        assertEquals("minecraft:golden_dandelion", snapshot.node("versions:26.1").get("icon").getAsString());
+        assertEquals("minecraft:barrier", snapshot.leafCatalog("harvest.drop.hand").get("icon").getAsString());
+        assertEquals("空手", snapshot.leafCatalog("harvest.drop.hand").get("label").getAsString());
+        assertFalse(snapshot.leafCatalog("harvest.drop.hand").toString().contains("陶罐"));
+        assertEquals("常用类别", snapshot.node("categories:subject").get("label").getAsString());
+        assertEquals(224, snapshot.node("categories:tag").getAsJsonArray("children").size());
+        assertNotNull(snapshot.node("categories:tag.enchantable/weapon"));
+        assertEquals(Boolean.TRUE,
+                snapshot.booleanFact("minecraft:diamond_sword", "category.tag.enchantable/weapon"));
+        // The version-comparison and split tool families are present in the compiled tree.
+        assertNotNull(snapshot.node("features:mine_speed"));
+        assertNotNull(snapshot.node("features:mine_drop"));
+        assertEquals(6, snapshot.node("features:mine_speed").getAsJsonArray("children").size());
+        assertEquals(8, snapshot.node("features:mine_drop").getAsJsonArray("children").size());
+        assertEquals(24, snapshot.node("root:versions").getAsJsonArray("children").size());
+        JsonObject firstVersion = snapshot.node("root:versions").getAsJsonArray("children").get(0).getAsJsonObject();
+        assertEquals(3, firstVersion.getAsJsonArray("children").size());
+    }
+
+    @Test
+    void harvestLeafIdsAnswerFromTheNewQuestionFamilies() {
+        assertEquals(AnswerEvaluator.Answer.YES, AnswerEvaluator.evaluate(snapshot, "minecraft:stone",
+                snapshot.leafCatalog("harvest.speed.pickaxe"), null, null));
+        assertEquals(AnswerEvaluator.Answer.NO, AnswerEvaluator.evaluate(snapshot, "minecraft:stone",
+                snapshot.leafCatalog("harvest.drop.pickaxe"), null, null));
+        assertEquals(AnswerEvaluator.Answer.YES, AnswerEvaluator.evaluate(snapshot, "minecraft:stone",
+                snapshot.leafCatalog("harvest.drop.silk_touch"), null, null));
+        assertEquals(AnswerEvaluator.Answer.UNAVAILABLE, AnswerEvaluator.evaluate(snapshot, "minecraft:diamond",
+                snapshot.leafCatalog("harvest.speed.pickaxe"), null, null));
+        assertEquals(AnswerEvaluator.Answer.YES, AnswerEvaluator.evaluate(snapshot, "minecraft:decorated_pot",
+                snapshot.leafCatalog("harvest.drop.hand"), null, null));
+    }
+
+    @Test
+    void useMeansHeldUseNotPlacementOnly() {
+        // Probe bug regression: every Item inherits Item.use/useOn; walking past the
+        // base class made all 1434 items answer "can be used". Waxed copper grate is
+        // a plain BlockItem (placement only), so it must be false.
+        assertEquals(Boolean.FALSE, snapshot.booleanFact("minecraft:waxed_copper_grate", "action.use"));
+        assertEquals(Boolean.FALSE, snapshot.booleanFact("minecraft:dirt", "action.use"));
+        assertEquals(Boolean.FALSE, snapshot.booleanFact("minecraft:oak_planks", "action.use"));
+        assertEquals(Boolean.FALSE, snapshot.booleanFact("minecraft:lily_pad", "action.use"));
+        assertEquals(Boolean.FALSE, snapshot.booleanFact("minecraft:frogspawn", "action.use"));
+        assertEquals(Boolean.FALSE, snapshot.booleanFact("minecraft:oak_sign", "action.use"));
+        assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:apple", "action.use"));
+        assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:snowball", "action.use"));
+        assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:diamond_chestplate", "action.use"));
+        assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:spyglass", "action.use"));
+        assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:iron_axe", "action.use"));
+        assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:oak_boat", "action.use"));
+        assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:compass", "action.use"));
     }
 
     private static Set<String> members(JsonObject category) {

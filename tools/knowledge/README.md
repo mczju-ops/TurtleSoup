@@ -60,6 +60,23 @@ python tools/knowledge/generate_snapshot.py `
 布尔叶全量覆盖、仅方块谓词对非方块不可用、部分属性显式不可用、题树悬空引用、反向配方
 ID、哈希与 26.2 之后版本泄漏。未知数据或冲突会让命令失败，不会静默删题。
 
+第一轮实机调整后，生成器还负责：把 38 个具体材质工具枚举改成 6 个加速挖掘类别（剑、镐、铲、
+斧、锄、剪刀）与 8 个采集类别（再加精准采集工具、空手）；前者取该类别任一材质
+等级的 `destroySpeed > 1` 并集，后者按 26.2 方块 loot table（`alternatives`、`match_tool`、
+`silk_touch`、`block_state_property` 等条件）与 `requiresCorrectToolForDrops`／
+`isCorrectToolForDrops` 判断最高材质代表工具、精准采集（等级 1）或空手能否掉落方块本体；
+每个版本族拆出先于／在／晚于三个叶子。第二轮的调整把「原版标签」类别改为收录 26.2
+`data/minecraft/tags/item/` 全部 224 个标签（不再使用 allowlist，叶子可搜索／分页），并把
+「题材类别」标签改为「常用类别」（ID 仍为 `subject`）；空手选项去掉了陶罐提示，图标改为
+`minecraft:barrier`。生成器同时为全部题树节点与叶子写 `icon`（真实 26.2 物品 ID，303 个唯一
+图标；1.1 的刷怪蛋与 barrier 为展示例外、不在生存池但在 26.2 注册表），并校验其存在。
+
+第三轮修复 `VanillaProbe.itemUseOverrides`：`declaresMethod` 原先沿继承链走到 `Item`，命中
+所有物品默认的 `Item.use`/`Item.useOn`，且把 `BlockItem.useOn` 的放置变体也算进使用，导致
+1434 个物品的 `action.use` 全为 true。现只认 `Item`/`BlockItem` 以下的真实 `use`/`useOn` 重写，
+并对 BlockItem 排除仅放置变体；再与 eat/drink/throw/wear 合并（修复后 1434 中 199 个为是）。
+`VanillaProbe.java` 需要重新编译/运行产生 `vanilla-runtime.json`，再重跑生成器。
+
 ## 显式审核层
 
 所有无法直接从官方数据读取的判定都在生成器顶部以具名规则表冻结，并在生成时校验：

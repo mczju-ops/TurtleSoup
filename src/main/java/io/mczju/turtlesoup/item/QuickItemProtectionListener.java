@@ -6,6 +6,7 @@ import io.mczju.turtlesoup.round.RoundSession;
 import io.mczju.turtlesoup.ui.SoupMenu;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -124,7 +125,11 @@ public final class QuickItemProtectionListener implements Listener {
         if (slot == 0) plugin.ui().openQuestionTree(game, player);
         else if (slot == 1) plugin.ui().openGuess(game, player);
         else if (slot == 2) plugin.ui().openRecord(game, player, 0);
-        else if (slot == 4) plugin.quickItems().replaceMilk(new com.github.mczjuops.mczjugamecore.player.PlayerExt(player));
+        else if (slot == 4) {
+            if (plugin.quickItems().replaceMilk(new com.github.mczjuops.mczjugamecore.player.PlayerExt(player))) {
+                player.playSound(player.getLocation(), Sound.ENTITY_COW_MILK, 1.0F, 1.0F);
+            }
+        }
         else if (slot == 8) plugin.ui().openLeaveConfirm(game, player);
     }
 

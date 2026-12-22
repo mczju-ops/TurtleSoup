@@ -109,6 +109,10 @@ public final class ItemSearchMenu extends SoupMenu {
                         ? "只匹配生存可遇见池；搜索和翻页不计数" : "只匹配生存可遇见池；先选原料，确认后才提交问题")));
         inventory.setItem(0, page > 0 ? MenuItems.named(Material.ARROW, "上一页", List.of()) : MenuItems.pane(FILLER));
         inventory.setItem(8, page + 1 < pageCount ? MenuItems.named(Material.ARROW, "下一页", List.of()) : MenuItems.pane(FILLER));
+        if (mode == Mode.INGREDIENT && treeOrigin != null) {
+            inventory.setItem(45, MenuItems.named(Material.ARROW, "返回上一级",
+                    List.of("回到刚才的提问层，不提交、不计数")));
+        }
         inventory.setItem(49, MenuItems.named(Material.PAPER, "第 " + (page + 1) + " / " + pageCount + " 页",
                 List.of(searched ? "共命中 " + size + " 个生存可遇见物品" : "尚未显示搜索结果")));
         if (results.isEmpty()) {
@@ -140,11 +144,13 @@ public final class ItemSearchMenu extends SoupMenu {
         if (event.getClickedInventory() != inventory) return;
         int slot = event.getRawSlot();
         if (slot == 4) {
+            ui.playClick(onlinePlayer());
             ui.openItemSearchDialog(this);
             return;
         }
         if (slot == 0) {
             if (page > 0) {
+                ui.playClick(onlinePlayer());
                 page--;
                 refresh();
             }
@@ -152,13 +158,23 @@ public final class ItemSearchMenu extends SoupMenu {
         }
         if (slot == 8) {
             if (page + 1 < pageCount) {
+                ui.playClick(onlinePlayer());
                 page++;
                 refresh();
             }
             return;
         }
+        if (slot == 45 && mode == Mode.INGREDIENT && treeOrigin != null) {
+            if (treeOrigin.stillValid()) {
+                Player player = onlinePlayer();
+                ui.playClick(player);
+                if (player != null) player.openInventory(treeOrigin.getInventory());
+            }
+            return;
+        }
         String id = clickResults.get(slot);
         if (id != null) {
+            ui.playClick(onlinePlayer());
             if (mode == Mode.GUESS) ui.openGuessConfirm(this, id);
             else ui.openIngredientConfirm(this, id);
         }

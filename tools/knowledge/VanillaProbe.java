@@ -128,18 +128,31 @@ public final class VanillaProbe {
     private static Map<String, Map<String, Boolean>> itemUseOverrides() {
         Map<String, Map<String, Boolean>> out = new TreeMap<>();
         BuiltInRegistries.ITEM.keySet().forEach(id -> {
-            Class<?> c = BuiltInRegistries.ITEM.getValue(id).getClass();
+            Item item = BuiltInRegistries.ITEM.getValue(id);
+            Class<?> c = item.getClass();
+            boolean blockItem = item instanceof BlockItem;
             Map<String, Boolean> f = new LinkedHashMap<>();
-            f.put("use", declaresMethod(c, "use", net.minecraft.world.level.Level.class,
+            // A BlockItem's use/useOn overrides are placement variants (lily pad,
+            // frogspawn, cocoa, bed, banner, ...); the user's definition says
+            // placement-only is not "use". Non-block items may use/useOn for real.
+            f.put("use", !blockItem && declaresBehaviorOverride(c, "use", net.minecraft.world.level.Level.class,
                     net.minecraft.world.entity.player.Player.class, net.minecraft.world.InteractionHand.class));
-            f.put("useOn", declaresMethod(c, "useOn", net.minecraft.world.item.context.UseOnContext.class));
+            f.put("useOn", !blockItem && declaresBehaviorOverride(c, "useOn",
+                    net.minecraft.world.item.context.UseOnContext.class));
             out.put(id.toString(), f);
         });
         return out;
     }
 
-    private static boolean declaresMethod(Class<?> from, String name, Class<?>... types) {
+    /**
+     * True only when the item's own class hierarchy overrides Item.use or Item.useOn.
+     * The base Item methods are default PASS/placement hooks that every item inherits,
+     * and BlockItem.useOn is ordinary block placement (not an item "use"). Walking
+     * past them previously marked all 1434 items as usable.
+     */
+    private static boolean declaresBehaviorOverride(Class<?> from, String name, Class<?>... types) {
         for (Class<?> c = from; c != null && c != Object.class; c = c.getSuperclass()) {
+            if (c == Item.class || c == BlockItem.class) return false;
             try {
                 c.getDeclaredMethod(name, types);
                 return true;

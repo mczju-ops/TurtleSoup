@@ -48,8 +48,7 @@ public final class AnswerEvaluator {
                 yield snapshot.reverseRecipeContains(leaf.get("process").getAsString(), ingredientId, itemId)
                         ? Answer.YES : Answer.NO;
             }
-            case "version" -> snapshot.firstVersion(itemId).equals(leaf.get("value").getAsString())
-                    ? Answer.YES : Answer.NO;
+            case "version" -> evaluateVersion(snapshot, itemId, leaf);
             default -> throw new IllegalArgumentException("未知叶子谓词类型: " + type);
         };
     }
@@ -89,6 +88,39 @@ public final class AnswerEvaluator {
             if (e.getAsString().equals(itemId)) return Answer.YES;
         }
         return Answer.NO;
+    }
+
+    private static Answer evaluateVersion(KnowledgeSnapshot snapshot, String itemId, JsonObject leaf) {
+        String comparison = leaf.has("comparison") ? leaf.get("comparison").getAsString() : "equal";
+        int cmp = compareVersions(snapshot.firstVersion(itemId), leaf.get("value").getAsString());
+        boolean result = switch (comparison) {
+            case "before" -> cmp < 0;
+            case "equal" -> cmp == 0;
+            case "after" -> cmp > 0;
+            default -> throw new IllegalArgumentException("未知版本比较方式: " + comparison);
+        };
+        return result ? Answer.YES : Answer.NO;
+    }
+
+    /** Compare dotted Minecraft release-family names semantically (1.9 &lt; 1.10 &lt; 26.2). */
+    public static int compareVersions(String left, String right) {
+        String[] a = left.split("\\.");
+        String[] b = right.split("\\.");
+        int length = Math.max(a.length, b.length);
+        for (int i = 0; i < length; i++) {
+            int x = i < a.length ? parsePart(a[i]) : 0;
+            int y = i < b.length ? parsePart(b[i]) : 0;
+            if (x != y) return Integer.compare(x, y);
+        }
+        return 0;
+    }
+
+    private static int parsePart(String part) {
+        try {
+            return Integer.parseInt(part);
+        } catch (NumberFormatException ex) {
+            throw new IllegalArgumentException("非法版本族: " + part, ex);
+        }
     }
 
     public static String renderQuestion(KnowledgeSnapshot snapshot, JsonObject leaf, Integer number, String ingredientId) {

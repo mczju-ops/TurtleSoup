@@ -41,7 +41,7 @@ public final class QuestionTreeMenu extends SoupMenu {
     private int totalOptions = 0;
 
     public QuestionTreeMenu(TurtleSoupUi ui, TurtleSoupGame game, Player player, Draft draft) {
-        super(ui.plugin(), game, player.getUniqueId(), ROWS, Component.text("海龟汤 · 题树"));
+        super(ui.plugin(), game, player.getUniqueId(), ROWS, Component.text("提问"));
         this.ui = ui;
         this.draft = draft;
         this.draft.roundId = roundId;
@@ -185,7 +185,6 @@ public final class QuestionTreeMenu extends SoupMenu {
     private ItemStack optionItem(KnowledgeSnapshot snapshot, JsonObject child) {
         String label = child.get("label").getAsString();
         boolean branch = child.has("children");
-        Material material = branch ? Material.CHEST : leafMaterial(child.get("type").getAsString());
         List<String> lore = new ArrayList<>();
         if (branch) {
             lore.add("点击展开下一层选项。");
@@ -195,19 +194,9 @@ public final class QuestionTreeMenu extends SoupMenu {
             lore.add(child.get("questionTemplate").getAsString());
         }
         if (child.has("description")) lore.add(child.get("description").getAsString());
-        lore.add("ID: " + child.get("id").getAsString());
-        return MenuItems.named(material, label, lore);
-    }
-
-    private static Material leafMaterial(String type) {
-        return switch (type) {
-            case "number", "attribute", "version" -> Material.PAPER;
-            case "location" -> Material.MAP;
-            case "process" -> Material.CRAFTING_TABLE;
-            case "harvest" -> Material.IRON_PICKAXE;
-            case "ingredient" -> Material.SPYGLASS;
-            default -> Material.PAPER;
-        };
+        String icon = child.has("icon") && child.get("icon").isJsonPrimitive()
+                ? child.get("icon").getAsString() : "minecraft:compass";
+        return ui.icons().render(icon, label, lore);
     }
 
     @Override
@@ -218,35 +207,57 @@ public final class QuestionTreeMenu extends SoupMenu {
         int slot = event.getRawSlot();
         JsonObject child = clickable.get(slot);
         if (child != null) {
+            clickSound();
             clickOption(child);
             return;
         }
         switch (slot) {
             case 0 -> {
                 if (draft.page > 0) {
+                    clickSound();
                     draft.page--;
                     refresh();
                 }
             }
             case 8 -> {
                 if (draft.page + 1 < pageCount) {
+                    clickSound();
                     draft.page++;
                     refresh();
                 }
             }
-            case 2 -> ui.openOptionSearchDialog(this);
+            case 2 -> {
+                clickSound();
+                ui.openOptionSearchDialog(this);
+            }
             case 6 -> {
                 if (draft.filter != null && !draft.filter.isBlank()) {
+                    clickSound();
                     draft.filter = null;
                     refresh();
                 }
             }
-            case 45 -> back();
-            case 53 -> clear();
+            case 45 -> {
+                if (!draft.path.isEmpty()) {
+                    clickSound();
+                    back();
+                }
+            }
+            case 53 -> {
+                if (!"root".equals(draft.currentNodeId)
+                        || (draft.filter != null && !draft.filter.isBlank())) {
+                    clickSound();
+                    clear();
+                }
+            }
             default -> {
                 // filler and status slots are inert
             }
         }
+    }
+
+    private void clickSound() {
+        ui.playClick(onlinePlayer());
     }
 
     private void clickOption(JsonObject child) {
@@ -286,9 +297,9 @@ public final class QuestionTreeMenu extends SoupMenu {
         Player player = onlinePlayer();
         if (player == null || !stillValid()) return;
         Submission submission = game.submitQuestion(player, leaf, number, ingredientId);
-        if (submission.status() == Submission.Status.ACCEPTED && stillValid()) {
+        if (submission.status() == Submission.Status.ACCEPTED) {
             resetDraft();
-            refresh();
+            if (player.isOnline()) player.closeInventory();
         } else if (!stillValid() || game.round() == null || !game.round().isRunning()) {
             player.closeInventory();
         }
