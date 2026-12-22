@@ -196,6 +196,13 @@ class KnowledgeSnapshotTest {
         assertTrue(dropSilk.contains("minecraft:oak_leaves"));
         assertTrue(dropHand.contains("minecraft:dirt"));
         assertTrue(dropHand.contains("minecraft:decorated_pot"));
+        // 26.2 gravel: Silk Touch always yields gravel; otherwise 10% flint and
+        // 90% gravel. Positive-chance branches must fall through to that fallback.
+        for (String toolClass : drop.keySet()) {
+            assertTrue(stringSet(drop.getAsJsonArray(toolClass)).contains("minecraft:gravel"),
+                    "gravel should be obtainable with " + toolClass);
+        }
+        assertTrue(dropPickaxe.contains("minecraft:gilded_blackstone"));
         assertEquals(Set.of("sword", "pickaxe", "shovel", "axe", "hoe", "shears"), speed.keySet());
         assertEquals(Set.of("sword", "pickaxe", "shovel", "axe", "hoe", "shears", "silk_touch", "hand"), drop.keySet());
         assertTrue(snapshot.booleanFact("minecraft:stone", "feature.stackable"));

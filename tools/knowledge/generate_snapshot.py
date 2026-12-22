@@ -778,6 +778,23 @@ def _loot_condition_holds(condition, ctx, item_tags):
     return False
 
 
+def _loot_condition_certain(condition, ctx, item_tags):
+    """Whether a holding condition always holds (not merely with positive chance)."""
+    kind = condition.get("condition", "").removeprefix("minecraft:")
+    if kind == "random_chance":
+        return condition.get("chance", 0) >= 1.0
+    if kind == "table_bonus":
+        chances = condition.get("chances", [])
+        return bool(chances) and chances[0] >= 1.0
+    if kind == "any_of":
+        return any(_loot_condition_certain(term, ctx, item_tags) for term in condition.get("terms", []))
+    if kind == "all_of":
+        return all(_loot_condition_certain(term, ctx, item_tags) for term in condition.get("terms", []))
+    # Other conditions modeled by the generator are deterministic; inverted
+    # probabilistic conditions appear nowhere in the audited 26.2 tables.
+    return _loot_condition_holds(condition, ctx, item_tags)
+
+
 def _loot_entry_yields(entry, self_id, ctx, item_tags):
     if not all(_loot_condition_holds(c, ctx, item_tags) for c in entry.get("conditions", [])):
         return False
@@ -800,9 +817,16 @@ def _loot_entry_yields(entry, self_id, ctx, item_tags):
         return True
     if typ == "minecraft:alternatives":
         for child in entry.get("children", []):
-            # An alternatives entry selects the first child whose conditions hold.
-            if all(_loot_condition_holds(c, ctx, item_tags) for c in child.get("conditions", [])):
-                return _loot_entry_yields(child, self_id, ctx, item_tags)
+            conditions = child.get("conditions", [])
+            if not all(_loot_condition_holds(c, ctx, item_tags) for c in conditions):
+                continue
+            if _loot_entry_yields(child, self_id, ctx, item_tags):
+                return True
+            # A probabilistic branch (e.g. gravel's 10% flint roll) may fail and
+            # fall through to later alternatives; only a certain non-self child
+            # makes the rest of the alternatives unreachable.
+            if all(_loot_condition_certain(c, ctx, item_tags) for c in conditions):
+                return False
         return False
     if typ == "minecraft:tag":
         return self_id in item_tags.get(norm(entry.get("name", "").lstrip("#")), set())

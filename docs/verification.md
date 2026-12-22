@@ -237,6 +237,23 @@ Paper 26.2 副本与 MCC 20260929-519；新 jar 需同时覆盖 `build/paper-liv
 - 新增 `KnowledgeSnapshotTest.genericVanillaNamesAreDisambiguatedForTemplatesPatternsAndDiscs`；
   `mvn test` 41 项通过。测试确认上述名称与唯一性；猜测仍按 ID，不改成按显示名模糊匹配。
 
+### 第十一轮（2026-12-22，挖掘掉落本体的概率回退修正）
+
+- 用户指出沙砾被判定为不能用镐采集本体。沙砾战利品表是无 `requiresCorrectToolForDrops`
+  的 `alternatives`：有精准采集掉本体；否则 10% `table_bonus` 掉燧石、其余掉本体。旧
+  `_loot_entry_yields(alternatives)` 遇到 `table_bonus` 概率条件即当成命中并返回「不出本体」，
+  忽略后续回退，导致沙砾在所有普通工具/空手 drop 中缺失。
+- 生成器新增 `_loot_condition_certain`：`random_chance`/`table_bonus` 只有概率到 1 才确定，
+  其余条件确定为 holds；alternatives 只有确定命中的非本体分支才终止，概率分支继续尝试后续
+  子项。修复后新增：sand/gravel 全部 8 类（sword/pickaxe/shovel/axe/hoe/shears/silk_touch/
+  hand）drop 均有 `minecraft:gravel`；另补回 pickaxe 的 `minecraft:gilded_blackstone`
+  （共 8 个追加项：gravel×8? 实际为 gravel 在 7 个普通类+hand，pickaxe 另有 gilded_blackstone；
+  silk_touch 原本已有 gravel）。无移除项，speed 与其余字段未变。
+- 新快照 contentHash `889f9de59a314edb40bc3ca9491c4ac4947f0b93921ddf98f1d6ee3b9423b21d`，
+  `.json` SHA-256 `861237127f6412c6dccfa7a32c37523a2ec138799b83a1d61167c26058e4c635`。
+- `KnowledgeSnapshotTest.harvestFactsAreToolAndBlockSpecific` 增补 gravel 八类 drop 与
+  gilded_blackstone pickaxe 断言；`mvn test` 41 项通过。
+
 ## Paper 26.2 实机快速验收
 
 环境：一次性副本 `build/paper-live`，Paper 26.2（本机缓存的 build 133；POM／API 为

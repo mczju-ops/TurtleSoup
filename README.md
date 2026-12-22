@@ -143,7 +143,7 @@ powershell -ExecutionPolicy Bypass -File tools/deploy.ps1
 （避免同名的两个插件 jar 同时存在）→ 复制并校验 `E:\MCpaper\plugins\TurtleSoup-1.0.jar` →
 用 `E:\MCpaper\_jdk25\bin\java.exe`
 启动主服并等 `logs/latest.log` 出现 `Done (`。部署后确认启动日志有当前快照 sha256
-（`9c86a353…`）、`已生成 303/303 个 ItemCreator 菜单图标模板`，且无 TurtleSoup 异常。
+（`86123712…`）、`已生成 303/303 个 ItemCreator 菜单图标模板`，且无 TurtleSoup 异常。
 `build/paper-live` 只是本仓库的临时测试副本，与主服无关。
 
 ### 管理员操作备忘
