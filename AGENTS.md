@@ -38,6 +38,8 @@ TurtleSoup 是一个以 Minecraft 物品为谜底、1–20 人自由抢答的 Pa
 
 **2026-12-22 第十三轮（完整可再生审计）：** 废弃「默认 true + 排除名单」，新增 `tools/knowledge/renewable-audit.json`：对快照全部 1434 个生存可见物品/方块逐项匹配 Minecraft Wiki 的物品/方块页面（1434/1434 匹配，0 未决），读取 infobox `renewable` 与 `List of renewable resources`，并用官方配方/战利品/机制解释多形态物品。`generate_snapshot.py` 新增 `--renewable-audit`（默认该文件），必须覆盖全部候选、值必须为 JSON 布尔，缺项/多项/非布尔直接失败；`is_renewable` 直接取审计值。结果：1250 可再生，184 不可再生；与旧快照比 131 项变化（128 true→false，3 false→true：bedrock、nether_star、sniffer_egg）。约定：Java 版为准；`No (except via vault/ominous vault)` 的 129 人宝库特例不算正常可再生，按 false；wiki 的「仅方块形态可再生」按 true；多形态通用物品取普通/基础变体（装饰陶罐砖版、附魔书普通附魔、普通烟花、物品展示框、河豚/热带鱼、普通药水/药箭、惰性幽匿尖啸体）为 true；6 个普通虫蚀方块 true、虫蚀深板岩 false。新快照 contentHash `cb48814d…`、SHA-256 `c17ea3be…`；`mvn test` 41 项通过；仍无玩法冒烟。
 
+**2026-12-22 第十四轮（首次加入版本：剔除 1.20 实验性 1.21 物品）：** 用户指出重锤/沉重核心被标 `firstVersion=1.20`。根因：`compute_first_versions` 先取 mcdex 的「注册表首次出现」版本（1.20.5 等实验数据包也算），而 1.21 的试验性内容在 1.20.3/1.20.5 正式版中只藏在 `Update 1.21` 实验数据包内。按设计「首次加入取最早正式发布版本族（不含快照/预发布）」应取正常可用的 1.21。逐项读取 99 个候选的 Minecraft Wiki Java Edition History：70 个首个 Added 条目带 `experiment=Update 1.21`（含 mace、heavy_core、breeze_rod、wind_charge、crafter、trial_spawner、trial_key、vault、copper bulb/copper door/grate/trapdoor/chiseled copper 及变种、polished/chiseled/tuff 建筑块及变种、flow/guster/bolt 纹饰等），另 29 个为真正 1.20 新增（如 armadillo_scute、sniffer_egg、wolf_armor、pottery sherd、host/raiser/shaper/silence/wayfinder 纹饰、calibrated_sculk_sensor、music_disc_relic 等）。新增 `tools/knowledge/first-version-audit.json` 覆盖 70 项 → 1.21；生成器新增 `--first-version-audit` 并校验每项当前值仍为 1.20，再覆盖。新快照仅 70 个 firstVersion 1.20→1.21 + provenance/hash；1.20 计数 99→29，1.21 167→237。contentHash `b00d8d98…`、SHA-256 `88befe8c…`；`mvn test` 41 项通过（新增 mace/heavy_core 等 1.21 与真 1.20 回归、计数 29/237）。
+
 阶段门禁：
 
 1. 用户已认可方向、给出多轮补充，并已明确批准策划案 v0.3。
@@ -105,5 +107,5 @@ TurtleSoup 是一个以 Minecraft 物品为谜底、1–20 人自由抢答的 Pa
 - **2026-12-22 用户进一步明确：以后部署就行，不用冒烟。** 改动完成后直接构建并部署，不再启动 `build/paper-live` 或 MCC 做冒烟；单元测试与编译仍按正常流程运行，汇报时不得把未实测内容写成已实测。
 - 主服目录 `E:\MCpaper`（Paper 26.2-133、Java 25、端口 25565，RCON 关闭）。把 `target/TurtleSoup-1.0.jar` 复制到 `E:\MCpaper\plugins\TurtleSoup-1.0.jar`；覆盖前先把 `plugins/` 根目录的旧 TurtleSoup jar（包括历史 `TurtleSoup-0.1.0-SNAPSHOT.jar`）移入 `E:\MCpaper\_jar-backup\`，避免同名插件多份 jar。`E:\MCpaper\plugins\TurtleSoup\` 只是插件数据目录，不是被加载的 jar 位置。
 - 可用 `tools/deploy.ps1`：它检查 25565 未监听后备份、复制、校验哈希、启动主服并等待日志就绪。主服正在运行时不能热替换（Windows 上已加载的 jar 会锁文件）：必须先优雅停服，退出进程后再运行脚本；脚本遇到正在监听会拒绝执行。
-- 主服用 `E:\MCpaper\_jdk25\bin\java.exe -Xms2G -Xmx4G -jar paper-26.2-133.jar nogui`（工作目录 `E:\MCpaper`）启动并保持运行。部署后确认 `E:\MCpaper\logs\latest.log` 出现当前快照的 sha256（2026-12-22 第十三轮后为 `c17ea3be...`）、`已生成 303/303 个 ItemCreator 菜单图标模板` 与 `Done (`，且无 TurtleSoup 异常。
+- 主服用 `E:\MCpaper\_jdk25\bin\java.exe -Xms2G -Xmx4G -jar paper-26.2-133.jar nogui`（工作目录 `E:\MCpaper`）启动并保持运行。部署后确认 `E:\MCpaper\logs\latest.log` 出现当前快照的 sha256（2026-12-22 第十四轮后为 `88befe8c...`）、`已生成 303/303 个 ItemCreator 菜单图标模板` 与 `Done (`，且无 TurtleSoup 异常。
 - `build/paper-live` 是一次性实机测试服，与主服部署无关；测试服的 Paper 实际从 `build/paper-live/plugins/` 根目录（不是 `plugins/TurtleSoup/` 子目录）加载 jar。

@@ -289,6 +289,27 @@ Paper 26.2 副本与 MCC 20260929-519；新 jar 需同时覆盖 `build/paper-liv
 - `KnowledgeSnapshotTest` 断言 1250/184、关键正反例、全部锻造模板与陶片 false；`mvn test`
   41 项通过。无玩法冒烟。
 
+### 第十四轮（2026-12-22，首次加入版本剔除实验性 1.21 内容）
+
+- 用户指出 `mace`（重锤）与 `heavy_core`（沉重核心）的 firstVersion 写作 1.20，但它们是
+  1.21 内容。根因：`compute_first_versions` 先用了 mcdex 的「注册表首次出现」版本，1.20.3/
+  1.20.5 正式版虽然带有 Update 1.21 的实验性数据包内容，正常玩法尚未启用；设计明确
+  「首次加入取最早正式发布版本族，不含快照/预发布」。
+- 逐项读取 99 个 firstVersion=1.20 候选的 Minecraft Wiki Java Edition History：70 个首个
+  `Added` 条目标记 `experiment=Update 1.21`（其中含 mace、heavy_core、breeze_rod、
+  wind_charge、crafter、trial_spawner、trial_key、vault、copper bulb/door/grate/trapdoor、
+  chiseled copper、polished/chiseled/tuff 及其变种、bolt/flow/guster 纹饰等），改判 1.21；
+  29 个真正在 1.20/1.20.5 正常加入的（armadillo_scute、sniffer_egg、wolf_armor、pottery
+  sherd、host/raiser/shaper/silence/wayfinder 纹饰等）保持 1.20。
+- 新增 `tools/knowledge/first-version-audit.json`（70 个覆盖）；生成器新增
+  `--first-version-audit`，校验每项仍为 1.20 后覆盖为 1.21，并更新 provenance。
+- 新快照仅 70 个 firstVersion 1.20→1.21、provenance.version 文字与哈希变化；1.20 计数
+  99→29，1.21 167→237；contentHash
+  `b00d8d98f5fede53c51e2cea381d2ad82700091d2a3e6606f3f26dd2fcde642c`，SHA-256
+  `88befe8c6d4fa406a59ff9d2a23a2887f5707e9086f83c6e32c576bc94961247`。
+- 测试新增 mace/heavy_core/breeze_rod/crafter 等 1.21 与真 1.20 对照、1.20/1.21 计数；
+  `mvn test` 41 项通过。无玩法冒烟。
+
 ## Paper 26.2 实机快速验收
 
 环境：一次性副本 `build/paper-live`，Paper 26.2（本机缓存的 build 133；POM／API 为

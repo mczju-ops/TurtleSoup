@@ -919,6 +919,7 @@ def main():
     ap.add_argument("--zh-cn", default="build/knowledge-input/official/zh_cn.json")
     ap.add_argument("--en-us", default="build/knowledge-input/official/en_us.json")
     ap.add_argument("--renewable-audit", default="tools/knowledge/renewable-audit.json")
+    ap.add_argument("--first-version-audit", default="tools/knowledge/first-version-audit.json")
     ap.add_argument("--meta-json", default="build/knowledge-input/official/26.2.json")
     ap.add_argument("--history-cache", default="build/knowledge-input/history")
     ap.add_argument("--out", default="src/main/resources/knowledge/minecraft-26.2.snapshot.json")
@@ -1349,6 +1350,22 @@ def main():
     except Exception as exc:
         print(f"WARN: version history unavailable: {exc}", file=sys.stderr)
         first_versions = {iid: "1.0" for iid in candidates}
+    # 1.20.3/1.20.5 shipped some Update 1.21 features only behind the experimental
+    # data pack. "First joined" means the first normal release family, so ignore
+    # those experimental debuts (audited from each item's Java Edition history).
+    fv_arg = Path(args.first_version_audit)
+    fv_path = fv_arg if fv_arg.is_absolute() else ROOT / fv_arg
+    fv_doc = read_json(fv_path)
+    fv_overrides = fv_doc.get("experimental_preview_overrides", {})
+    if not isinstance(fv_overrides, dict):
+        raise SystemExit(f"首次版本审计文件缺少 experimental_preview_overrides: {fv_path}")
+    unknown_fv = sorted(set(fv_overrides) - set(candidates))
+    if unknown_fv:
+        raise SystemExit(f"首次版本审计包含未知物品: {unknown_fv[:5]}")
+    for iid, family in fv_overrides.items():
+        if not isinstance(family, str) or first_versions.get(iid) != "1.20":
+            raise SystemExit(f"首次版本审计假设不成立: {iid} 当前={first_versions.get(iid)} 覆盖={family!r}")
+        first_versions[iid] = family
     # First-version ledger for a handful of well-known items that predate mcmeta's 1.14 coverage.
     legacy_first = {
         "minecraft:stone": "1.0", "minecraft:dirt": "1.0", "minecraft:cobblestone": "1.0",
@@ -2154,7 +2171,7 @@ def main():
                 "gravity": "FallingBlock instanceof via VanillaProbe",
                 "renewable": "tools/knowledge/renewable-audit.json: complete per-item audit (Minecraft Wiki infobox/list, Java 26.2, vault-only counted non-renewable)",
                 "locations": "worldgen JSON + structure NBT + spatial inclusion; manual Java-structure rule tables",
-                "version": "official release history (1.14+ mcmeta), legacy ledger fallback",
+                "version": "official release history (1.14+ mcmeta) + mcdex pre-1.14 ledger; first-version-audit.json ignores 1.20.3/1.20.5 experimental-only Update 1.21 debuts",
             },
         },
         "coverage": {k: report[k] for k in ("survivalItems", "booleanLeafCount", "booleanFacts", "locationCount", "unresolved")},

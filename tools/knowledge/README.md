@@ -96,6 +96,12 @@ shears/hand（精准采集原本就有）的「掉落本体」以及镀金黑石
 仅方块形态可再生按 wiki 计 true，多形态通用物品取普通/基础变体。生成器新增
 `--renewable-audit` 参数并强制完整、布尔覆盖；旧的硬编码 `renewable_exclusions` 已移除。
 
+第十四轮修正 firstVersion：1.20.3/1.20.5 的 Update 1.21 实验性内容（mace/heavy_core/
+breeze_rod/copper bulb/trial spawner 等 70 项）之前被 mcdex 的首次出现版本记成 1.20。
+新增 `first-version-audit.json` 按 `Update 1.21` 实验标记的 Wiki Java History 覆盖为 1.21，
+保留真正 1.20 新增的 29 项（如 armadillo/sniffer/wolf armor、1.20 陶片与纹饰）。
+生成器新增 `--first-version-audit` 并校验覆盖假设。
+
 ## 显式审核层
 
 所有无法直接从官方数据读取的判定都在生成器顶部以具名规则表冻结，并在生成时校验：

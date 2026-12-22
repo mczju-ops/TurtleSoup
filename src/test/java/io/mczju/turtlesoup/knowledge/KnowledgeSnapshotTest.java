@@ -251,6 +251,27 @@ class KnowledgeSnapshotTest {
         assertEquals("1.0", snapshot.firstVersion("minecraft:oak_planks"));
         assertEquals("1.0", snapshot.firstVersion("minecraft:stone"));
         assertEquals("1.14", snapshot.firstVersion("minecraft:bamboo"));
+        // Update 1.21 features were present only behind the experimental data pack
+        // in 1.20.3/1.20.5; first normal release family is 1.21.
+        for (String id : List.of("minecraft:mace", "minecraft:heavy_core", "minecraft:breeze_rod",
+                "minecraft:crafter", "minecraft:trial_spawner", "minecraft:vault", "minecraft:wind_charge",
+                "minecraft:copper_bulb", "minecraft:tuff_bricks",
+                "minecraft:bolt_armor_trim_smithing_template")) {
+            assertEquals("1.21", snapshot.firstVersion(id), id);
+        }
+        for (String id : List.of("minecraft:armadillo_scute", "minecraft:sniffer_egg",
+                "minecraft:wolf_armor", "minecraft:host_armor_trim_smithing_template",
+                "minecraft:calibrated_sculk_sensor", "minecraft:music_disc_relic")) {
+            assertEquals("1.20", snapshot.firstVersion(id), id);
+        }
+        int first120 = 0;
+        int first121 = 0;
+        for (String id : snapshot.itemIds()) {
+            if ("1.20".equals(snapshot.firstVersion(id))) first120++;
+            if ("1.21".equals(snapshot.firstVersion(id))) first121++;
+        }
+        assertEquals(29, first120);
+        assertEquals(237, first121);
     }
 
     @Test
