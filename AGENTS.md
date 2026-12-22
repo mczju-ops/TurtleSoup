@@ -34,6 +34,8 @@ TurtleSoup 是一个以 Minecraft 物品为谜底、1–20 人自由抢答的 Pa
 
 **2026-12-22 第十一轮（挖掘掉落本体：概率分支回退）：** 用户指出沙砾被 `harvest.drop.*` 判为不能用镐采集。根因是战利品表 `alternatives` 遇到 `table_bonus` 概率条件（沙砾 10% 燧石）时把第一个「可能命中但不出本体」的分支当成确定终止，忽略了后面的 90% 本体回退。生成器新增 `_loot_condition_certain` 区分确定条件与概率条件：只有确定命中的非本体子项才阻断后续 alternatives，概率子项可回退。修复后沙砾在 sword/pickaxe/shovel/axe/hoe/shears/hand/silk_touch 八类 drop 全为 true；同时修正镀金黑石在 pickaxe 的 drop（之前漏了）。其余字段未变；新增沙砾八类与镀金黑石测试断言。新快照 contentHash `889f9de5…`、文件 SHA-256 `86123712…`；`mvn test` 41 项通过。
 
+**2026-12-22 第十二轮（可再生：末地传送门框架漏网）：** 用户指出末地传送门框架被标为可再生。根因是 `is_renewable` 仍是「默认 true + 显式排除名单」的保守兜底，名单漏了 `minecraft:end_portal_frame`（仅要塞、不可合成、不可破坏/移动）。已将它加入 `renewable_exclusions`，并加测试断言为 false（同时回归 cobblestone 为 true）。新快照仅该物品的 `feature.renewable` 变化；contentHash `bb15638b…`、文件 SHA-256 `778f686f…`。提醒：可再生清单仍不完整，后续应继续按原版可再生来源逐项审计。
+
 阶段门禁：
 
 1. 用户已认可方向、给出多轮补充，并已明确批准策划案 v0.3。
@@ -101,5 +103,5 @@ TurtleSoup 是一个以 Minecraft 物品为谜底、1–20 人自由抢答的 Pa
 - **2026-12-22 用户进一步明确：以后部署就行，不用冒烟。** 改动完成后直接构建并部署，不再启动 `build/paper-live` 或 MCC 做冒烟；单元测试与编译仍按正常流程运行，汇报时不得把未实测内容写成已实测。
 - 主服目录 `E:\MCpaper`（Paper 26.2-133、Java 25、端口 25565，RCON 关闭）。把 `target/TurtleSoup-1.0.jar` 复制到 `E:\MCpaper\plugins\TurtleSoup-1.0.jar`；覆盖前先把 `plugins/` 根目录的旧 TurtleSoup jar（包括历史 `TurtleSoup-0.1.0-SNAPSHOT.jar`）移入 `E:\MCpaper\_jar-backup\`，避免同名插件多份 jar。`E:\MCpaper\plugins\TurtleSoup\` 只是插件数据目录，不是被加载的 jar 位置。
 - 可用 `tools/deploy.ps1`：它检查 25565 未监听后备份、复制、校验哈希、启动主服并等待日志就绪。主服正在运行时不能热替换（Windows 上已加载的 jar 会锁文件）：必须先优雅停服，退出进程后再运行脚本；脚本遇到正在监听会拒绝执行。
-- 主服用 `E:\MCpaper\_jdk25\bin\java.exe -Xms2G -Xmx4G -jar paper-26.2-133.jar nogui`（工作目录 `E:\MCpaper`）启动并保持运行。部署后确认 `E:\MCpaper\logs\latest.log` 出现当前快照的 sha256（2026-12-22 第十一轮后为 `86123712...`）、`已生成 303/303 个 ItemCreator 菜单图标模板` 与 `Done (`，且无 TurtleSoup 异常。
+- 主服用 `E:\MCpaper\_jdk25\bin\java.exe -Xms2G -Xmx4G -jar paper-26.2-133.jar nogui`（工作目录 `E:\MCpaper`）启动并保持运行。部署后确认 `E:\MCpaper\logs\latest.log` 出现当前快照的 sha256（2026-12-22 第十二轮后为 `778f686f...`）、`已生成 303/303 个 ItemCreator 菜单图标模板` 与 `Done (`，且无 TurtleSoup 异常。
 - `build/paper-live` 是一次性实机测试服，与主服部署无关；测试服的 Paper 实际从 `build/paper-live/plugins/` 根目录（不是 `plugins/TurtleSoup/` 子目录）加载 jar。

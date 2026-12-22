@@ -1412,6 +1412,8 @@ def main():
         "minecraft:elytra", "minecraft:heavy_core", "minecraft:budding_amethyst",
         "minecraft:reinforced_deepslate", "minecraft:bedrock", "minecraft:disc_fragment_5",
         "minecraft:sniffer_egg", "minecraft:dragon_egg", "minecraft:nether_star",
+        # Stronghold-only portal block: neither craftable nor breakable/movable.
+        "minecraft:end_portal_frame",
     }
     nonrenewable_words = ("deepslate", "netherite", "ancient_debris", "dragon_egg", "elytra",
                           "echo_shard", "heavy_core", "disc_fragment", "nether_star", "sniffer_egg")

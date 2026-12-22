@@ -87,6 +87,9 @@ ID、哈希与 26.2 之后版本泄漏。未知数据或冲突会让命令失败
 阻断后续回退；新增 `_loot_condition_certain`。这补回沙砾在 sword/pickaxe/shovel/axe/hoe/
 shears/hand（精准采集原本就有）的「掉落本体」以及镀金黑石的镐 drop；其余分类未变。
 
+第十二轮把 `minecraft:end_portal_frame` 加入 `renewable_exclusions`（要塞专属、不可合成、
+不可破坏/移动，非可再生）；生成器仍是「默认 true + 排除名单」的兜底规则，完整可再生审计待续。
+
 ## 显式审核层
 
 所有无法直接从官方数据读取的判定都在生成器顶部以具名规则表冻结，并在生成时校验：

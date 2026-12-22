@@ -254,6 +254,17 @@ Paper 26.2 副本与 MCC 20260929-519；新 jar 需同时覆盖 `build/paper-liv
 - `KnowledgeSnapshotTest.harvestFactsAreToolAndBlockSpecific` 增补 gravel 八类 drop 与
   gilded_blackstone pickaxe 断言；`mvn test` 41 项通过。
 
+### 第十二轮（2026-12-22，末地传送门框架可再生漏网）
+
+- 用户指出 `minecraft:end_portal_frame` 被标为可再生。它只在要塞生成、不可合成、
+  不可破坏/移动，显然不是可再生资源。根因：`is_renewable` 目前采用「默认 true + 显式排除
+  名单」的粗规则，名单漏掉了它。
+- 已把它加入 `renewable_exclusions`，新增 `feature.renewable == false` 断言与 cobblestone
+  为正例的回归；快照只有该物品的一个布尔值变化（其余字段和物品不一致项为 0）。
+- 新快照 contentHash `bb15638b1045e7ce2c628fdef3288457b77d9e51bdbc638b58d0ed6934768c00`，
+  `.json` SHA-256 `778f686fd7f73a54c1833ceff536e266bc16c24c921589078d4707b4297eee6d`。
+- 说明：可再生的完整审计仍未完成，此轮只修复已报告项。
+
 ## Paper 26.2 实机快速验收
 
 环境：一次性副本 `build/paper-live`，Paper 26.2（本机缓存的 build 133；POM／API 为

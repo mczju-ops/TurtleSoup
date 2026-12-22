@@ -77,6 +77,8 @@ class KnowledgeSnapshotTest {
         assertEquals(Boolean.FALSE, snapshot.booleanFact("minecraft:deepslate", "feature.renewable"));
         assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:resin_clump", "feature.renewable"));
         assertEquals(Boolean.FALSE, snapshot.booleanFact("minecraft:ancient_debris", "feature.renewable"));
+        assertEquals(Boolean.FALSE, snapshot.booleanFact("minecraft:end_portal_frame", "feature.renewable"));
+        assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:cobblestone", "feature.renewable"));
         assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:glass", "feature.transparent"));
         assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:redstone_lamp", "feature.powerable"));
         assertEquals(Boolean.TRUE, snapshot.booleanFact("minecraft:sand", "feature.gravity"));
